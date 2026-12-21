@@ -1,0 +1,316 @@
+import { StrictMode, useEffect, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { all, find, fromPath, items, kids, makes, meta, MODS, needed, path, plain, rank, RARITY, recipes, shopping, stationOf, uses } from "./data.js";
+import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, TipProvider, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
+import { CHAINS } from "./chains.js";
+import { KEYS, MAIN, SIDE } from "./guide.js";
+import { Reactor } from "./reactor.js";
+import "./style.css";
+
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const fmt = n => n.toLocaleString("en-US");
+// the big chemistry file loads only when a page needs it
+let chem;
+const loadChem = () => chem ||= import("./data/chemistry.json").then(m => m.default);
+function useChem(want = true) {
+  const [c, set] = useState(null);
+  useEffect(() => { if (want) loadChem().then(set); }, [want]);
+  return c;
+}
+
+// ============================================================ the bar
+const TABS = [["/", "Home"], ["/items", "Items"], ["/guide", "Guide"], ["/research", "Research"], ["/upgrades", "Upgrades"], ["/chemistry", "Chemistry"]];
+function Bar({ at }) {
+  const nav = useRef(null), pill = useRef(null);
+  const on = TABS.findIndex(([p]) => p === "/" ? at === "/" : at.startsWith(p) || p === "/items" && at.startsWith("/item/"));
+  useEffect(() => {
+    const fit = () => {
+      const b = nav.current?.querySelectorAll("a")[on];
+      pill.current.style.opacity = b ? 1 : 0;
+      if (b) { pill.current.style.width = b.offsetWidth + "px"; pill.current.style.transform = `translateX(${b.offsetLeft}px)`; nav.current.scrollTo({ left: b.offsetLeft - 60, behavior: "smooth" }); }
+    };
+    fit(); document.fonts?.ready.then(fit); addEventListener("resize", fit);
+    return () => removeEventListener("resize", fit);
+  }, [on]);
+  return <header id="bar">
+    <a href="#/" className="home" aria-label="Techron Wiki, home"><Logo cls="mark" /><span>Wiki</span></a>
+    <nav id="tabs" ref={nav}><i id="pill" ref={pill} />{TABS.map(([p, t], i) => <a key={p} href={"#" + p} className={i === on ? "on" : ""} aria-current={i === on ? "page" : undefined}>{t}</a>)}</nav>
+    <Search />
+  </header>;
+}
+function Search({ big }) {
+  const [q, setQ] = useState(""), [open, setOpen] = useState(false), [k, setK] = useState(0), input = useRef(null), box = useRef(null);
+  const hits = useMemo(() => find(q, 8), [q]);
+  useEffect(() => {
+    if (big) return;
+    const key = e => { if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !/INPUT|SELECT/.test(document.activeElement.tagName))) { e.preventDefault(); input.current.focus(); input.current.select(); } };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [big]);
+  useEffect(() => { const f = e => { if (!box.current?.contains(e.target)) setOpen(false); }; addEventListener("pointerdown", f); return () => removeEventListener("pointerdown", f); }, []);
+  const leave = to => { go(to); setOpen(false); setQ(""); input.current.blur(); };
+  const key = e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setK(v => (v + (e.key === "ArrowDown" ? 1 : -1) + hits.length + 1) % (hits.length + 1)); }
+    if (e.key === "Enter" && q.trim()) hits[k] ? leave(path(hits[k])) : leave("/items?q=" + encodeURIComponent(q));
+    if (e.key === "Escape") { setOpen(false); input.current.blur(); }
+  };
+  return <div className={"search" + (big ? " big" : "")} ref={box} role="search">
+    <input ref={input} type="search" value={q} placeholder={big ? "Search an item, a machine, a dish" : "Search"} aria-label="Search the wiki" spellCheck="false" onChange={e => { setQ(e.target.value); setK(0); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key} />
+    {open && q.trim() && <div className="hits">
+      {hits.map((i, n) => <button key={i} className={n === k ? "at" : ""} onPointerMove={() => setK(n)} onClick={() => leave(path(i))}><Icon i={i} s={26} /><span className={"r-" + items[i].r}>{items[i].n}</span><small>{MODS[items[i].m]?.[0] || "Minecraft"}</small></button>)}
+      <button className={"all" + (k === hits.length ? " at" : "")} onPointerMove={() => setK(hits.length)} onClick={() => leave("/items?q=" + encodeURIComponent(q))}>{hits.length ? "See every match" : "Nothing by that name. Open the item list"}</button>
+    </div>}
+  </div>;
+}
+
+// ============================================================ home
+function Home() {
+  useTitle("");
+  const top = useMemo(() => all.filter(i => rank(i) >= 4 && !items[i].c).concat(all.filter(i => rank(i) === 3 && !items[i].c)).slice(0, 24), []);
+  return <main id="home">
+    <section className="hero">
+      <Logo cls="logo" />
+      <h1>Wiki</h1>
+      <p className="count">{fmt(all.length)} items, {fmt(recipes.length)} recipes, {Object.keys(meta.research).length} things to research</p>
+      <Search big />
+      <div className="dock"><a className="play" href="#/guide">Start here</a><a className="quiet tall" href="#/items">Every item</a></div>
+    </section>
+    <section>
+      <h2>Mods</h2>
+      <div className="cards">{Object.entries(MODS).map(([m, [n, about, i]]) => <a key={m} className="card" href={"#/items?mod=" + m}><Icon i={i} s={48} /><span><b>{n}</b><small>{about}</small></span><em>{all.filter(x => items[x].m === m).length}</em></a>)}</div>
+    </section>
+    <section>
+      <h2>Rarest things you can get</h2>
+      <div className="slots">{top.map(i => <Slot key={i} i={i} size={40} />)}</div>
+    </section>
+    <section>
+      <h2>Keys and commands</h2>
+      <div className="keys">{KEYS.map(([k, t]) => <p key={k}><kbd>{k}</kbd>{t}</p>)}</div>
+    </section>
+  </main>;
+}
+
+// ============================================================ items
+const SORT = [["rarity", "Rarity"], ["name", "Name"], ["mod", "Mod"], ["type", "Type"]];
+function Items({ query }) {
+  useTitle("Items");
+  const q = new URLSearchParams(query), get = (k, d = "") => q.get(k) || d;
+  const set = (k, v) => { const n = new URLSearchParams(query); v ? n.set(k, v) : n.delete(k); const s = n.toString(); swap("/items" + (s ? "?" + s : "")); };
+  const mod = get("mod"), rar = get("rarity"), type = get("type"), text = get("q"), sort = get("sort", text.trim() ? "match" : "rarity"), up = get("dir") === "up", open = get("variants") === "all", list = get("view") === "list";
+  const [typed, setTyped] = useState(text), timer = useRef();
+  useEffect(() => { setTyped(text); }, [text]);
+  const base = useMemo(() => (text.trim() ? find(text).filter(i => items[i].m !== "minecraft") : all).filter(i => (open || text.trim() || !items[i].v) && (!mod || items[i].m === mod)), [text, mod, open]);
+  const types = useMemo(() => [...base.reduce((m, i) => m.set(items[i].t, (m.get(items[i].t) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]), [base]);
+  const typedList = base.filter(i => !type || items[i].t === type);
+  const shown = typedList.filter(i => !rar || items[i].r === rar);
+  const near = new Map(base.map((i, n) => [i, n]));
+  const name = sort === "match" ? (a, b) => near.get(a) - near.get(b) : (a, b) => items[a].n.localeCompare(items[b].n, "en", { numeric: true });
+  const key = { match: () => "Best matches", rarity: i => items[i].r, name: i => (/[a-z]/i.test(items[i].n[0]) ? items[i].n[0].toUpperCase() : "#"), mod: i => items[i].m, type: i => items[i].t }[sort];
+  const groups = [...[...shown].sort(name).reduce((m, i) => (m.get(key(i)) || m.set(key(i), []).get(key(i))).push(i) && m, new Map())];
+  groups.sort((a, b) => sort === "rarity" ? RARITY.indexOf(b[0]) - RARITY.indexOf(a[0]) : a[0].localeCompare(b[0]));
+  if (up) groups.reverse();
+  const title = g => sort === "rarity" ? <span className={"r-" + g}>{cap(g)}</span> : sort === "mod" ? MODS[g][0] : g;
+  return <main id="items">
+    <h1>Items</h1>
+    <div className="filters">
+      <input type="search" value={typed} placeholder="Name, lore or type" aria-label="Filter items" spellCheck="false" onChange={e => { const v = e.target.value; setTyped(v); clearTimeout(timer.current); timer.current = setTimeout(() => set("q", v), 180); }} />
+      <Seg label="Mod" value={mod} set={v => set("mod", v)} options={[["", "All"], ...Object.entries(MODS).map(([m, [n]]) => [m, n])]} />
+      <div className="chips" role="group" aria-label="Rarity">{RARITY.map(r => { const n = typedList.filter(i => items[i].r === r).length; return n || rar === r ? <button key={r} aria-pressed={rar === r} className={"chip r-" + r + (rar === r ? " on" : "")} onClick={() => set("rarity", rar === r ? "" : r)}>{cap(r)} <small>{n}</small></button> : null; })}</div>
+      <div className="line">
+        <label>Sort by <select value={sort} onChange={e => set("sort", e.target.value === (text.trim() ? "match" : "rarity") ? "" : e.target.value)}>{(text.trim() ? [["match", "Best match"], ...SORT] : SORT).map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
+        {sort !== "match" && <button className="quiet" onClick={() => set("dir", up ? "" : "up")}>{sort === "rarity" ? (up ? "Common first" : "Rarest first") : up ? "Z to A" : "A to Z"}</button>}
+        <label>Type <select value={type} onChange={e => set("type", e.target.value)}><option value="">All types</option>{types.map(([t, n]) => <option key={t} value={t}>{t} ({n})</option>)}</select></label>
+        <button className="quiet" aria-pressed={list} onClick={() => set("view", list ? "" : "list")}>{list ? "Show as boxes" : "Show as list"}</button>
+        <button className="quiet" aria-pressed={open} onClick={() => set("variants", open ? "" : "all")}>{open ? "Hide other colours and sizes" : "Show every colour and size"}</button>
+      </div>
+    </div>
+    {groups.map(([g, l]) => <section key={g} className="group">
+      <h2>{title(g)} <small>{l.length}</small></h2>
+      {list ? <div className="rows">{l.map(i => <Row key={i} i={i} />)}</div> : <div className="slots">{l.map(i => <Slot key={i} i={i} size={40} badge={!open && kids.get(i)?.length} />)}</div>}
+    </section>)}
+    {!shown.length && <p className="empty">Nothing matches. <button className="link" onClick={() => go("/items")}>Clear the filters</button></p>}
+  </main>;
+}
+const about = i => items[i].l.map(plain).find(l => l && !/^[^a-z]*[A-Za-z ./]+: /.test(l) && l !== "Techron Nations") || "";
+function Row({ i, note }) {
+  const e = items[i];
+  return <div className="row"><Slot i={i} size={32} /><a href={"#" + path(i)}><b className={"r-" + e.r}>{e.n}</b><small>{note || about(i)}</small></a><span className="ver">{MODS[e.m]?.[0] || "Minecraft"}</span></div>;
+}
+
+// ============================================================ one item
+function Item({ i }) {
+  const e = items[i];
+  useTitle(e.n);
+  const made = makes.get(i) || [], used = uses.get(i) || [], here = stationOf.get(i) || [], re = meta.research[e.re];
+  const chemy = useChem([...made, ...used].some(n => recipes[n].k === "chemistry"));
+  const base = e.v || i, family = kids.get(base) || [], chains = CHAINS.flatMap(([, l]) => l).filter(c => c[2].includes(i));
+  const [all_, setAll] = useState(false);
+  const usedFor = [...new Set(used.flatMap(n => recipes[n].out.map(o => o.i).filter(Boolean)))];
+  const finds = needed.get(i) || [];
+  const list = useMemo(() => shopping(i), [i]);
+  const src = made.filter(n => !(recipes[n].k === "sifting"));
+  const sifted = made.filter(n => recipes[n].k === "sifting");
+  return <main id="item">
+    <p className="crumbs"><a href="#/items">Items</a>{e.m !== "minecraft" && <> / <a href={"#/items?mod=" + e.m}>{MODS[e.m][0]}</a></>}</p>
+    <div className="two">
+      <aside>
+        <div className={"stage r-" + e.r}><Icon i={i} s={e.i[0] === "solid" ? 124 : 128} /></div>
+        <div className="tip still"><Lore i={i} /></div>
+        {e.s && e.l.length > 0 && <dl>{e.s.map(([k, v]) => <div key={k}><dt>{cap(k)}</dt><dd>{v}</dd></div>)}</dl>}
+      </aside>
+      <div className="body">
+        <h1 className={"r-" + e.r}>{e.n}</h1>
+        <p className="tags"><a className={"chip r-" + e.r} href={"#/items?rarity=" + e.r}>{cap(e.r)}</a>{e.m !== "minecraft" && <><a className="chip" href={"#/items?type=" + encodeURIComponent(e.t)}>{e.t}</a><a className="chip" href={"#/items?mod=" + e.m}>{MODS[e.m][0]}</a></>}<code>{i}</code></p>
+        {family.length > 0 && <><h2>Comes in</h2><div className="slots">{[base, ...family].map(x => <Slot key={x} i={x} size={28} />)}</div></>}
+
+        <h2>How to get it</h2>
+        {e.c && <p>Creative mode only.</p>}
+        {re && <p className="need"><Icon i={re.icon} s={28} /><span>Unlock <a href={"#/research/" + e.re}>{re.n}</a> first{re.rp ? `, ${re.rp} RP` : ""}</span></p>}
+        {e.get && !e.c && <div className="need"><span>{say(e.get.w)}.</span>{e.get.needs?.map(n => <Slot key={n} i={n} size={28} />)}</div>}
+        {src.map(n => <Recipe key={n} r={recipes[n]} names={chemy?.substances} />)}
+        {sifted.map(n => <Recipe key={n} r={recipes[n]} />)}
+        {e.m === "minecraft" && !made.length && <p>An ordinary Minecraft item. Techron adds no new way to get it.</p>}
+        {list.base.length + list.weigh.length > 0 && list.steps.length > 0 && <details className="fold"><summary>Everything it takes, from nothing</summary>
+          <h3>Gather</h3><div className="parts">{list.base.map(([x, n]) => <Slot key={x} i={x} n={n} />)}{list.weigh.map(([k, [g, x]]) => <Weigh key={k} x={{ ...x, gr: g, mol: 0, dry: false }} names={chemy?.substances} />)}</div>
+          <h3>Make along the way</h3><div className="parts">{list.steps.map(([x, n]) => <Slot key={x} i={x} n={n} />)}</div>
+          {list.tools.length > 0 && <><h3>Have ready</h3><div className="parts">{list.tools.map(x => <Slot key={x} i={x} />)}</div></>}
+        </details>}
+
+        {chains.map(c => <Chain key={c[0]} c={c} now={i} />)}
+
+        {usedFor.length > 0 && <><h2>Used to make <small>{usedFor.length}</small></h2>
+          <div className="slots">{usedFor.slice(0, all_ ? 999 : 48).map(x => <Slot key={x} i={x} size={32} />)}</div>
+          {usedFor.length > 48 && !all_ && <button className="quiet" onClick={() => setAll(true)}>Show all {usedFor.length}</button>}
+          <details className="fold"><summary>Show the recipes</summary>{used.slice(0, 60).map(n => <Recipe key={n} r={recipes[n]} names={chemy?.substances} />)}{used.length > 60 && <p className="note">The first 60 of {used.length}.</p>}</details></>}
+        {finds.length > 0 && <><h2>Lets you get</h2><div className="slots">{finds.map(x => <Slot key={x} i={x} size={32} />)}</div></>}
+        {here.length > 0 && <><h2>Made with this <small>{here.length}</small></h2><details className="fold" open={here.length < 13}><summary>{here.length} recipe{here.length > 1 && "s"}</summary>{here.slice(0, 80).map(n => <Recipe key={n} r={recipes[n]} />)}</details></>}
+        {e.why && <><h2>The real science</h2><p>{say(e.why)}</p></>}
+      </div>
+    </div>
+  </main>;
+}
+
+// ============================================================ upgrades
+function Chain({ c: [name, text, l], now }) {
+  return <section className="chain"><h2>{now ? "Next steps: " + name.toLowerCase() : name}</h2>{text && <p className="note">{text}</p>}
+    <ol>{l.map((i, k) => <li key={i} className={i === now ? "now" : ""}>
+      <Slot i={i} size={40} /><div><a href={"#" + path(i)} className={"r-" + items[i].r}>{items[i].n}</a>{stats(i).slice(0, 3).map(s => <small key={s[0]}>{cap(s[0])} <b>{s[1]}</b></small>)}
+        {k > 0 && (makes.get(i) || []).some(n => recipes[n].in.some(x => x.o?.includes(l[k - 1]))) && <small className="from">made from the one before</small>}</div>
+    </li>)}</ol></section>;
+}
+function Upgrades() {
+  useTitle("Upgrades");
+  return <main id="upgrades"><h1>Upgrades</h1><p className="lead">What to go for next, weakest first. You craft each one on its own, unless it says it's made from the one before.</p>
+    {CHAINS.map(([g, l]) => <section key={g}><h2 className="over">{g}</h2>{l.map(c => <Chain key={c[0]} c={c} />)}</section>)}</main>;
+}
+
+// ============================================================ guide
+function Steps({ l, from = 0 }) {
+  return <ol className="steps">{l.map(([t, text, slots, re], k) => { const r = meta.research[re]; return <li key={t}><i>{from + k + 1}</i><div><h3>{t}{r?.rp ? <a className="rp" href={"#/research/" + re}>{r.rp} RP</a> : null}</h3><p>{text}</p>{slots.length > 0 && <div className="slots">{slots.map(i => <Slot key={i} i={i} size={36} />)}</div>}</div></li>; })}</ol>;
+}
+function Guide({ at }) {
+  useTitle("Guide");
+  useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
+  let n = 0;
+  return <main id="guide"><h1>Guide</h1><p className="lead">The road from a pan of gravel to a reactor. Hover anything to see what it does.</p>
+    <div className="toc">{MAIN.map(([t, id]) => <a key={id} className="chip" href={"#/guide/" + id}>{t}</a>)}<a className="chip" href="#/guide/side">On the side</a></div>
+    {MAIN.map(([t, id, l]) => { const from = n; n += l.length; const rp = l.reduce((s, x) => s + (meta.research[x[3]]?.rp || 0), 0); return <section key={id} id={id}><h2>{t}{rp > 0 && <small>{rp} RP to unlock</small>}</h2><Steps l={l} from={from} /></section>; })}
+    <h1 id="side">On the side</h1><p className="lead">None of this waits for the rest. Start whenever you like.</p>
+    <div className="sides">{SIDE.map(([t, i, l]) => <section key={t}><h2><Icon i={i} s={32} />{t}</h2><Steps l={l} /></section>)}</div>
+  </main>;
+}
+
+// ============================================================ research
+function Research({ id }) {
+  useTitle(meta.research[id]?.n ? cap(meta.research[id].n) : "Research");
+  const R = meta.research, [tab, setTab] = useState(R[id]?.tab || "field_work");
+  useEffect(() => { if (R[id]) setTab(R[id].tab); }, [id]);
+  const view = useRef(null), panel = useRef(null);
+  const { pos, w, h, ids } = useMemo(() => {
+    const ids = Object.keys(R).filter(k => R[k].tab === tab).sort((a, b) => R[a].o - R[b].o), depth = {}, rows = {}, pos = {};
+    const d = k => depth[k] ??= Math.max(0, ...R[k].p.filter(p => R[p]?.tab === tab).map(p => d(p) + 1));
+    ids.forEach(d);
+    const cols = Math.max(0, ...ids.map(k => depth[k])) + 1;
+    for (let c = 0; c < cols; c++) {
+      const l = ids.filter(k => depth[k] === c);
+      const want = k => { const p = R[k].p.filter(x => pos[x]); return p.length ? p.reduce((s, x) => s + pos[x][1], 0) / p.length : 0; };
+      l.sort((a, b) => want(a) - want(b));
+      let y = -1;
+      l.forEach(k => { y = Math.max(y + 1, Math.round(want(k))); pos[k] = [c, y]; rows[c] = y; });
+    }
+    return { pos, ids, w: cols * 196, h: (Math.max(0, ...Object.values(rows)) + 1) * 78 };
+  }, [tab]);
+  const at = R[id] || null;
+  useEffect(() => { if (id && pos[id] && view.current) { view.current.scrollTo({ left: pos[id][0] * 196 - 80, behavior: "smooth" }); if (innerWidth < 900) panel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, [id, pos]);
+  const total = Object.values(R).reduce((s, r) => s + r.rp, 0);
+  return <main id="research"><h1>Research</h1><p className="lead">Unlocked in the Scientist's Journal with research points. The whole tree costs {fmt(total)} RP. You earn them from xp and milestones.</p>
+    <Seg label="Part of the tree" value={tab} set={t => { setTab(t); if (at && at.tab !== t) go("/research"); }} options={[["field_work", "Field work"], ["nuclear", "Nuclear"], ["materials", "Materials"], ["milestones", "Milestones"]]} />
+    {tab === "milestones" ? <div className="rows ms">{Object.entries(meta.milestones).sort((a, b) => a[1].o - b[1].o).map(([k, m]) => <div className="row" key={k}><Slot i={m.icon} size={32} /><div><b>{cap(m.n)}</b><small>{say(m.d)}</small></div><span className="rp">+{m.rp} RP</span></div>)}</div>
+      : tab === "materials" ? <div className="cards">{ids.map(k => { const [n, mass, col, melt] = meta.elements[R[k].el]; return <div className="card el" key={k}><i style={{ "--c": col }}>{cap(R[k].el)}</i><span><b>{cap(R[k].n)}</b><small>{say(R[k].d)}</small><small className="q">{say(R[k].q)}</small></span><em>{mass} g/mol<br />{melt > 3500 ? "won't melt here" : `melts at ${Math.round(melt)} °C`}</em></div>; })}</div>
+        : <div className="treebox"><div className="tree" ref={view} tabIndex="0" aria-label="Research tree"><div style={{ width: w, height: h }}>
+          <svg width={w} height={h} aria-hidden="true">{ids.flatMap(k => R[k].p.filter(p => pos[p]).map(p => { const [a, b] = pos[p], [c, d] = pos[k], x0 = a * 196 + 176, y0 = b * 78 + 30, x1 = c * 196, y1 = d * 78 + 30, m = (x0 + x1) / 2; return <path key={p + k} className={id === k || id === p ? "lit" : ""} d={`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`} />; }))}</svg>
+          {ids.map(k => <a key={k} href={"#/research/" + k} className={"node" + (k === id ? " on" : "")} style={{ left: pos[k][0] * 196, top: pos[k][1] * 78 }}><Icon i={R[k].icon} s={34} /><span><b>{cap(R[k].n)}</b><small>{R[k].rp ? R[k].rp + " RP" : "Free"}</small></span></a>)}
+        </div></div>
+          <div className="panel" ref={panel}>{at && at.tab === tab ? <Entry r={at} /> : <p className="note">Pick a box to see what it unlocks.</p>}</div></div>}
+  </main>;
+}
+function Entry({ r }) {
+  const R = meta.research, ms = meta.milestones[r.ms];
+  return <><h2><Icon i={r.icon} s={36} />{cap(r.n)}</h2>{r.q && <p className="quote">{say(r.q)}</p>}
+    <p className="facts">{r.rp ? r.rp + " RP" : "Free"}{r.p.length > 0 && <> · needs {r.p.map((p, k) => <span key={p}>{k > 0 && ", "}<a href={"#/research/" + p}>{R[p].n}</a></span>)}</>}{ms && <> · milestone: {ms.n} ({ms.d.replace(/\.$/, "")})</>}</p>
+    {r.u.length > 0 && <><h3>Unlocks</h3><div className="slots">{r.u.filter(i => items[i]).map(i => <Slot key={i} i={i} size={32} />)}</div></>}
+    <div className="prose">{r.d.split("\n").filter(Boolean).map((p, k) => <p key={k}>{say(p)}</p>)}</div></>;
+}
+
+// ============================================================ chemistry
+const HAZ = { toxic: "☠ Toxic", corrosive: "⚠ Corrosive", oxidiser: "◎ Oxidiser", flammable: "♨ Flammable", harmful: "! Harmful", irritant: "! Irritant", water: "≈ Reacts with water", asphyxiant: "○ Asphyxiant in a closed room", "water life": "✿ Harmful to water life" };
+function Substance({ f, s: [n, mass, use, fact, hz] }) {
+  const lines = [`§8${pretty(f)}`, "", `§7✦ §fMolar mass§7: §f${mass.toFixed(2)} g/mol`, "", use && `§6Uses: §7${cap(use)}.`, fact && `§8§o${cap(fact)}`, "", hz.length ? "§cHazards: " + hz.map(h => HAZ[h] || h).join(" · ") : "§aHazards: None to speak of"].filter(l => l !== undefined && l !== null && l !== false);
+  const card = () => <div className="lore"><p className="name">{cap(n)}</p>{lines.map((l, k) => l ? <p key={k}><Mc text={l} /></p> : <p key={k} className="gap" />)}</div>;
+  const tip = useTip(card, null, n);
+  return <button className="sub" {...tip}><b>{pretty(f)}</b><small>{cap(n)}</small></button>;
+}
+function Chemistry() {
+  useTitle("Chemistry");
+  const c = useChem(), [tab, setTab] = useState("rx"), [q, setQ] = useState(""), [cat, setCat] = useState(""), [n, setN] = useState(80);
+  useEffect(() => setN(80), [q, cat, tab]);
+  const cats = useMemo(() => c ? [...c.reactions.reduce((m, r) => m.set(r[1], (m.get(r[1]) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]) : [], [c]);
+  const t = q.toLowerCase().trim(), T = [...t].map(d => "₀₁₂₃₄₅₆₇₈₉"[d] || d).join("");
+  const rx = c ? c.reactions.filter(r => (!cat || r[1] === cat) && (!t || r[0].toLowerCase().includes(T) || r[3].toLowerCase().includes(t) || r[1].includes(t))).sort((a, b) => (a[4] || 999) - (b[4] || 999)) : [];
+  const su = c ? Object.entries(c.substances).filter(([f, s]) => !t || f.toLowerCase().includes(t) || s[0].toLowerCase().includes(t)) : [];
+  const chemCraft = recipes.filter(r => r.k === "chemistry");
+  return <main id="chemistry"><h1>Chemistry</h1><p className="lead">Every reaction works with real amounts. A number means it's one of the 300 experiments in the recipe book.</p>
+    <Seg label="What to look at" value={tab} set={setTab} options={[["rx", "Reactions"], ["su", "Substances"], ["cr", "Crafts"]]} />
+    {!c ? <p className="note">Loading.</p> : tab === "cr" ? <><p className="note">Get the chemicals into a vessel, then use the item on it.</p>{chemCraft.map((r, k) => <Recipe key={k} r={r} names={c.substances} />)}</> : <>
+      <div className="line"><input type="search" value={q} placeholder={tab === "rx" ? "NaCl, blue, fizzes" : "Name or formula"} aria-label="Filter" spellCheck="false" onChange={e => setQ(e.target.value)} />
+        {tab === "rx" && <select aria-label="Kind of reaction" value={cat} onChange={e => setCat(e.target.value)}><option value="">Every kind</option>{cats.map(([k, v]) => <option key={k} value={k}>{cap(k)} ({v})</option>)}</select>}
+        <span className="note">{fmt(tab === "rx" ? rx.length : su.length)}</span></div>
+      {tab === "rx" ? <div className="rows">{rx.slice(0, n).map((r, k) => <div className="row rx" key={r[0] + k}><span className="no">{r[4] || ""}</span><div><b>{r[0]}</b><small>{say([r[2] === "mix" ? "just mix" : r[2], r[3]].filter(Boolean).join(". "))}</small></div><span className="ver">{r[1]}</span></div>)}</div>
+        : <div className="subs">{su.slice(0, n * 5).map(([f, s]) => <Substance key={f} f={f} s={s} />)}</div>}
+      {tab === "rx" && rx.length > n && <button className="quiet" onClick={() => setN(n + 200)}>Show more</button>}
+      {(tab === "rx" ? rx : su).length === 0 && <p className="empty">Nothing matches. Try a formula or a colour.</p>}
+    </>}
+  </main>;
+}
+
+// ============================================================ the page
+function App() {
+  const at = useRoute(), [p, query] = at.split("?"), s = p.split("/").filter(Boolean), id = s[0] === "item" ? fromPath(s[1], s[2]) : null, page = s[0] || "home";
+  const where = page === "item" ? p : page === "guide" || page === "research" ? page : p;
+  useEffect(() => { if (!(page === "guide" && s[1])) scrollTo(0, 0); }, [where]);
+  useEffect(() => {
+    const wide = innerWidth > 900, home = page === "home";
+    [Reactor.x, Reactor.y, Reactor.size, Reactor.dim] = home ? (wide ? [.74, .47, 1.05, 1] : [.5, .16, .9, .55]) : [.95, .98, 1.5, .25];
+    Reactor.calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Reactor.asleep = false; Reactor.wake(); Reactor.pulse(.5);
+    // away from home it settles and stops, so long pages scroll smoothly and phones stay cool
+    const t = home ? 0 : setTimeout(() => { Reactor.asleep = true; }, 2600);
+    return () => clearTimeout(t);
+  }, [page]);
+  return <TipProvider><Bar at={p} />
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "chemistry" ? <Chemistry />
+      : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
+    <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
+  </TipProvider>;
+}
+createRoot(document.getElementById("root")).render(<StrictMode><App /></StrictMode>);
