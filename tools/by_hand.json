@@ -1,0 +1,286 @@
+{
+ "techron_nuclear:sifted_ore": {
+  "why": "swirl gravel or sand in a gold pan",
+  "needs": [
+   "techron_nuclear:gold_pan"
+  ]
+ },
+ "material:c": {
+  "why": "coal and charcoal in the compressor",
+  "needs": [
+   "minecraft:coal"
+  ]
+ },
+ "techron_nuclear:pinch": {
+  "why": "washing gives a pinch or scoop of metal, the compressor packs it up",
+  "needs": [
+   "techron_nuclear:ore_washer"
+  ]
+ },
+ "techron_nuclear:scoop": {
+  "why": "washing gives a pinch or scoop of metal, the compressor packs it up",
+  "needs": [
+   "techron_nuclear:ore_washer"
+  ]
+ },
+ "techron_nuclear:pebble": {
+  "why": "washing gives a pinch or scoop of metal, the compressor packs it up",
+  "needs": [
+   "techron_nuclear:ore_washer"
+  ]
+ },
+ "techron_nuclear:bunch": {
+  "why": "washing gives a pinch or scoop of metal, the compressor packs it up",
+  "needs": [
+   "techron_nuclear:ore_washer"
+  ]
+ },
+ "techron_nuclear:pack": {
+  "why": "washing gives a pinch or scoop of metal, the compressor packs it up",
+  "needs": [
+   "techron_nuclear:ore_washer"
+  ]
+ },
+ "techron_nuclear:brick": {
+  "why": "washing gives a pinch or scoop of metal, the compressor packs it up",
+  "needs": [
+   "techron_nuclear:ore_washer"
+  ]
+ },
+ "techron_nuclear:crate": {
+  "why": "washing gives a pinch or scoop of metal, the compressor packs it up",
+  "needs": [
+   "techron_nuclear:ore_washer"
+  ]
+ },
+ "techron_nuclear:bronze_ingot": {
+  "why": "copper and tin in the smelter",
+  "needs": [
+   "techron_nuclear:smelter"
+  ]
+ },
+ "techron_nuclear:blueprint": {
+  "why": "use blueprint ink on paper at the drafting bench",
+  "needs": [
+   "techron_nuclear:drafting_bench"
+  ]
+ },
+ "techron_nuclear:spent_fuel_rod": {
+  "why": "what a reactor leaves of a fuel rod",
+  "needs": [
+   "techron_nuclear:leu_fuel_rod",
+   "techron_nuclear:reactor_controller",
+   "techron_nuclear:fuel_channel"
+  ]
+ },
+ "techron_nuclear:corium": {
+  "why": "a melted reactor",
+  "needs": [
+   "techron_nuclear:reactor_controller"
+  ]
+ },
+ "techron_nuclear:trinitite": {
+  "why": "sand under a bomb, when the server lets bombs touch blocks",
+  "needs": [
+   "techron_nuclear:firefly"
+  ]
+ },
+ "techron_nuclear:big_bell": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_nuclear:creative_power_supply": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_nuclear:creative_shaft_supply": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_nuclear:glow_test_block": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_chemistry:prepared_slide": {
+  "why": "stain a sample at the lab bench",
+  "needs": [
+   "techron_chemistry:iodine_stain"
+  ]
+ },
+ "techron_chemistry:micrograph": {
+  "why": "take a picture with a microscope and print it",
+  "needs": [
+   "techron_chemistry:printer"
+  ]
+ },
+ "techron_culinary:burnt_food": {
+  "why": "leave food on too long",
+  "needs": [
+   "techron_culinary:skillet"
+  ]
+ },
+ "techron_culinary:burnt_stew": {
+  "why": "never stir",
+  "needs": [
+   "techron_culinary:cooking_pot"
+  ]
+ },
+ "techron_culinary:mystery_stew": {
+  "why": "3 kinds of food without a recipe",
+  "needs": [
+   "techron_culinary:cooking_pot"
+  ]
+ },
+ "techron_culinary:custom_sandwich": {
+  "why": "bread at both ends",
+  "needs": [
+   "techron_culinary:stacking"
+  ]
+ },
+ "techron_culinary:birthday_cake": {
+  "why": "put candles in a cake on the cutting board",
+  "needs": [
+   "minecraft:cake"
+  ]
+ },
+ "techron_culinary:beef_jerky": {
+  "why": "hang it on the rack",
+  "needs": [
+   "techron_culinary:drying_rack"
+  ]
+ },
+ "techron_culinary:dried_fish": {
+  "why": "hang it on the rack",
+  "needs": [
+   "techron_culinary:drying_rack"
+  ]
+ },
+ "techron_culinary:dried_apple_slices": {
+  "why": "hang it on the rack",
+  "needs": [
+   "techron_culinary:drying_rack"
+  ]
+ },
+ "techron_culinary:tenderized_beef": {
+  "why": "pound it on the board",
+  "needs": [
+   "techron_culinary:meat_mallet"
+  ]
+ },
+ "techron_culinary:tenderized_pork": {
+  "why": "pound it on the board",
+  "needs": [
+   "techron_culinary:meat_mallet"
+  ]
+ },
+ "techron_culinary:chicken_cutlet": {
+  "why": "pound it on the board",
+  "needs": [
+   "techron_culinary:meat_mallet"
+  ]
+ },
+ "techron_celestial:moon_dust": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:helium_3": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:mars_rock": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:odd_sample": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:europa_ice": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:sulfur_frost": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:titan_tar": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:meteoric_iron": {
+  "why": "fly a drone there and bring it home",
+  "needs": [
+   "techron_celestial:drone",
+   "techron_celestial:rocket_pad",
+   "techron_celestial:rocket_stage",
+   "techron_celestial:rocket_fuel"
+  ]
+ },
+ "techron_celestial:meteorite": {
+  "why": "falls from the sky at night",
+  "needs": []
+ },
+ "techron_celestial:hydrogen_cell": {
+  "why": "point a star siphon at the right star",
+  "needs": [
+   "techron_celestial:star_siphon",
+   "techron_celestial:empty_cell"
+  ]
+ },
+ "techron_celestial:helium_cell": {
+  "why": "point a star siphon at the right star",
+  "needs": [
+   "techron_celestial:star_siphon",
+   "techron_celestial:empty_cell"
+  ]
+ },
+ "techron_celestial:heavy_cell": {
+  "why": "point a star siphon at the right star",
+  "needs": [
+   "techron_celestial:star_siphon",
+   "techron_celestial:empty_cell"
+  ]
+ },
+ "techron_celestial:neutron_fleck": {
+  "why": "point a star siphon at the right star",
+  "needs": [
+   "techron_celestial:star_siphon",
+   "techron_celestial:empty_cell"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+# techron wiki
+
+every item in the techron mods: its lore, recipes, uses, upgrades and how to get it.
+
+**https://devkamii.github.io/techron-wiki/**
+
+by kami.
+
+## after you change a mod
+
+```
+python tools/build_data.py     # reads the mod jars, writes src/data and src/art (needs pillow and numpy)
+npm install                    # first time only
+npm run build                  # writes the site to docs/
+```
+
+then run `publish.bat`. github pages serves the `docs` folder.
+
+`build_data.py` looks for the newest jars in `../techron client/launcher/pack`, so run the client's `build.ps1` first.
+
+| where | what |
+|---|---|
+| `tools/build_data.py` | items, lore, recipes, research and reactions, straight from the jars |
+| `tools/render.py` | draws the item pictures from the mods' own models |
+| `tools/vanilla.py` | small hand made pictures for vanilla ingredients |
+| `tools/code_lore.py` | tooltips of nations and seasons, which live in java. **change these by hand** when the mod changes |
+| `tools/by_hand.json` | how to get things that have no recipe |
+| `src/guide.js` | the words of the guide, and the key list |
+| `src/chains.js` | the upgrade paths |
+
+the address is also in the client mod (`TechronClient.WIKI`), techron core (`WikiScreen.URL`) and the launcher (`wikiURL` in main.go).
