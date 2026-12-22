@@ -163,6 +163,10 @@ function Item({ i }) {
         <p className="tags"><a className={"chip r-" + e.r} href={"#/items?rarity=" + e.r}>{cap(e.r)}</a>{e.m !== "minecraft" && <><a className="chip" href={"#/items?type=" + encodeURIComponent(e.t)}>{e.t}</a><a className="chip" href={"#/items?mod=" + e.m}>{MODS[e.m][0]}</a></>}<code>{i}</code></p>
         {family.length > 0 && <><h2>Comes in</h2><div className="slots">{[base, ...family].map(x => <Slot key={x} i={x} size={28} />)}</div></>}
 
+        {e.g && <><h2>How to use it</h2>
+          <ol className="how">{e.g.filter(l => !l.startsWith("!")).map(l => <li key={l}>{l}</li>)}</ol>
+          {e.g.filter(l => l.startsWith("!")).map(l => <p key={l} className="note">{l.slice(1)}</p>)}</>}
+
         <h2>How to get it</h2>
         {e.c && <p>Creative mode only.</p>}
         {re && <p className="need"><Icon i={re.icon} s={28} /><span>Unlock <a href={"#/research/" + e.re}>{re.n}</a> first{re.rp ? `, ${re.rp} RP` : ""}</span></p>}
@@ -212,7 +216,7 @@ function Guide({ at }) {
   useTitle("Guide");
   useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
   let n = 0;
-  return <main id="guide"><h1>Guide</h1><p className="lead">The road from a pan of gravel to a reactor. Hover anything to see what it does.</p>
+  return <main id="guide"><h1>Guide</h1><p className="lead">The road from a pan of gravel to a reactor. Hover anything to see what it does. In game, hold Shift on an item for its steps.</p>
     <div className="toc">{MAIN.map(([t, id]) => <a key={id} className="chip" href={"#/guide/" + id}>{t}</a>)}<a className="chip" href="#/guide/side">On the side</a></div>
     {MAIN.map(([t, id, l]) => { const from = n; n += l.length; const rp = l.reduce((s, x) => s + (meta.research[x[3]]?.rp || 0), 0); return <section key={id} id={id}><h2>{t}{rp > 0 && <small>{rp} RP to unlock</small>}</h2><Steps l={l} from={from} /></section>; })}
     <h1 id="side">On the side</h1><p className="lead">None of this waits for the rest. Start whenever you like.</p>

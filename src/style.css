@@ -183,6 +183,7 @@ dt { color: var(--dim); } dd { text-align: right; }
 /* guide */
 #guide section { scroll-margin-top: 70px; } #guide h1 + .lead { margin-bottom: 18px; } #side { margin-top: 56px; }
 #guide > section > h2 { font-size: 22px; margin-top: 44px; }
+.how { padding-left: 22px; display: grid; gap: 4px; } .how li::marker { color: var(--sky); }
 .steps { list-style: none; padding: 0; display: grid; gap: 8px; }
 .steps li { display: flex; gap: 16px; background: rgba(28, 29, 34, .92); border-radius: 14px; padding: 16px 18px; max-width: none; }
 .steps li > i { font-style: normal; color: var(--sky); font-variant-numeric: tabular-nums; min-width: 20px; }

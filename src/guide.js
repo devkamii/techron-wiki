@@ -50,15 +50,18 @@ export const MAIN = [
   ["Space", "space", [
     ["Look up", "Drag the night sky with a telescope and hold a faint star until it's sharp. The first one to find a star may name it.", of(S, "telescope"), null],
     ["Build a satellite bus", "Foil, gyroscopes, a star tracker, a flight computer and an ion thruster. You need alloys, advanced circuits and a power crystal before you can start.", of(S, "thermal_foil gyroscope star_tracker flight_computer ion_thruster satellite_bus payload_fairing"), null],
-    ["Launch something", "The Orrery is mission control and needs a rocket pad within 40 blocks. Every launch takes one rocket stage and 12 fuel.", of(S, "orrery rocket_pad rocket_stage rocket_fuel survey_satellite"), null],
-    ["Drive on another world", "Send a drone and see through its camera. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone relay_satellite moon_dust helium_3"), null],
+    ["Get the pad ready", "Place a Rocket Pad in the Overworld with open sky above it. Right-click it with a Rocket Stage, then with 12 Rocket Fuel. Every launch uses both up.", of(S, "rocket_pad rocket_stage rocket_fuel"), null],
+    ["Send up a satellite", "Right-click the loaded pad with the satellite, then right-click it with an empty hand. It counts down from 5 and goes. Sneak + right-click unloads the pad instead. A satellite stays up for 60 days, and you can have as many as you like.", of(S, "survey_satellite weather_satellite solar_satellite relay_satellite interceptor_satellite"), null],
+    ["Use what's up there", "Survey: scan for ore from the Orrery's orbit page. Weather: a forecast on the Orrery. Solar: place a Beam Receiver under open sky for 160 FE a tick. Relay: lets drones reach far worlds. Interceptor: stops one missile aimed within 200 blocks of your dishes.", of(S, "orrery receiver dish"), null],
+    ["Drive on another world", "Load the pad with the drone instead of a satellite. Right-click the Orrery (within 40 blocks), open Worlds and press Send. When it lands, take the camera, drive to a find, press Space to drill, then send it home. The capsule comes down near your pad. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone orrery relay_satellite moon_dust helium_3"), null],
     ["Drink from a star", "The star siphon draws plasma into empty cells. The Sun works by day, the rest at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
   ]],
   ["The last page", "end", [
     ["Quantum circuits", "16 boards, 32 doped wafers and 768 coal in each one.", of(N, "quantum_circuit carbonado flow_battery"), "quantum"],
     ["Everything the sun has", "A Dyson panel makes 800 J/t and works at night. The superconductor ring holds 160 MJ.", of(N, "dyson_panel superconductor_ring miner_android_3"), "everything_the_sun_has"],
     ["Warheads", "One core takes 4 high-assay uranium, 4 plutonium and a high voltage unit. This is meant to be very expensive.", of(N, "warhead_core arming_key firefly little_sun"), "warheads"],
-    ["Missiles", "Up to 30,000 blocks. Everyone near the target hears sirens 15 seconds before.", of(N, "launch_pad rocket_booster"), "missiles"],
+    ["Missiles", "Place a Launch Pad under open sky. Right-click it with a Rocket Booster, then with a bomb. Right-click with an empty hand, type the target, and launch with an Arming Key on you. Range is 30,000 blocks, and everyone near the target hears sirens 15 seconds before.", of(N, "launch_pad rocket_booster arming_key"), "missiles"],
+    ["Arm one by hand", "Place a bomb, right-click it, set the timer and press Arm. Or switch it to remote and fire it with a Detonator. Breaking a bomb makes it safe.", of(N, "little_sun detonator arming_key"), "warheads"],
     ["Morningstar", "Eight cores, helium-3 from the moon and a nether star.", of(N, "morningstar"), "fusion_stage"],
   ]],
 ];
@@ -85,6 +88,7 @@ export const SIDE = [
   ]],
   ["Your nation", T + "nation_table", [
     ["Found it", "Right-click a nation table. It costs $250 from your wallet, and you choose the name, government, colour and flag.", of(T, "nation_table")],
+    ["Build an army", "Military points come from platoon ground (25), soldiers (15), every satellite in orbit (150), every nuke (400) and each new kind of other weapon (10). A nuke counts while a citizen carries it, or it stands on your land or a launch pad, not while it's in a chest. /nation military shows the breakdown.", of(N, "little_sun launch_pad").concat(of(S, "survey_satellite"), of(W, "weather_satellite")), null],
     ["Claim land", "Each claim banner takes one chunk, from $500 out of the treasury. Every chunk costs more than the last.", of(T, "claim_banner map_table")],
     ["Make it yours", "Paint a flag, hang banners and print posters.", of(T, "flag_pole land_wall_banner land_poster land_nation_sign")],
     ["Stay in touch", "The field radio talks to your nation only. The pocket scanner shows your land and nearby mobs.", of(T, "land_field_radio land_pocket_scanner")],
@@ -105,5 +109,5 @@ export const SIDE = [
 ];
 export const KEYS = [
   ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings"], ["F10", "Streamer mode"],
-  ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["/season", "Today's season"],
+  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["/season", "Today's season"],
 ];

@@ -125,6 +125,9 @@ for m in MODS:
             rar = g[2].lower() if g and g[2] else COL.get(g[1], 'common') if g else 'common'
             kind = g[3].title() if g else ''
         e = {'n': name, 'm': m, 'r': rar, 't': kind or ('Element' if n in GRAMS else 'Item'), 'l': lore}
+        how = LANG.get(f'guide.{ns}.{n}')
+        if how:
+            e['g'] = how.split('\n')   # the steps the game shows on shift
         if n in GRAMS and m == 'nuclear':
             e['s'] = [['weighs', f'{GRAMS[n]:,} g'], ['holds', 'one element, with a purity']]
         if n in CREATIVE:
