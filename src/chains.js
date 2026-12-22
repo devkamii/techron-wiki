@@ -5,7 +5,17 @@ export const CHAINS = [
   ["Power", [
     ["Turning a shaft", "Speed for machines, strength for more of them. Several sources on one shaft add up.", of(N, "hand_crank water_wheel stirling_engine large_water_wheel")],
     ["Making electricity", "A motor turned backwards works too, but a dynamo wastes less. The turbine needs a reactor.", of(N, "motor dynamo steam_turbine")],
-    ["Moving electricity", "One line carries 60 A. A transformer gets far more power through the same cable.", of(N, "cable glass_cable transformer")],
+    ["Solar panels", "Each one is made out of four of the one before.", of(N, "solar_panel mono_solar_panel concentrator_panel space_grade_panel dyson_panel")],
+    ["Generators", "Every one has a converter inside, so they can share a line.", of(N, "combustion_generator wind_turbine geothermal_generator rtg bio_reactor lightning_tower")],
+    ["Batteries", "", of(N, "battery battery_bank lithium_battery flow_battery superconductor_ring")],
+    ["Moving electricity", "A line trips at the limit of its thinnest cable. A transformer gets far more power through the same one.", of(N, "cable glass_cable heavy_cable superconducting_cable transformer")],
+  ]],
+  ["Industry", [
+    ["Metal", "", of(N, "steel_ingot damascus_steel hardened_alloy reinforced_alloy")],
+    ["Carbon", "192 coal for one diamond.", of(N, "carbon_lump compressed_carbon carbon_chunk synthetic_diamond carbonado")],
+    ["Silicon", "", of(N, "raw_silicon silicon_boule silicon_wafer doped_wafer solar_cell multi_junction_cell")],
+    ["Circuits", "", of(N, "circuit_board advanced_circuit quantum_circuit")],
+    ...["miner", "farmer", "woodcutter", "fisher", "guard"].map(k => [k[0].toUpperCase() + k.slice(1) + " androids", "", of(N, [1, 2, 3].map(t => `${k}_android_${t}`).join(" "))]),
   ]],
   ["Fluids", [
     ["Holding fluid", "", of(N, "tank column_tank poly_tank pressure_vessel")],

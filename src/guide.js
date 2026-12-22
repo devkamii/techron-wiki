@@ -29,6 +29,16 @@ export const MAIN = [
     ["Make something useful", "Some mixtures turn into items: coloured glass, dyes, hand warmers and grenades.", of(C, "hand_warmer npk_fertiliser concussion_grenade"), null],
     ["Look closer", "The electron microscope shows what any item is made of. It needs a high voltage unit, and so do reactors later.", of(C, "light_microscope electron_microscope high_voltage_unit"), null],
   ]],
+  ["Industry", "industry", [
+    ["Make steel", "An ore crusher gets two dusts out of one raw ore. An arc furnace turns 2 iron and 2 coal into steel. Two steel make a plate, and nearly every machine from here on starts with a frame of them.", of(N, "ore_crusher arc_furnace steel_ingot steel_plate machine_frame"), "heavy_industry"],
+    ["Burn something", "The combustion generator eats any furnace fuel. A bio press turns crops and leaves into pellets.", of(N, "combustion_generator bio_press bio_pellet wind_turbine battery_bank"), "burning_things"],
+    ["Hunt for rare earths", "The magnetic separator finds a pinch in slag and sifted ore. Clay sometimes holds lithium. You need them for magnets and servos.", of(N, "magnetic_separator rare_earth_dust lithium_salt magnet servo"), "magnets"],
+    ["Press a diamond", "192 coal in four steps. You'll need a lot of these.", of(N, "diamond_press carbon_lump compressed_carbon carbon_chunk synthetic_diamond"), "under_pressure"],
+    ["Grow silicon", "Raw silicon, one perfect crystal, four wafers, then dope them. Boards are made of wafers.", of(N, "crystal_grower silicon_boule wafer_saw silicon_wafer doped_wafer circuit_board advanced_circuit"), "circuits"],
+    ["Catch the sun", "The first panel gives 2 J/t. Every better one is built out of four of the last, so a Dyson panel has 256 of the first inside.", of(N, "solar_panel mono_solar_panel concentrator_panel space_grade_panel dyson_panel"), "first_light"],
+    ["Let machines do the chores", "Grow crops, breed animals, collect experience, break and place blocks.", of(N, "crop_accelerator auto_breeder xp_collector item_magnet block_breaker block_placer"), "helping_hands"],
+    ["Build an android", "Put it down, right-click it and write it a program out of words. It runs on a dock or on coal.", of(N, "miner_android_1 farmer_android_1 woodcutter_android_1 fisher_android_1 guard_android_1 android_dock"), "androids"],
+  ]],
   ["Splitting atoms", "reactor", [
     ["Get protected first", "A geiger counter clicks when it's bad. Each piece of the hazmat suit keeps out 24 %.", of(N, "geiger_counter hazmat_helmet hazmat_chestplate hazmat_leggings hazmat_boots iodine_tablets"), "radioactivity"],
     ["Split your first atom", "The fission chamber fires one neutron at one atom. Every new pair of pieces pays 3 RP.", of(N, "fission_chamber"), "splitting_atoms"],
@@ -39,11 +49,14 @@ export const MAIN = [
   ]],
   ["Space", "space", [
     ["Look up", "Drag the night sky with a telescope and hold a faint star until it's sharp. The first one to find a star may name it.", of(S, "telescope"), null],
-    ["Launch something", "The Orrery is mission control and needs a rocket pad within 40 blocks. Every launch takes one rocket stage and 4 fuel.", of(S, "orrery rocket_pad rocket_stage rocket_fuel survey_satellite"), null],
+    ["Build a satellite bus", "Foil, gyroscopes, a star tracker, a flight computer and an ion thruster. You need alloys, advanced circuits and a power crystal before you can start.", of(S, "thermal_foil gyroscope star_tracker flight_computer ion_thruster satellite_bus payload_fairing"), null],
+    ["Launch something", "The Orrery is mission control and needs a rocket pad within 40 blocks. Every launch takes one rocket stage and 12 fuel.", of(S, "orrery rocket_pad rocket_stage rocket_fuel survey_satellite"), null],
     ["Drive on another world", "Send a drone and see through its camera. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone relay_satellite moon_dust helium_3"), null],
     ["Drink from a star", "The star siphon draws plasma into empty cells. The Sun works by day, the rest at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
   ]],
   ["The last page", "end", [
+    ["Quantum circuits", "16 boards, 32 doped wafers and 768 coal in each one.", of(N, "quantum_circuit carbonado flow_battery"), "quantum"],
+    ["Everything the sun has", "A Dyson panel makes 800 J/t and works at night. The superconductor ring holds 160 MJ.", of(N, "dyson_panel superconductor_ring miner_android_3"), "everything_the_sun_has"],
     ["Warheads", "One core takes 4 high-assay uranium, 4 plutonium and a high voltage unit. This is meant to be very expensive.", of(N, "warhead_core arming_key firefly little_sun"), "warheads"],
     ["Missiles", "Up to 30,000 blocks. Everyone near the target hears sirens 15 seconds before.", of(N, "launch_pad rocket_booster"), "missiles"],
     ["Morningstar", "Eight cores, helium-3 from the moon and a nether star.", of(N, "morningstar"), "fusion_stage"],

@@ -29,3 +29,19 @@ then run `publish.bat`. github pages serves the `docs` folder.
 | `src/chains.js` | the upgrade paths |
 
 the address is also in the client mod (`TechronClient.WIKI`), techron core (`WikiScreen.URL`) and the launcher (`wikiURL` in main.go).
+
+<!-- techron-links -->
+## techron
+
+[wiki](https://devkamii.github.io/techron-wiki/) · [design notes](https://github.com/devkamii/techron-design)
+
+| repo | what |
+|---|---|
+| [techron-nuclear](https://github.com/devkamii/techron-nuclear) | science and machines |
+| [techron-chemistry](https://github.com/devkamii/techron-chemistry) | hands-on chemistry |
+| [techron-culinary](https://github.com/devkamii/techron-culinary) | cooking and furniture |
+| [techron-core](https://github.com/devkamii/techron-core) | hud |
+| [techron-nations](https://github.com/devkamii/techron-nations) | nations and economy |
+| [techron-seasons](https://github.com/devkamii/techron-seasons) | seasons and weather |
+| [techron-celestial](https://github.com/devkamii/techron-celestial) | space |
+| [techron-client](https://github.com/devkamii/techron-client) | the client and launcher |
