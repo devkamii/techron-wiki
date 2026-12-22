@@ -588,15 +588,67 @@
   "needs": []
  },
  "techron_frontier:bronze_medal": {
-  "why": "reach bronze in a harvest contest",
+  "why": "finish in the top 60 % of a harvest contest",
   "needs": []
  },
  "techron_frontier:silver_medal": {
-  "why": "reach silver in a harvest contest",
+  "why": "finish in the top 30 % of a harvest contest",
   "needs": []
  },
  "techron_frontier:gold_medal": {
-  "why": "reach gold in a harvest contest",
+  "why": "finish in the top 10 % of a harvest contest",
+  "needs": []
+ },
+ "techron_frontier:tide_pearl": {
+  "why": "dropped by sea creatures, and very rarely in any catch",
+  "needs": []
+ },
+ "techron_frontier:arcane_tome": {
+  "why": "the rarest drop of leviathans, sea guardians and ghosts, or in a chest in the glacite tunnels",
+  "needs": []
+ },
+ "techron_frontier:heartwood": {
+  "why": "one log in 500, when you chop it with an axe",
+  "needs": []
+ },
+ "techron_frontier:leviathan_scale": {
+  "why": "dropped by a leviathan. they come up from fishing 30",
+  "needs": []
+ },
+ "techron_frontier:sorrow": {
+  "why": "dropped by a ghost in the glacite tunnels, about one in 800",
+  "needs": []
+ },
+ "techron_nations:government_wand": {
+  "why": "operators only: /nations central setup",
+  "needs": []
+ },
+ "techron_frontier:ghost_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:sea_walker_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:sea_archer_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:sea_leech_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:sea_guardian_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:leviathan_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:garden_pest_spawn_egg": {
+  "why": "creative only",
   "needs": []
  }
 }

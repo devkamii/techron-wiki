@@ -99,7 +99,7 @@ export const SIDE = [
     ["Know your stats", "Mining Fortune of 100 doubles what you get. Pristine is the chance for a rough gem to come out flawed. Press J to see all of your numbers.", []],
     ["Use the forge", "It works in real time, even while you're away. It presses gems, refines metal and builds every drill.", of(F, "forge refined_mithril fuel_canister drill_motor mithril_drill_226")],
     ["Drill", "Drills run on fuel. Click a barrel of oil, biofuel or volta onto one, and an engine, a tank and a module to make it better. The gauntlet needs no fuel and doubles a quarter of your gems.", of(F, "oil_barrel biofuel volta mithril_engine mithril_tank goblin_omelette gemstone_gauntlet sovereign_drill")],
-    ["Fill the slots", "Click gems onto gear with free slots. 80 of one quality make one of the next.", of(F, "rough_ruby flawed_ruby fine_ruby flawless_ruby perfect_ruby")],
+    ["Fill the slots", "Click gems onto gear with free slots. 40 of one quality make one of the next, and 4 flawless ones a perfect one.", of(F, "rough_ruby flawed_ruby fine_ruby flawless_ruby perfect_ruby")],
     ["Open chests", "They turn up while you mine and stand around in the caves. They hold gems, powder and parts you can't find anywhere else.", of(F, "treasure_chest sovereign_fragment nimbus_pickaxe corleone")],
   ]],
   ["Miner's Glory", F + "bejeweled_handle", [
@@ -110,19 +110,59 @@ export const SIDE = [
   ["Farming for fortune", F + "wheat_hoe_1", [
     ["Farming Fortune", "100 of it doubles your harvest. It shows on your HUD while you hold a hoe, and you can put it anywhere in the HUD editor (M).", of(F, "rookie_hoe allgrain_hoe grand_allgrain_hoe")],
     ["Get the right hoe", "Every crop has its own in three tiers. It counts what you harvest and keeps getting better.", of(F, "wheat_hoe_1 wheat_hoe_2 wheat_hoe_3 melon_dicer_1 cactus_knife_1")],
-    ["Win contests", "Every hour there is a 20 minute harvest contest for one crop. Tickets and medals buy hoes and armor at the farmers' market.", of(F, "farmers_market harvest_ticket bronze_medal silver_medal gold_medal")],
+    ["Win contests", "Every hour there is a 20 minute harvest contest for one crop. It needs 5 players online, Farming 10 and 100 harvested. Your place decides the medal: the top 60 % get bronze, 30 % silver, 10 % gold, 5 % platinum, 2 % diamond. Medals and tickets buy hoes and armor at the farmers' market.", of(F, "farmers_market harvest_ticket bronze_medal silver_medal gold_medal")],
     ["Let it replant", "Replenish is an enchantment for hoes and axes. It takes one seed out of the harvest and plants the crop again.", []],
+    ["Start a garden", "/garden turns the chunk you stand in into a farm plot. The first is free, the next cost tickets. Milestones and visitors who want crops raise your garden level, which gives more plots and better growth.", []],
+    ["Let your hands rest", "/farmspeed sets how fast you walk with a hoe. K starts the farming macro: it keeps walking the way you were going, breaks what it passes and turns around where the row ends.", []],
     ["Dress for the field", "From the farmhand set to the ferment set, each with a full set bonus.", of(F, "farmhand_helmet melon_helmet croplet_helmet squash_helmet ferment_helmet")],
   ]],
   ["Fighting", F + "feral_fang", [
-    ["Health and Defense", "Ten hearts are 100 Health, and gear can add more. 100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate sorrow_chestplate")],
+    ["Health and Defense", "Ten hearts are 100 Health, and gear can add more. 100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate")],
     ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does.", of(F, "fang_dagger sunder_axe feral_fang feral_chestplate")],
     ["What lives down there", "Goblins and golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each one drops something you need.", of(F, "goblin_egg precursor_part volta sludge_juice magma_core worm_membrane glacite_jewel")],
   ]],
   ["Minions", F + "diamond_minion", [
-    ["Place one", "It works while you're away, and even with the world closed. 36 kinds, 11 tiers. The rare ones are slow: a diamond takes 2 hours.", of(F, "cobblestone_minion iron_minion wheat_minion diamond_minion")],
+    ["Place one", "It works while you're away, and even with the world closed. 36 kinds, 11 tiers. It needs its own ground, a 5 by 5 floor of the right block, or it gets sad and stops. The rare ones are slow: a diamond takes 2 hours.", of(F, "cobblestone_minion iron_minion wheat_minion diamond_minion")],
     ["Hurry it up", "Give it fuel in its own screen, and raise its tier with what it makes.", ["minecraft:coal"].concat(of(F, "oil_barrel volta magma_core"))],
+    ["Empty it", "It never fills up. Take 1, 64 or everything. Only you can, and the people you /trust.", []],
     ["Get more room", "You start with 5. Every 8 levels of farming, mining and combat together make room for one more.", []],
+  ]],
+  ["Your Techron Level", F + "leviathan_scale", [
+    ["Everything counts", "Skills, Miner's Glory, commissions, the garden, minions, advancements from every mod, playing, fighting and travelling. 100 points are a level. It stands in front of your name in chat and the player list.", []],
+    ["What it opens", "3: Sack of Sacks. 5: Wardrobe. 8: Portable Vault. 10: a second job. 20: a third job.", []],
+    ["Find any menu", "/menu opens all of them. /stats shows your numbers, /lb the leaderboards, /shop buys almost anything from you for next to nothing, /ah is the auction house.", []],
+  ]],
+  ["Carrying more", F + "large_mining_sack", [
+    ["Sacks", "Right-click a sack to put it away for good. What you gather then goes there by itself, and /sacks gets it back.", of(F, "small_mining_sack small_gem_sack small_farming_sack small_foraging_sack small_fishing_sack")],
+    ["Compactors", "Press 160 of something into 1 and back whenever you like. A personal compactor does it while you gather.", of(F, "personal_compactor_4000 personal_compactor_7000 dense_cobblestone")],
+    ["Storage units", "One kind of item, a whole lot of it. Right-click puts in, a hit takes out.", of(F, "wooden_unit diamond_unit")],
+    ["Wardrobe and vault", "/wardrobe swaps whole armor sets. /vault is a chest you have everywhere.", []],
+  ]],
+  ["Enchanting your way", F + "arcane_tome", [
+    ["Pick what you want", "An enchanting table opens a list of everything that fits the item, from every mod. Pick one and pay with levels. Sneak to get the old table.", ["minecraft:enchanting_table"]],
+    ["Bookshelves still matter", "Better levels need more of them around the table.", ["minecraft:bookshelf"]],
+    ["The last level", "The rarest enchantments need an arcane tome for their last level. You may play a long time before you see one.", of(F, "arcane_tome")],
+    ["Let machines do it", "The auto enchanter and disenchanter take these books too.", of(N, "auto_enchanter auto_disenchanter")],
+  ]],
+  ["Woods and water", F + "treecapitator", [
+    ["Chop", "Foraging Fortune gives more logs. Better axes take more of the tree at once. One log in 500 is heartwood.", of(F, "rookie_axe jungle_axe treecapitator heartwood_axe heartwood")],
+    ["Fish", "Fishing Speed makes them bite sooner. Sea Creature Chance decides how often something fishes back.", of(F, "rookie_rod prism_rod tide_rod storm_rod leviathan_rod tide_pearl")],
+    ["Go deeper", "Sea walkers come first. Guardians need Fishing 20, the leviathan 30.", of(F, "leviathan_scale tidal_chestplate")],
+  ]],
+  ["Getting around and building", F + "launch_pad", [
+    ["Go home", "/home takes you to your nation's capital, /spawn to the server's spawn. Stand still for 3 seconds.", []],
+    ["Move faster", "A hook pulls you, a staff skips 8 blocks, a line of launch pads makes a road.", of(F, "grappling_hook blink_staff launch_pad")],
+    ["Build big", "The wand carries a wall on by one layer. The canal wand runs water from one end to the other. Both do 50 blocks at once, and only on land your nation has claimed.", of(F, "builders_wand water_wand")],
+  ]],
+  ["The long goal", F + "sorrow_chestplate", [
+    ["Magic Find", "It raises every odd in the mod a little. It never makes a rare thing common.", of(F, "fine_citrine")],
+    ["Hunt what you can't see", "Ghosts drift through the glacite tunnels. You only see them up close. About one in 800 leaves sorrow behind.", of(F, "sorrow")],
+    ["Forge the set", "Every piece needs something from the end of every road: the mines, the fields, the woods, the sea and the wither. The whole set gives 100 Magic Find.", of(F, "sorrow_helmet sorrow_chestplate sorrow_leggings sorrow_boots")],
+  ]],
+  ["A world government", "techron_nations:government_wand", [
+    ["Set it up", "Optional, and only for operators. /nations central setup gives you the wand. Mark two corners of a building, then pick who sits in it: admins, nation leaders, elected people, or leaders with an admin veto.", ["techron_nations:government_wand"]],
+    ["Take a seat", "Sit on any stairs in the building, or type /council inside it. Seats can propose news, a world tax, grants, and closing or opening the founding of new nations.", []],
+    ["Vote", "More than half of the seats passes it. The building is protected and nobody can claim it.", []],
   ]],
   ["Seasons", W + "barometer", [
     ["Four seasons, 7 days each", "That's the default. A server can change it. /season shows today.", of(W, "barometer")],
@@ -140,5 +180,5 @@ export const SIDE = [
 ];
 export const KEYS = [
   ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings"], ["F10", "Streamer mode"],
-  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["/season", "Today's season"],
+  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["/menu", "All Frontier menus"], ["/ah", "Auction house"], ["/home", "To your nation's capital"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
 ];
