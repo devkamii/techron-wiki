@@ -51,9 +51,9 @@ export const MAIN = [
     ["Look up", "Drag the night sky with a telescope and hold a faint star until it's sharp. The first one to find a star may name it.", of(S, "telescope"), null],
     ["Build a satellite bus", "Foil, gyroscopes, a star tracker, a flight computer and an ion thruster. You need alloys, advanced circuits and a power crystal before you can start.", of(S, "thermal_foil gyroscope star_tracker flight_computer ion_thruster satellite_bus payload_fairing"), null],
     ["Get the pad ready", "Place a Rocket Pad in the Overworld with open sky above it. Right-click it with a Rocket Stage, then with 12 Rocket Fuel. Every launch uses both up.", of(S, "rocket_pad rocket_stage rocket_fuel"), null],
-    ["Send up a satellite", "Right-click the loaded pad with the satellite, then right-click it with an empty hand. It counts down from 5 and goes. Sneak + right-click unloads the pad instead. A satellite stays up for 60 days, and you can have as many as you like.", of(S, "survey_satellite weather_satellite solar_satellite relay_satellite interceptor_satellite"), null],
+    ["Send up a satellite", "Right-click the Orrery within 40 blocks of a pad, open Satellites and press Load next to each one you carry. Up to 6 go on one rocket, and the stage and the fuel come out of your pockets too. Then press Launch into orbit. By hand works as well: right-click the pad with everything, then with an empty hand. Sneak + right-click unloads it. A satellite stays up for 60 days, and you can have as many as you like.", of(S, "survey_satellite weather_satellite solar_satellite relay_satellite interceptor_satellite"), null],
     ["Use what's up there", "Survey: scan for ore from the Orrery's orbit page. Weather: a forecast on the Orrery. Solar: place a Beam Receiver under open sky for 160 FE a tick. Relay: lets drones reach far worlds. Interceptor: stops one missile aimed within 200 blocks of your dishes.", of(S, "orrery receiver dish"), null],
-    ["Drive on another world", "Load the pad with the drone instead of a satellite. Right-click the Orrery (within 40 blocks), open Worlds and press Send. When it lands, take the camera, drive to a find, press Space to drill, then send it home. The capsule comes down near your pad. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone orrery relay_satellite moon_dust helium_3"), null],
+    ["Drive on another world", "Load the pad with the drone, by hand or from the Orrery (within 40 blocks). Satellites can ride along. Open Worlds and press Send. When it lands, take the camera, drive to a find, press Space to drill, then send it home. The capsule comes down near your pad. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone orrery relay_satellite moon_dust helium_3"), null],
     ["Drink from a star", "The star siphon draws plasma into empty cells. The Sun works by day, the rest at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
   ]],
   ["The last page", "end", [
@@ -99,7 +99,7 @@ export const SIDE = [
     ["Know your stats", "Mining Fortune of 100 doubles what you get. Pristine is the chance for a rough gem to come out flawed. Press J to see all of your numbers.", []],
     ["Use the forge", "It works in real time, even while you're away. It presses gems, refines metal and builds every drill.", of(F, "forge refined_mithril fuel_canister drill_motor mithril_drill_226")],
     ["Drill", "Drills run on fuel. Click a barrel of oil, biofuel or volta onto one, and an engine, a tank and a module to make it better. The gauntlet needs no fuel and doubles a quarter of your gems.", of(F, "oil_barrel biofuel volta mithril_engine mithril_tank goblin_omelette gemstone_gauntlet sovereign_drill")],
-    ["Fill the slots", "Click gems onto gear with free slots. 40 of one quality make one of the next, and 4 flawless ones a perfect one.", of(F, "rough_ruby flawed_ruby fine_ruby flawless_ruby perfect_ruby")],
+    ["Fill the slots", "Click gems onto gear with free slots. 40 of one quality make one of the next, and 4 flawless ones a perfect one. A personal compactor goes all the way by itself.", of(F, "rough_ruby flawed_ruby fine_ruby flawless_ruby perfect_ruby")],
     ["Open chests", "They turn up while you mine and stand around in the caves. They hold gems, powder and parts you can't find anywhere else.", of(F, "treasure_chest sovereign_fragment nimbus_pickaxe corleone")],
   ]],
   ["Miner's Glory", F + "bejeweled_handle", [
@@ -117,9 +117,10 @@ export const SIDE = [
     ["Dress for the field", "From the farmhand set to the ferment set, each with a full set bonus.", of(F, "farmhand_helmet melon_helmet croplet_helmet squash_helmet ferment_helmet")],
   ]],
   ["Fighting", F + "feral_fang", [
-    ["Health and Defense", "Ten hearts are 100 Health, and gear can add more. 100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate")],
+    ["Health and Defense", "Ten hearts are 100 Health, and gear can add more. The ten hearts on your screen always show how much of all of it is left, and food heals a share of it. 100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate")],
     ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does.", of(F, "fang_dagger sunder_axe feral_fang feral_chestplate")],
     ["What lives down there", "Goblins and golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each one drops something you need.", of(F, "goblin_egg precursor_part volta sludge_juice magma_core worm_membrane glacite_jewel")],
+    ["Fill the Bestiary", "/bestiary lists every mob there is and what the ones down here drop. Each has 12 tiers. Every tier is a Techron point, every 5 are +1 Health and every 20 +1 Magic Find.", []],
   ]],
   ["Minions", F + "diamond_minion", [
     ["Place one", "It works while you're away, and even with the world closed. 36 kinds, 11 tiers. It needs its own ground, a 5 by 5 floor of the right block, or it gets sad and stops. The rare ones are slow: a diamond takes 2 hours.", of(F, "cobblestone_minion iron_minion wheat_minion diamond_minion")],
@@ -128,18 +129,20 @@ export const SIDE = [
     ["Get more room", "You start with 5. Every 8 levels of farming, mining and combat together make room for one more.", []],
   ]],
   ["Your Techron Level", F + "leviathan_scale", [
-    ["Everything counts", "Skills, Miner's Glory, commissions, the garden, minions, advancements from every mod, playing, fighting and travelling. 100 points are a level. It stands in front of your name in chat and the player list.", []],
+    ["Everything counts", "Skills, Miner's Glory, commissions, the garden, minions, the Bestiary, advancements from every mod, playing, fighting and travelling. 100 points are a level. It stands in front of your name in chat and the player list.", []],
+    ["See what's next", "/level shows your progress, where the points come from and what every level pays: money, research points and 1 Health. Every tenth pays five times as much.", []],
     ["What it opens", "3: Sack of Sacks. 5: Wardrobe. 8: Portable Vault. 10: a second job. 20: a third job.", []],
     ["Find any menu", "/menu opens all of them. /stats shows your numbers, /lb the leaderboards, /shop buys almost anything from you for next to nothing, /ah is the auction house.", []],
   ]],
   ["Carrying more", F + "large_mining_sack", [
     ["Sacks", "Right-click a sack to put it away for good. What you gather then goes there by itself, and /sacks gets it back.", of(F, "small_mining_sack small_gem_sack small_farming_sack small_foraging_sack small_fishing_sack")],
-    ["Compactors", "Press 160 of something into 1 and back whenever you like. A personal compactor does it while you gather.", of(F, "personal_compactor_4000 personal_compactor_7000 dense_cobblestone")],
+    ["Compactors", "Press 160 of something into 1 and back whenever you like. 160 of those make a brick, and 160 bricks a crate. A personal compactor does it while you gather: shift-click in /compactor to pick how far it goes.", of(F, "personal_compactor_4000 personal_compactor_7000 dense_cobblestone brick_cobblestone crate_cobblestone")],
+    ["Sell without thinking", "/autosell sells what you put on its list to the Admin Shop every 5 seconds, out of your sacks too.", []],
     ["Storage units", "One kind of item, a whole lot of it. Right-click puts in, a hit takes out.", of(F, "wooden_unit diamond_unit")],
     ["Wardrobe and vault", "/wardrobe swaps whole armor sets. /vault is a chest you have everywhere.", []],
   ]],
   ["Enchanting your way", F + "arcane_tome", [
-    ["Pick what you want", "An enchanting table opens a list of everything that fits the item, from every mod. Pick one and pay with levels. Sneak to get the old table.", ["minecraft:enchanting_table"]],
+    ["Pick what you want", "An enchanting table opens a list of everything that fits the item, from every mod. Point at one to read what it does, pick one and pay with levels. Sneak to get the old table.", ["minecraft:enchanting_table"]],
     ["Bookshelves still matter", "Better levels need more of them around the table.", ["minecraft:bookshelf"]],
     ["The last level", "The rarest enchantments need an arcane tome for their last level. You may play a long time before you see one.", of(F, "arcane_tome")],
     ["Let machines do it", "The auto enchanter and disenchanter take these books too.", of(N, "auto_enchanter auto_disenchanter")],
@@ -167,7 +170,7 @@ export const SIDE = [
   ["Seasons", W + "barometer", [
     ["Four seasons, 7 days each", "That's the default. A server can change it. /season shows today.", of(W, "barometer")],
     ["Plant at the right time", "Out of season crops creep along at 20 %, and in winter they stop. Under glass they grow all year.", []],
-    ["Dress for it", "Above 36 °C in the open you get hungry. Below -8 °C you freeze, unless you wear leather or stand by a fire.", of(W, "field_thermometer")],
+    ["Dress for it", "Above 36 °C in the open you get hungry. Below -8 °C you freeze, unless you wear any piece of armor or stand by a fire.", of(W, "field_thermometer")],
     ["See it coming", "A barometer shows the next two days. Launch a weather satellite and you see a week.", of(W, "weather_panel weather_satellite")],
   ]],
   ["Bottling the year", W + "season_still", [
@@ -180,5 +183,5 @@ export const SIDE = [
 ];
 export const KEYS = [
   ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings"], ["F10", "Streamer mode"],
-  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["/menu", "All Frontier menus"], ["/ah", "Auction house"], ["/home", "To your nation's capital"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
+  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["/menu", "All Frontier menus"], ["/level", "Your Techron Level and its rewards"], ["/bestiary", "Every mob you've killed"], ["/autosell", "Sells what you pick by itself"], ["/heal, /feed", "Operators only"], ["/ah", "Auction house"], ["/home", "To your nation's capital"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
 ];
