@@ -37,9 +37,15 @@ export const CHAINS = [
   ["The kitchen", [
     ["Pots", "", of(K, "saucepan cooking_pot cauldron_pot")],
     ["Heat", "", of(K, "brick_hearth iron_stove electric_stove")],
+    ["Knives", "Each one makes the cutting marks wider.", of(K, "kitchen_knife steel_knife damascus_knife carbonado_knife")],
+    ["Cheese", "Four of one make one of the next.", of(K, "cheese aged_cheese vintage_cheese")],
+    ["Robot chefs", "Mk3 is built out of two Mk2.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3")],
   ]],
   ["Sky", [
     ["Forecasts", "The satellite makes every forecast reach a week ahead.", of(W, "barometer weather_panel weather_satellite")],
+    ["Sprinklers", "Each one takes four of the one before.", of(W, "sprinkler_1 sprinkler_2 sprinkler_3")],
+    ["Climate", "The lamp is for crops. The controllers look after people too.", of(W, "grow_lamp climate_controller_1 climate_controller_2 climate_controller_3")],
+    ["Turning the year", "From one bottle of dew to a new season.", of(W, "spring_dew spring_crystal heart_of_the_year season_engine")],
     ["Plasma", "Which one you get depends on the star you point the siphon at.", of(S, "hydrogen_cell helium_cell heavy_cell neutron_fleck")],
   ]],
 ];

@@ -242,6 +242,15 @@ C = 'techron_culinary:'
 ST = {'bowl': 'mixing_bowl', 'pot': 'cooking_pot'}
 for r in cat['recipes']:
     add('kitchen', [{'o': p} for p in r['parts']], [res({'id': r['result'], 'count': r['count']})], C + ST.get(r['station'], r['station']), None, [secs(r['ticks'])])
+for w in cat['works']:
+    fe = cat['machines'][w['machine']]
+    add('machine', [{'o': o, **({'n': n} if n > 1 else {})} for o, n in w['in']], [res({'id': w['result'], 'count': w['count']})], C + w['machine'], None, [secs(w['ticks']), f'{fe} FE/t' if fe else 'needs no power'])
+sea = load(R['seasons'] + '/techron_seasons_works.json')
+for e in sea['still']:
+    when = 'only in ' + e['season'].lower() if 'season' in e else 'only on days with ' + ' or '.join({'CLEAR': 'a clear sky', 'STORM': 'a thunderstorm', 'HEATWAVE': 'a heatwave', 'BLIZZARD': 'a blizzard'}.get(x, x.lower()) for x in e['weathers'])
+    add('machine', [{'o': ['minecraft:glass_bottle']}], [res(e['result'])], 'techron_seasons:season_still', None, [when, secs(sea['still_ticks']), '200 FE/t'])
+for r in sea['condenser']:
+    add('machine', [{'o': [i], **({'n': n} if n > 1 else {})} for i, n in r['in']], [res({'id': r['result'], 'count': r['count']})], 'techron_seasons:essence_condenser', None, [secs(r['ticks']), '400 FE/t'])
 for a, b, n in cat['cuts']:
     add('cutting', [{'o': [a]}], [res({'id': b, 'count': int(n)})], C + 'cutting_board')
 for a, b in cat['dried']:

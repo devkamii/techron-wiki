@@ -70,6 +70,13 @@ export const SIDE = [
     ["Earn stars", "Finished dishes get 1 to 3 stars from your cuts, heat, timing and plating. More stars, better buffs.", of(K, "cookbook white_plate")],
     ["Open a restaurant", "Set dishes and prices on a menu board. Guests take free chairs at tables within 16 blocks.", of(K, "menu_board table chair order_bell till")],
   ]],
+  ["The big kitchen", K + "robot_chef_1", [
+    ["Mill, press, boil", "Machines that work by themselves. Feed them with hoppers, pipes or cargo and hang them on your power line.", of(K, "stainless_sheet grain_mill oil_press evaporator freeze_dryer")],
+    ["Wait for it", "The crock, the cellar and the smokehouse need no power, only time. Vintage cheese takes 16 cheeses and over half an hour.", of(K, "fermenting_crock aging_cellar smokehouse soy_sauce vintage_cheese truffle")],
+    ["Hire a robot chef", "Put one finished dish in its sample slot. Mk1 cooks from ready ingredients. Mk3 starts from raw food and gets 3 stars every time.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3")],
+    ["Distil the five tastes", "The flavour extractor turns stacks of food into one essence each. All five make a flavour core.", of(K, "flavour_extractor sweet_essence sour_essence salty_essence bitter_essence umami_essence flavour_core")],
+    ["Cook something grand", "Strength II or Resistance II for up to 20 minutes, and longer with more stars.", of(K, "truffle_pasta saffron_risotto glazed_ham five_taste_ramen golden_banquet")],
+  ]],
   ["Your nation", T + "nation_table", [
     ["Found it", "Right-click a nation table. It costs $250 from your wallet, and you choose the name, government, colour and flag.", of(T, "nation_table")],
     ["Claim land", "Each claim banner takes one chunk, from $500 out of the treasury. Every chunk costs more than the last.", of(T, "claim_banner map_table")],
@@ -81,6 +88,13 @@ export const SIDE = [
     ["Plant at the right time", "Out of season crops creep along at 20 %, and in winter they stop. Under glass they grow all year.", []],
     ["Dress for it", "Above 36 °C in the open you get hungry. Below -8 °C you freeze, unless you wear leather or stand by a fire.", of(W, "field_thermometer")],
     ["See it coming", "A barometer shows the next two days. Launch a weather satellite and you see a week.", of(W, "weather_panel weather_satellite")],
+  ]],
+  ["Bottling the year", W + "season_still", [
+    ["Catch essences", "A season still fills a glass bottle every two minutes. Each season has its own essence, and so do storms, snow, sun and fog.", of(W, "season_still spring_dew summer_ember autumn_amber winter_rime storm_charge")],
+    ["Press crystals", "Sixteen essences make one crystal. You need all four seasons, so start in spring.", of(W, "essence_condenser spring_crystal summer_crystal autumn_crystal winter_crystal")],
+    ["Farm all year", "Sprinklers speed crops up. Grow lamps and climate controllers let them ignore the season.", of(W, "sprinkler_1 sprinkler_2 sprinkler_3 grow_lamp climate_controller_1")],
+    ["Dress for anything", "A thermal suit keeps out heat and cold. The four seasons suit also gives you a boost that changes with the year.", of(W, "thermal_fabric thermal_chestplate four_seasons_chestplate harvest_scythe season_scythe")],
+    ["Change the sky", "The weather machine takes an essence and 1,000,000 FE. The season engine takes a crystal and 20,000,000 FE. A server can switch both off.", of(W, "weather_core weather_machine heart_of_the_year season_engine")],
   ]],
 ];
 export const KEYS = [
