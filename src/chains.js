@@ -14,6 +14,7 @@ export const CHAINS = [
     ["Metal", "", of(N, "steel_ingot damascus_steel hardened_alloy reinforced_alloy")],
     ["Carbon", "192 coal for one diamond.", of(N, "carbon_lump compressed_carbon carbon_chunk synthetic_diamond carbonado")],
     ["Silicon", "", of(N, "raw_silicon silicon_boule silicon_wafer doped_wafer solar_cell multi_junction_cell")],
+    ["Machine parts", "Each one starts with a machine casing. The guide shows how to use them.", of(N, "machine_casing viewport_casing coil_casing vent_casing drive_casing")],
     ["Circuits", "", of(N, "circuit_board advanced_circuit quantum_circuit")],
     ...["miner", "farmer", "woodcutter", "fisher", "guard"].map(k => [k[0].toUpperCase() + k.slice(1) + " androids", "", of(N, [1, 2, 3].map(t => `${k}_android_${t}`).join(" "))]),
   ]],

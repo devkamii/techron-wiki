@@ -63,6 +63,12 @@ export const MAIN = [
   ]],
 ];
 export const SIDE = [
+  ["Big machines", N + "machine_casing", [
+    ["Place the machine first", "25 machines are built out of parts, up to 3 blocks each way. A new one stands small and does nothing until it's complete. Ones from an older world keep working as they are.", of(N, "arc_furnace geo_miner diamond_press gas_centrifuge")],
+    ["Follow the ghost", "It shows where every part goes. Click the machine and the next part goes in, straight from your inventory. The one that pulses is next.", of(N, "machine_casing viewport_casing coil_casing vent_casing drive_casing")],
+    ["Connect it anywhere", "Pipes, cargo and cables can join at any part. Break a part and the rest are loose blocks again.", of(N, "cable cargo_tube copper_pipe")],
+    ["Watch it work", "A stat screen draws a graph of anything a machine can tell you. Sneak and right-click a machine to hang it there, or right-click a machine first and put the screen up to 48 blocks away. Right-click the screen for the next stat.", of(N, "stat_screen")],
+  ]],
   ["Cooking", K + "cooking_pot", [
     ["Cut", "Put a cutting board on a counter, drop food on it and swipe the knife along the marks.", of(K, "cutting_board kitchen_knife whetstone")],
     ["Cook", "Light a brick hearth, set a pot on it, fill it with water and stir. White steam is cooking, gold is ready, grey is burning.", of(K, "brick_hearth cooking_pot beef_stew")],
