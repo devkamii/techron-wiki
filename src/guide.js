@@ -1,4 +1,4 @@
-const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", T = "techron_nations:";
+const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", T = "techron_nations:", F = "techron_frontier:";
 const of = (p, s) => s.split(" ").map(x => p + x);
 // [title, text, items, research to unlock]
 export const MAIN = [
@@ -93,6 +93,37 @@ export const SIDE = [
     ["Make it yours", "Paint a flag, hang banners and print posters.", of(T, "flag_pole land_wall_banner land_poster land_nation_sign")],
     ["Stay in touch", "The field radio talks to your nation only. The pocket scanner shows your land and nearby mobs.", of(T, "land_field_radio land_pocket_scanner")],
   ]],
+  ["The mines", F + "mithril_drill_226", [
+    ["Find a mine", "There are three, far below ordinary land: the Mithril Mines, the Crystal Hollows and the Glacite Tunnels. A mine compass gives the distance and the coordinates of the nearest. Look for a wooden hut and follow its shaft down. There's water at the bottom.", of(F, "mine_compass")],
+    ["Mine your first veins", "A vein needs enough Breaking Power, and Mining Speed decides how long it takes. It grows back after a while. Mithril comes first, then titanium, gemstones and the glacite tunnels.", of(F, "promising_pickaxe mithril_vein titanium_vein ruby_vein glacite_vein")],
+    ["Know your stats", "Mining Fortune of 100 doubles what you get. Pristine is the chance for a rough gem to come out flawed. Press J to see all of your numbers.", []],
+    ["Use the forge", "It works in real time, even while you're away. It presses gems, refines metal and builds every drill.", of(F, "forge refined_mithril fuel_canister drill_motor mithril_drill_226")],
+    ["Drill", "Drills run on fuel. Click a barrel of oil, biofuel or volta onto one, and an engine, a tank and a module to make it better. The gauntlet needs no fuel and doubles a quarter of your gems.", of(F, "oil_barrel biofuel volta mithril_engine mithril_tank goblin_omelette gemstone_gauntlet sovereign_drill")],
+    ["Fill the slots", "Click gems onto gear with free slots. 80 of one quality make one of the next.", of(F, "rough_ruby flawed_ruby fine_ruby flawless_ruby perfect_ruby")],
+    ["Open chests", "They turn up while you mine and stand around in the caves. They hold gems, powder and parts you can't find anywhere else.", of(F, "treasure_chest sovereign_fragment nimbus_pickaxe corleone")],
+  ]],
+  ["Miner's Glory", F + "bejeweled_handle", [
+    ["Earn it", "Mine veins and finish commissions. You always have a few of those at once, on the last tab of the J screen.", []],
+    ["Spend it", "Every level gives tokens. A token opens a perk, and powder raises it: mithril, gemstone or glacite, depending on the row.", []],
+    ["Pick an ability", "Right-click a perk with a pink frame to choose it, then right-click with a pickaxe or drill in your hand.", []],
+  ]],
+  ["Farming for fortune", F + "wheat_hoe_1", [
+    ["Farming Fortune", "100 of it doubles your harvest. It shows on your HUD while you hold a hoe, and you can put it anywhere in the HUD editor (M).", of(F, "rookie_hoe allgrain_hoe grand_allgrain_hoe")],
+    ["Get the right hoe", "Every crop has its own in three tiers. It counts what you harvest and keeps getting better.", of(F, "wheat_hoe_1 wheat_hoe_2 wheat_hoe_3 melon_dicer_1 cactus_knife_1")],
+    ["Win contests", "Every hour there is a 20 minute harvest contest for one crop. Tickets and medals buy hoes and armor at the farmers' market.", of(F, "farmers_market harvest_ticket bronze_medal silver_medal gold_medal")],
+    ["Let it replant", "Replenish is an enchantment for hoes and axes. It takes one seed out of the harvest and plants the crop again.", []],
+    ["Dress for the field", "From the farmhand set to the ferment set, each with a full set bonus.", of(F, "farmhand_helmet melon_helmet croplet_helmet squash_helmet ferment_helmet")],
+  ]],
+  ["Fighting", F + "feral_fang", [
+    ["Health and Defense", "Ten hearts are 100 Health, and gear can add more. 100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate sorrow_chestplate")],
+    ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does.", of(F, "fang_dagger sunder_axe feral_fang feral_chestplate")],
+    ["What lives down there", "Goblins and golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each one drops something you need.", of(F, "goblin_egg precursor_part volta sludge_juice magma_core worm_membrane glacite_jewel")],
+  ]],
+  ["Minions", F + "diamond_minion", [
+    ["Place one", "It works while you're away, and even with the world closed. 36 kinds, 11 tiers. The rare ones are slow: a diamond takes 2 hours.", of(F, "cobblestone_minion iron_minion wheat_minion diamond_minion")],
+    ["Hurry it up", "Give it fuel in its own screen, and raise its tier with what it makes.", ["minecraft:coal"].concat(of(F, "oil_barrel volta magma_core"))],
+    ["Get more room", "You start with 5. Every 8 levels of farming, mining and combat together make room for one more.", []],
+  ]],
   ["Seasons", W + "barometer", [
     ["Four seasons, 7 days each", "That's the default. A server can change it. /season shows today.", of(W, "barometer")],
     ["Plant at the right time", "Out of season crops creep along at 20 %, and in winter they stop. Under glass they grow all year.", []],
@@ -109,5 +140,5 @@ export const SIDE = [
 ];
 export const KEYS = [
   ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings"], ["F10", "Streamer mode"],
-  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["/season", "Today's season"],
+  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["/season", "Today's season"],
 ];

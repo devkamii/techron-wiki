@@ -17,7 +17,7 @@ ap.add_argument('--game', nargs='*', default=glob.glob(os.path.join(ROOT, '..', 
                 + glob.glob(os.path.join(ROOT, '..', 'techron core', 'mod', 'build', 'moddev', 'artifacts', '*resources.jar')))
 A = ap.parse_args()
 TMP = tempfile.mkdtemp()
-MODS = ['nuclear', 'chemistry', 'culinary', 'nations', 'seasons', 'celestial', 'core', 'client']
+MODS = ['nuclear', 'chemistry', 'culinary', 'nations', 'seasons', 'celestial', 'frontier', 'core', 'client']
 R, VERSIONS = {}, {}
 
 
@@ -74,6 +74,7 @@ for x in prod['products']:
 cat = load(R['culinary'] + '/techron_culinary_catalogue.json')
 foods = {'techron_culinary:' + f['id']: f for f in cat['foods']}
 ITEMS = {}
+fro = load(R['frontier'] + '/techron_frontier.json')
 
 
 def desc(raw):
@@ -95,6 +96,17 @@ def card(c):
     if c['cooldown_ticks'] > 0:
         out.append('§8Cooldown: §a' + secs(c['cooldown_ticks']))
     return out + ['', f"§{code_lore.CODE[c['rarity']]}§l{c['rarity'].upper()} {c['type'].upper()}"]
+
+
+def frontier_stats(d):
+    """frontier draws its numbers itself, so its lore leaves them out."""
+    out = [['breaking power', str(d['bp'])]] if d.get('bp') else []
+    out += [['damage', f"+{d['damage']}"]] if d.get('damage') else []
+    out += [['armor', f"+{d['armor']} ({d['armor'] * 10} defense)"]] if d.get('armor') else []
+    out += [[k.replace('_', ' '), f"+{v:,g}" + (' %' if k.startswith('crit') else '')] for k, v in d['stats'].items() if v]
+    if d['kind'] == 'minion':
+        s = d['seconds']; out.append(['makes 1 every', f'{s}s' if s < 60 else f'{s / 60:g} min' if s < 3600 else f'{s / 3600:g} h'])
+    return out
 
 
 GRAMS = {'pebble': 1, 'pinch': 2, 'scoop': 5, 'bunch': 9, 'pack': 81, 'brick': 729, 'crate': 6561}
@@ -138,6 +150,10 @@ for m in MODS:
                 b = fo['buff']; e['s'].append(['buff', f"{b[0].replace('_', ' ')}{' ' + 'I' * (b[2] + 1) if b[2] else ''} for {secs(b[1] * 20)}"])
         if n in cat['crops'] and m == 'culinary':
             e['s'] = e.get('s', []) + [['grows in', ', '.join(cat['crops'][n])]]
+        if m == 'frontier':
+            e['s'] = frontier_stats(fro['items'][n])
+            if not e['s']:
+                del e['s']
         ITEMS[i] = e
 
 # ---------------------------------------------------------------- recipes
@@ -254,6 +270,10 @@ for e in sea['still']:
     add('machine', [{'o': ['minecraft:glass_bottle']}], [res(e['result'])], 'techron_seasons:season_still', None, [when, secs(sea['still_ticks']), '200 FE/t'])
 for r in sea['condenser']:
     add('machine', [{'o': [i], **({'n': n} if n > 1 else {})} for i, n in r['in']], [res({'id': r['result'], 'count': r['count']})], 'techron_seasons:essence_condenser', None, [secs(r['ticks']), '400 FE/t'])
+for r in fro['works']:
+    s = r['seconds']; t = f'{s}s' if s < 60 else f'{s // 60}m' if s < 3600 else f'{s / 3600:g}h'
+    add('forge' if r['at'] == 'forge' else 'market', [{'o': [i], **({'n': n} if n > 1 else {})} for i, n in r['in']], [res({'id': r['out'], 'count': r['count']})],
+        'techron_frontier:' + ('forge' if r['at'] == 'forge' else 'farmers_market'), None, [t if s else None, f"needs Miner's Glory {r['glory']}" if r['glory'] else None])
 for a, b, n in cat['cuts']:
     add('cutting', [{'o': [a]}], [res({'id': b, 'count': int(n)})], C + 'cutting_board')
 for a, b in cat['dried']:

@@ -282,5 +282,321 @@
    "techron_celestial:star_siphon",
    "techron_celestial:empty_cell"
   ]
+ },
+ "techron_frontier:mithril_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:mithril": {
+  "why": "mine Mithril Vein, breaking power 4 or more",
+  "needs": [
+   "techron_frontier:mithril_vein"
+  ]
+ },
+ "techron_frontier:teal_mithril_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:blue_mithril_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:titanium_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:titanium": {
+  "why": "mine Titanium Vein, breaking power 5 or more",
+  "needs": [
+   "techron_frontier:titanium_vein"
+  ]
+ },
+ "techron_frontier:glacite_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:glacite": {
+  "why": "mine Glacite Vein, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:glacite_vein"
+  ]
+ },
+ "techron_frontier:umber_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:umber": {
+  "why": "mine Umber Vein, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:umber_vein"
+  ]
+ },
+ "techron_frontier:tungsten_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:tungsten": {
+  "why": "mine Tungsten Vein, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:tungsten_vein"
+  ]
+ },
+ "techron_frontier:hard_stone": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:hard_stone_chunk": {
+  "why": "mine Hard Stone, breaking power 3 or more",
+  "needs": [
+   "techron_frontier:hard_stone"
+  ]
+ },
+ "techron_frontier:ruby_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_ruby": {
+  "why": "mine Ruby Crystal, breaking power 6 or more",
+  "needs": [
+   "techron_frontier:ruby_vein"
+  ]
+ },
+ "techron_frontier:amber_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_amber": {
+  "why": "mine Amber Crystal, breaking power 7 or more",
+  "needs": [
+   "techron_frontier:amber_vein"
+  ]
+ },
+ "techron_frontier:amethyst_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_amethyst": {
+  "why": "mine Amethyst Crystal, breaking power 7 or more",
+  "needs": [
+   "techron_frontier:amethyst_vein"
+  ]
+ },
+ "techron_frontier:jade_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_jade": {
+  "why": "mine Jade Crystal, breaking power 7 or more",
+  "needs": [
+   "techron_frontier:jade_vein"
+  ]
+ },
+ "techron_frontier:sapphire_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_sapphire": {
+  "why": "mine Sapphire Crystal, breaking power 7 or more",
+  "needs": [
+   "techron_frontier:sapphire_vein"
+  ]
+ },
+ "techron_frontier:opal_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_opal": {
+  "why": "mine Opal Crystal, breaking power 7 or more",
+  "needs": [
+   "techron_frontier:opal_vein"
+  ]
+ },
+ "techron_frontier:topaz_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_topaz": {
+  "why": "mine Topaz Crystal, breaking power 8 or more",
+  "needs": [
+   "techron_frontier:topaz_vein"
+  ]
+ },
+ "techron_frontier:jasper_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_jasper": {
+  "why": "mine Jasper Crystal, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:jasper_vein"
+  ]
+ },
+ "techron_frontier:onyx_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_onyx": {
+  "why": "mine Onyx Crystal, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:onyx_vein"
+  ]
+ },
+ "techron_frontier:aquamarine_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_aquamarine": {
+  "why": "mine Aquamarine Crystal, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:aquamarine_vein"
+  ]
+ },
+ "techron_frontier:citrine_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_citrine": {
+  "why": "mine Citrine Crystal, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:citrine_vein"
+  ]
+ },
+ "techron_frontier:peridot_vein": {
+  "why": "grows in the mines. you can't carry it off, mining it gives what's inside",
+  "needs": []
+ },
+ "techron_frontier:rough_peridot": {
+  "why": "mine Peridot Crystal, breaking power 9 or more",
+  "needs": [
+   "techron_frontier:peridot_vein"
+  ]
+ },
+ "techron_frontier:glacite_walker_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:glacite_bowman_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:goblin_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:golden_goblin_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:treasure_hoarder_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:automaton_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:thyst_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:sludge_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:yog_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:stone_worm_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:spent_vein": {
+  "why": "what a vein leaves behind until it grows back",
+  "needs": []
+ },
+ "techron_frontier:treasure_chest": {
+  "why": "turns up while you mine in the mines, and stands around in them",
+  "needs": []
+ },
+ "techron_frontier:treasurite": {
+  "why": "dropped by a golden goblin and a treasure hoarder in the mines, or in a treasure chest",
+  "needs": []
+ },
+ "techron_frontier:sludge_juice": {
+  "why": "dropped by a sludge in the mines",
+  "needs": []
+ },
+ "techron_frontier:volta": {
+  "why": "dropped by a thyst in the mines",
+  "needs": []
+ },
+ "techron_frontier:goblin_egg": {
+  "why": "dropped by a goblin in the mines, or in a treasure chest",
+  "needs": []
+ },
+ "techron_frontier:glacite_jewel": {
+  "why": "dropped by a glacite walker and a glacite bowman in the mines, or in a treasure chest",
+  "needs": []
+ },
+ "techron_frontier:precursor_part": {
+  "why": "dropped by an automaton in the mines, or in a treasure chest",
+  "needs": []
+ },
+ "techron_frontier:magma_core": {
+  "why": "dropped by a yog in the mines",
+  "needs": []
+ },
+ "techron_frontier:worm_membrane": {
+  "why": "dropped by a stone worm in the mines",
+  "needs": []
+ },
+ "techron_frontier:sovereign_fragment": {
+  "why": "dropped by a golden goblin in the mines, or in a treasure chest",
+  "needs": []
+ },
+ "techron_frontier:zombie_pickaxe": {
+  "why": "dropped by a treasure hoarder in the mines",
+  "needs": []
+ },
+ "techron_frontier:nimbus_pickaxe": {
+  "why": "now and then in a treasure chest",
+  "needs": [
+   "techron_frontier:treasure_chest"
+  ]
+ },
+ "techron_frontier:corleone": {
+  "why": "very rarely in a treasure chest of the Crystal Hollows",
+  "needs": [
+   "techron_frontier:treasure_chest"
+  ]
+ },
+ "techron_frontier:croplet": {
+  "why": "a rare drop from harvesting any crop",
+  "needs": []
+ },
+ "techron_frontier:squashling": {
+  "why": "a rare drop from harvesting melons and pumpkins",
+  "needs": []
+ },
+ "techron_frontier:fermented_husk": {
+  "why": "a rare drop from harvesting any crop, with high farming fortune",
+  "needs": []
+ },
+ "techron_frontier:harvest_ticket": {
+  "why": "take part in a harvest contest",
+  "needs": []
+ },
+ "techron_frontier:bronze_medal": {
+  "why": "reach bronze in a harvest contest",
+  "needs": []
+ },
+ "techron_frontier:silver_medal": {
+  "why": "reach silver in a harvest contest",
+  "needs": []
+ },
+ "techron_frontier:gold_medal": {
+  "why": "reach gold in a harvest contest",
+  "needs": []
  }
 }

@@ -16,10 +16,11 @@ export const MODS = {
   nations: ["Nations", "Nations, land, money and war", "techron_nations:map_table"],
   seasons: ["Seasons", "Seasons, weather and forecasts", "techron_seasons:barometer"],
   celestial: ["Celestial", "Real stars, satellites and drones to other worlds", "techron_celestial:orrery"],
+  frontier: ["Frontier", "Mines, drills, farming gear and minions", "techron_frontier:titanium_drill_655"],
 };
 export const STATION = {
   crafting: "Crafting table", bench: "Drafting bench", smelting: "Furnace", blasting: "Blast furnace", smoking: "Smoker", campfire: "Campfire", stonecutting: "Stonecutter",
-  washing: "Ore washer", sifting: "Ore sifter", processing: "Machine", kitchen: "Kitchen", cutting: "Cutting board", drying: "Drying rack", chemistry: "In glassware", smelter: "Smelter",
+  washing: "Ore washer", sifting: "Ore sifter", processing: "Machine", kitchen: "Kitchen", cutting: "Cutting board", drying: "Drying rack", chemistry: "In glassware", smelter: "Smelter", forge: "Miner's forge", market: "Farmers' market",
 };
 export const path = i => "/item/" + i.replace("techron_", "").replace(":", "/");
 export const fromPath = (m, n) => (m === "minecraft" ? m : "techron_" + m) + ":" + n;

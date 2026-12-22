@@ -44,4 +44,5 @@ the address is also in the client mod (`TechronClient.WIKI`), techron core (`Wik
 | [techron-nations](https://github.com/devkamii/techron-nations) | nations and economy |
 | [techron-seasons](https://github.com/devkamii/techron-seasons) | seasons and weather |
 | [techron-celestial](https://github.com/devkamii/techron-celestial) | space |
+| [techron-frontier](https://github.com/devkamii/techron-frontier) | mines, drills, farming gear and minions |
 | [techron-client](https://github.com/devkamii/techron-client) | the client and launcher |

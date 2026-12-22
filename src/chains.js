@@ -1,5 +1,5 @@
 // what to go for next. each line is a list of item names, weakest first. the numbers shown come from the items' own lore.
-const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:";
+const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", F = "techron_frontier:";
 const of = (p, s) => s.split(" ").map(x => p + x);
 export const CHAINS = [
   ["Power", [
@@ -41,6 +41,22 @@ export const CHAINS = [
     ["Knives", "Each one makes the cutting marks wider.", of(K, "kitchen_knife steel_knife damascus_knife carbonado_knife")],
     ["Cheese", "Four of one make one of the next.", of(K, "cheese aged_cheese vintage_cheese")],
     ["Robot chefs", "Mk3 is built out of two Mk2.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3")],
+  ]],
+  ["The mines", [
+    ["Pickaxes", "", of(F, "rookie_pickaxe promising_pickaxe mithril_pickaxe refined_mithril_pickaxe titanium_pickaxe refined_titanium_pickaxe alloy_pickaxe")],
+    ["Chisels", "For the glacite tunnels.", of(F, "glacite_chisel reinforced_chisel glacite_plated_chisel perfect_chisel")],
+    ["Mithril and titanium drills", "The forge turns each one into the next and keeps its gems and parts.", of(F, "mithril_drill_226 mithril_drill_326 titanium_drill_355 titanium_drill_455 titanium_drill_555 titanium_drill_655 sovereign_drill")],
+    ["Gemstone drills", "", of(F, "ruby_drill gemstone_drill topaz_drill jasper_drill")],
+    ["Drill engines", "", of(F, "mithril_engine titanium_engine ruby_engine sapphire_engine amber_engine")],
+    ["Fuel tanks", "", of(F, "mithril_tank titanium_tank gemstone_tank sovereign_tank")],
+    ["Gem quality", "80 of one make one of the next.", of(F, "rough_ruby flawed_ruby fine_ruby flawless_ruby perfect_ruby")],
+    ["Mining armor", "", of(F, "prospector_chestplate goblin_chestplate glacite_chestplate sorrow_chestplate sovereign_chestplate")],
+  ]],
+  ["Farming and fighting", [
+    ["Hoes for everything", "", of(F, "rookie_hoe allgrain_hoe grand_allgrain_hoe")],
+    ["A hoe for one crop", "Ten crops have their own.", of(F, "wheat_hoe_1 wheat_hoe_2 wheat_hoe_3")],
+    ["Farming armor", "", of(F, "farmhand_chestplate melon_chestplate croplet_chestplate squash_chestplate ferment_chestplate")],
+    ["Weapons with ferocity", "", of(F, "fang_dagger goblin_cleaver sunder_axe feral_fang")],
   ]],
   ["Sky", [
     ["Forecasts", "The satellite makes every forecast reach a week ahead.", of(W, "barometer weather_panel weather_satellite")],
