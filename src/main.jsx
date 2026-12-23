@@ -6,6 +6,7 @@ import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
 import { KEYS, MAIN, SIDE } from "./guide.js";
 import { Reactor } from "./reactor.js";
+import { FIX, RUN } from "./runreactor.js";
 import "./style.css";
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -23,7 +24,7 @@ function useChem(want = true) {
 const TABS = [["/", "Home"], ["/items", "Items"], ["/guide", "Guide"], ["/paths", "Paths"], ["/research", "Research"], ["/upgrades", "Upgrades"], ["/chemistry", "Chemistry"]];
 function Bar({ at }) {
   const nav = useRef(null), pill = useRef(null);
-  const on = TABS.findIndex(([p]) => p === "/" ? at === "/" : at.startsWith(p) || p === "/items" && at.startsWith("/item/"));
+  const on = TABS.findIndex(([p]) => p === "/" ? at === "/" : at.startsWith(p) || p === "/guide" && at.startsWith("/reactor") || p === "/items" && at.startsWith("/item/"));
   useEffect(() => {
     const fit = () => {
       const b = nav.current?.querySelectorAll("a")[on];
@@ -225,17 +226,27 @@ function Paths({ at }) {
 
 // ============================================================ guide
 function Steps({ l, from = 0 }) {
-  return <ol className="steps">{l.map(([t, text, slots, re], k) => { const r = meta.research[re]; return <li key={t}><i>{from + k + 1}</i><div><h3>{t}{r?.rp ? <a className="rp" href={"#/research/" + re}>{r.rp} RP</a> : null}</h3><p>{text}</p>{slots.length > 0 && <div className="slots">{slots.map(i => <Slot key={i} i={i} size={36} />)}</div>}</div></li>; })}</ol>;
+  return <ol className="steps">{l.map(([t, text, slots, re], k) => { const r = meta.research[re]; return <li key={t}><i>{from + k + 1}</i><div><h3>{t}{r?.rp ? <a className="rp" href={"#/research/" + re}>{r.rp} RP</a> : null}</h3><p>{text}{re === "reactors" && <> <a href="#/reactor">How to run it</a></>}</p>{slots.length > 0 && <div className="slots">{slots.map(i => <Slot key={i} i={i} size={36} />)}</div>}</div></li>; })}</ol>;
 }
 function Guide({ at }) {
   useTitle("Guide");
   useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
   let n = 0;
   return <main id="guide"><h1>Guide</h1><p className="lead">The road from a pan of gravel to a reactor. Hover anything to see what it does. In game, hold Shift on an item for its steps.</p>
-    <div className="toc">{MAIN.map(([t, id]) => <a key={id} className="chip" href={"#/guide/" + id}>{t}</a>)}<a className="chip" href="#/guide/side">On the side</a></div>
+    <div className="toc">{MAIN.map(([t, id]) => <a key={id} className="chip" href={"#/guide/" + id}>{t}</a>)}<a className="chip" href="#/reactor">How to run a reactor</a><a className="chip" href="#/guide/side">On the side</a></div>
     {MAIN.map(([t, id, l]) => { const from = n; n += l.length; const rp = l.reduce((s, x) => s + (meta.research[x[3]]?.rp || 0), 0); return <section key={id} id={id}><h2>{t}{rp > 0 && <small>{rp} RP to unlock</small>}</h2><Steps l={l} from={from} /></section>; })}
     <h1 id="side">On the side</h1><p className="lead">None of this waits for the rest. Start whenever you like.</p>
     <div className="sides">{SIDE.map(([t, i, l]) => <section key={t}><h2><Icon i={i} s={32} />{t}</h2><Steps l={l} /></section>)}</div>
+  </main>;
+}
+
+function RunReactor({ at }) {
+  useTitle("How to run a reactor");
+  useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
+  return <main id="guide"><h1>How to run a reactor</h1><p className="lead">For a reactor that's already built. In game, press Guide on the reactor's screen: it reads the gauges and shows the next step, every time you run it. Not built yet? <a href="#/guide/reactor">Start here</a>.</p>
+    <div className="toc">{RUN.map(([t, id]) => <a key={id} className="chip" href={"#/reactor/" + id}>{t}</a>)}<a className="chip" href="#/reactor/fix">When something goes wrong</a></div>
+    {RUN.map(([t, id, lead, l]) => <section key={id} id={id}><h2>{t}</h2><p className="lead">{lead}</p><Steps l={l} /></section>)}
+    <section id="fix"><h2>When something goes wrong</h2><Steps l={FIX.map(([t, x]) => [t, x, []])} /></section>
   </main>;
 }
 
@@ -315,8 +326,8 @@ function Chemistry() {
 // ============================================================ the page
 function App() {
   const at = useRoute(), [p, query] = at.split("?"), s = p.split("/").filter(Boolean), id = s[0] === "item" ? fromPath(s[1], s[2]) : null, page = s[0] || "home";
-  const where = page === "item" ? p : page === "guide" || page === "research" ? page : p;
-  useEffect(() => { if (!(page === "guide" && s[1])) scrollTo(0, 0); }, [where]);
+  const where = page === "item" ? p : page === "guide" || page === "reactor" || page === "research" ? page : p;
+  useEffect(() => { if (!((page === "guide" || page === "reactor") && s[1])) scrollTo(0, 0); }, [where]);
   useEffect(() => {
     const wide = innerWidth > 900, home = page === "home";
     [Reactor.x, Reactor.y, Reactor.size, Reactor.dim] = home ? (wide ? [.74, .47, 1.05, 1] : [.5, .16, .9, .55]) : [.95, .98, 1.5, .25];
@@ -327,7 +338,7 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? <Chemistry />
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? <Chemistry />
       : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;
