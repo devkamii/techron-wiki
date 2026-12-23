@@ -425,4 +425,36 @@ export const PATHS = [
       ["Use launch pads for roads", "A line of pads moves you faster than walking."],
     ],
   },
+  {
+    title: "Bestiary", id: "bestiary", lead: "Every mob you kill counts. Fill the Bestiary to get Techron points, Health and Magic Find.",
+    goals: [
+      ["Open it", "/bestiary lists every mob there is and what the ones down here drop.", [], null],
+      ["The mines", "Goblins, golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each drops something you need.", of(F, "goblin_egg precursor_part sludge_juice magma_core worm_membrane glacite_jewel"), null],
+      ["The waters", "Sea walkers come first. Guardians need Fishing 20, the leviathan 30.", of(F, "leviathan_scale tide_pearl"), null],
+      ["Each mob has 12 tiers", "Every tier is a Techron point. Every 5 tiers are +1 Health, and every 20 are +1 Magic Find.", [], null],
+    ],
+    metas: [
+      ["Kill what you meet", "Every kill adds to a tier, so you fill the Bestiary as you go, without hunting for it."],
+      ["Health and Magic Find come in steps", "Every 5 tiers gives 1 Health and every 20 gives 1 Magic Find, so the milestones add up."],
+    ],
+    tricks: [
+      ["Check drops before you hunt", "/bestiary shows what each mob drops, so you only go after the ones you need."],
+    ],
+  },
+  {
+    title: "Chemistry", id: "chemistry", lead: "The recipe book, the reactions and the items they make. Start with the book and work through it in order.",
+    goals: [
+      ["Open the recipe book", "The book has every reaction from the start, and leads you through 300 experiments.", of(C, "recipe_book"), null],
+      ["First reactions", "Start with a mixing mat, a beaker and a burner. Use a test tube and a conical flask for the first experiments.", of(C, "mixing_mat beaker_100ml bunsen_burner test_tube conical_flask_250ml reagent_jar"), null],
+      ["Items from mixtures", "Some mixtures turn into items: coloured glass, dyes, hand warmers, fertiliser and grenades.", of(C, "hand_warmer npk_fertiliser concussion_grenade"), null],
+      ["Look closer", "The electron microscope shows what any item is made of. It needs a high voltage unit.", of(C, "light_microscope electron_microscope high_voltage_unit"), null],
+    ],
+    metas: [
+      ["Follow the book", "The book leads you through 300 experiments in order, so following it is the fastest path."],
+      ["High voltage opens the late lab", "The electron microscope and the reactors both need a high voltage unit."],
+    ],
+    tricks: [
+      ["Check the Chemistry page", "The Chemistry page on the wiki lists every reaction, so you can look a recipe up before you mix."],
+    ],
+  },
 ];
