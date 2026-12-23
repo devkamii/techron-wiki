@@ -315,6 +315,7 @@ export const PATHS = [
       ["Smelt", "Refine metal to make it purer, or cast it into ingots. Iron needs the bellows, so put a crank on the smelter.", of(N, "smelter"), "smelter"],
       ["Bronze", "88 % copper and 12 % tin, by mass. Work it out in the notepad first.", of(N, "bronze_ingot"), "bronze"],
       ["Cargo", "Cargo tubes and nodes move items from one machine to the next.", of(N, "cargo_tube cargo_input_node cargo_output_node"), "cargo"],
+      ["Cargo manager", "Join it to the tubes and it lists every node, so you can change any filter from one place. A node can also keep to a range of purities.", of(N, "cargo_manager"), "cargo"],
     ],
     metas: [
       ["Pure is worth the time", "Refined metal is 85 to 95 % pure, and purer metal is what the later tiers need."],
@@ -447,6 +448,9 @@ export const PATHS = [
       ["Open the recipe book", "The book has every reaction from the start, and leads you through 300 experiments.", of(C, "recipe_book"), null],
       ["First reactions", "Start with a mixing mat, a beaker and a burner. Use a test tube and a conical flask for the first experiments.", of(C, "mixing_mat beaker_100ml bunsen_burner test_tube conical_flask_250ml reagent_jar"), null],
       ["Items from mixtures", "Some mixtures turn into items: coloured glass, dyes, hand warmers, fertiliser and grenades.", of(C, "hand_warmer npk_fertiliser concussion_grenade"), null],
+      ["Find out what's stuck", "Click a machine or a glass with the lab inspector and the chat says what it's waiting for. Dirty chemicals make fewer items, and optical glass or filaments won't work with them at all.", of(C, "lab_inspector centrifuge"), null],
+      ["Name the mystery sample", "Open one and you get a jar with no name. Use the flame loop, water and a pH meter, then print its name on it. The right name pays 3 RP.", of(C, "mystery_sample flame_test_loop ph_meter label_maker"), null],
+      ["Fit modules", "The stirrer module makes solids react faster on a burner. The wind shield gives a burner or hot plate half as much heat again.", of(C, "stirrer_module wind_shield"), null],
       ["Look closer", "The electron microscope shows what any item is made of. It needs a high voltage unit.", of(C, "light_microscope electron_microscope high_voltage_unit"), null],
     ],
     metas: [

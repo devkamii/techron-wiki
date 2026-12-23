@@ -15,6 +15,7 @@ export const MAIN = [
     ["Smelt", "Refine metal to make it purer, or cast it into ingots. Iron needs the bellows, so put a crank on the smelter.", of(N, "smelter"), "smelter"],
     ["Cast bronze", "88 % copper and 12 % tin, by mass. Work it out in the notepad first: that also counts as the milestone you need.", of(N, "bronze_ingot"), "bronze"],
     ["Let tubes do the carrying", "Cargo tubes and nodes move items from one machine to the next.", of(N, "cargo_tube cargo_input_node cargo_output_node"), "cargo"],
+    ["Run it from one place", "Join a cargo manager to the tubes: it lists every node and opens its filter. Filters can also sort metal by purity.", of(N, "cargo_manager"), "cargo"],
   ]],
   ["Power", "power", [
     ["Turn a shaft", "Sifters, washers and compressors run straight off a shaft at their back. No wires needed.", of(N, "shaft small_cog large_cog gearbox"), "mechanical_power"],
@@ -27,6 +28,9 @@ export const MAIN = [
     ["Set up a bench", "Put down a mixing mat and start with a beaker, a balance and a burner. The recipe book has every reaction from the start.", of(C, "mixing_mat beaker_100ml balance bunsen_burner recipe_book"), null],
     ["Try the first experiments", "The book leads you through 300 of them. The Chemistry page here lists every reaction.", of(C, "test_tube conical_flask_250ml reagent_jar"), null],
     ["Make something useful", "Some mixtures turn into items: coloured glass, dyes, hand warmers and grenades.", of(C, "hand_warmer npk_fertiliser concussion_grenade"), null],
+    ["Find out what's stuck", "Click a machine or a glass with the lab inspector and the chat says what it's waiting for. Dirty chemicals make fewer items, and optical glass or filaments won't work with them at all.", of(C, "lab_inspector centrifuge"), null],
+    ["Name the mystery sample", "Open one and you get a jar with no name. Use the flame loop, water and a pH meter, then print its name on it. The right name pays 3 RP.", of(C, "mystery_sample flame_test_loop ph_meter label_maker"), null],
+    ["Fit modules", "The stirrer module makes solids react faster on a burner. The wind shield gives a burner or hot plate half as much heat again.", of(C, "stirrer_module wind_shield"), null],
     ["Look closer", "The electron microscope shows what any item is made of. It needs a high voltage unit, and so do reactors later.", of(C, "light_microscope electron_microscope high_voltage_unit"), null],
   ]],
   ["Industry", "industry", [
