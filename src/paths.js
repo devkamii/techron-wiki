@@ -284,4 +284,26 @@ export const PATHS = [
       ["Trust a friend", "/trust lets someone empty your minions for you."],
     ],
   },
+  {
+    title: "Combat", id: "combat", lead: "Stay standing in the mines and the glacite tunnels, hit harder, and fill the Bestiary on the way.",
+    goals: [
+      ["Armor for Defense", "100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate feral_chestplate"), null],
+      ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does. Start with the fang dagger.", of(F, "fang_dagger sunder_axe feral_fang walker_blade"), null],
+      ["What lives down there", "Goblins and golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each drops something you need.", of(F, "goblin_egg precursor_part sludge_juice magma_core worm_membrane glacite_jewel"), null],
+      ["Fill the Bestiary", "/bestiary lists every mob and what it drops. Each has 12 tiers. Every tier is a Techron point, every 5 are +1 Health and every 20 +1 Magic Find.", [], null],
+      ["Magic Find", "It raises every odd in the mod a little. It never makes a rare thing common.", of(F, "fine_citrine"), null],
+      ["Sorrow set", "Ghosts drift through the glacite tunnels, and about one in 800 leaves sorrow behind. The whole set gives 100 Magic Find, and needs something from every mine, field, wood, sea and the wither.", of(F, "sorrow sorrow_helmet sorrow_chestplate sorrow_leggings sorrow_boots"), null],
+      ["Enchant the last level", "The rarest enchantments need an arcane tome for their last level. Use the enchanting table and the auto enchanter.", of(F, "arcane_tome"), null],
+    ],
+    metas: [
+      ["Defense keeps the run going", "Health and Defense first, then ferocity. The ten hearts on your screen show how much of all of it is left."],
+      ["Bestiary pays for itself", "Every tier is a Techron point, and the milestones add Health and Magic Find. Kill what you meet, even when you aren't after it."],
+      ["Magic Find rewards patience", "It only makes rare drops more likely, so it helps most after the basic gear is done."],
+    ],
+    tricks: [
+      ["Check the Bestiary", "/bestiary shows what each mob drops, so you know what to hunt."],
+      ["Use the wardrobe", "/wardrobe swaps whole armor sets, so you can switch between mining and fighting gear."],
+      ["Go home to heal", "/home takes you to your nation's capital, and food heals a share of your Health."],
+    ],
+  },
 ];
