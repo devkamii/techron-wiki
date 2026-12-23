@@ -4,7 +4,7 @@ const of = (p, s) => s.split(" ").map(x => p + x);
 export const CHAINS = [
   ["Power", [
     ["Turning a shaft", "Speed for machines, strength for more of them. Several sources on one shaft add up.", of(N, "hand_crank water_wheel stirling_engine large_water_wheel")],
-    ["Making electricity", "A motor turned backwards works too, but a dynamo wastes less. The turbine needs a reactor.", of(N, "motor dynamo steam_turbine")],
+    ["Making electricity", "A motor turned backwards works too, but a dynamo wastes less. The turbine needs a reactor. Fusion is the most there is.", of(N, "motor dynamo steam_turbine fusion_core")],
     ["Solar panels", "Each one is made out of four of the one before.", of(N, "solar_panel mono_solar_panel concentrator_panel space_grade_panel dyson_panel")],
     ["Generators", "Every one has a converter inside, so they can share a line.", of(N, "combustion_generator wind_turbine geothermal_generator rtg bio_reactor lightning_tower")],
     ["Batteries", "", of(N, "battery battery_bank lithium_battery flow_battery superconductor_ring")],
@@ -25,6 +25,8 @@ export const CHAINS = [
   ["Nuclear", [
     ["Uranium", "Every step goes through one more machine.", of(N, "uranic_grit yellowcake uranium_hexafluoride enriched_uranium high_assay_uranium")],
     ["Fuel rods", "Thorium is gentle and lasts longest. High-assay runs hottest.", of(N, "leu_fuel_rod thorium_fuel_rod mox_fuel_rod haleu_fuel_rod")],
+    ["Kinds of reactor", "One of these in the wall changes the whole vessel.", of(N, "steam_separator neutron_reflector salt_exchanger")],
+    ["Fusion", "Lithium rods in a reactor become the tritium.", of(N, "lithium_fuel_rod tritium_cell deuterium_cell fusion_vessel fusion_magnet fusion_core")],
     ["Bombs", "The Big Bell can't be made in survival.", of(N, "firefly quiet_rain little_sun morningstar big_bell")],
     ["Element sizes", "The compressor turns 9 of one into 1 of the next, and back.", of(N, "pebble bunch pack brick crate")],
   ]],

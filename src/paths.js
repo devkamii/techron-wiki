@@ -78,7 +78,7 @@ export const PATHS = [
     ],
     tricks: [
       ["Program the androids in words", "Click a word to add it, scroll to change the count, drag to move it. There are ready-made programs too."],
-      ["Fire a missile", "Place the launch pad under open sky, right-click it with the booster, then with the bomb. Type the target with an empty hand, and launch with an arming key on you."],
+      ["Fire a missile", "Place the launch pad under open sky, right-click it with the booster, then with the bomb. Type the target with an empty hand, and launch with an arming key on you. In a nation of two or more, a second member with a key has to launch too, within 30 seconds."],
       ["Arm a bomb by hand or remote", "Set the timer and press Arm, or switch it to remote and fire it with a detonator. Breaking a bomb makes it safe."],
       ["Get home fast", "/home takes you to your nation's capital. Stand still for 3 seconds."],
     ],
@@ -326,7 +326,7 @@ export const PATHS = [
     ],
   },
   {
-    title: "Nuclear", id: "nuclear", lead: "Get protected, make fuel, build the reactor, then turn steam into power and reuse what's left.",
+    title: "Nuclear", id: "nuclear", lead: "Get protected, make fuel, build the reactor, then turn steam into power, reuse what's left and end with fusion.",
     goals: [
       ["Get protected first", "A geiger counter clicks when it's bad. Each piece of the hazmat suit keeps out 24 %.", of(N, "geiger_counter hazmat_helmet hazmat_chestplate hazmat_leggings hazmat_boots iodine_tablets"), "radioactivity"],
       ["Split your first atom", "The fission chamber fires one neutron at one atom. Every new pair of pieces pays 3 RP.", of(N, "fission_chamber"), "splitting_atoms"],
@@ -334,6 +334,9 @@ export const PATHS = [
       ["Build the reactor", "A closed box, 3 to 11 blocks inside. Fuel channels, graphite, and about one control rod for every three channels. Keep the water coming, even after you shut it down.", of(N, "reactor_casing fuel_channel graphite_block control_rod reactor_controller water_port steam_port"), "reactors"],
       ["Turn steam into power", "Up to 12 turbine stages behind one generator, 40 J/t each. A cooling tower gives you the water back.", of(N, "steam_turbine turbine_stage cooling_tower"), "steam_power"],
       ["Reuse the leftovers", "The reprocessor gets plutonium out of spent rods. Seal the waste in a cask.", of(N, "reprocessor plutonium waste_cask"), "reprocessing"],
+      ["Pick a kind of reactor", "One module in the vessel's wall changes what it is. A steam separator makes it boil: half as much power again, but vented steam is radioactive. A salt exchanger with thorium makes 40 % more steam and can't melt down.", of(N, "steam_separator salt_exchanger thorium_fuel_rod"), "boiling_water"],
+      ["Breed plutonium and tritium", "Load a breeder or lithium rod for every two real fuel rods. A neutron reflector in the wall makes it four times as fast: leave the graphite out and use MOX or high-assay rods.", of(N, "neutron_reflector fertile_fuel_rod lithium_fuel_rod bred_fuel_rod tritium_cell"), "breeding"],
+      ["Light a fusion ring", "Pick Fusion Ring in the site planner and build it. It takes 2 MJ, a deuterium cell and a tritium cell to start, then gives over 3,000 J/t at 2,000 V. Keep the field at or above the feed and it never goes out.", of(N, "fusion_core fusion_vessel fusion_magnet deuterium_cell tritium_cell"), "fusion_power"],
     ],
     metas: [
       ["Keep the water on", "The reactor needs water even after you shut it down, so the pumps are part of the reactor."],
@@ -341,6 +344,7 @@ export const PATHS = [
     ],
     tricks: [
       ["Stand centrifuges in a row", "They speed up together when they stand next to each other."],
+      ["Lower the feed first", "If a fusion ring's stability falls, turn the feed down. It only goes out, it never blows up, but you pay the start-up again."],
       ["Seal the waste", "Spent fuel goes in a waste cask, not a chest."],
     ],
   },

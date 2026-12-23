@@ -73,6 +73,22 @@
    "techron_nuclear:fuel_channel"
   ]
  },
+ "techron_nuclear:bred_fuel_rod": {
+  "why": "a breeder rod after its time in a reactor",
+  "needs": [
+   "techron_nuclear:fertile_fuel_rod",
+   "techron_nuclear:reactor_controller",
+   "techron_nuclear:fuel_channel"
+  ]
+ },
+ "techron_nuclear:tritium_cell": {
+  "why": "a lithium rod after its time in a reactor",
+  "needs": [
+   "techron_nuclear:lithium_fuel_rod",
+   "techron_nuclear:reactor_controller",
+   "techron_nuclear:fuel_channel"
+  ]
+ },
  "techron_nuclear:corium": {
   "why": "a melted reactor",
   "needs": [

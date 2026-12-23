@@ -50,6 +50,9 @@ export const MAIN = [
     ["Build the reactor", "A closed box, 3 to 11 blocks inside. Fuel channels, graphite, and about one control rod for every three channels. Keep the water coming, even after you shut it down.", of(N, "reactor_casing fuel_channel graphite_block control_rod reactor_controller water_port steam_port"), "reactors"],
     ["Turn steam into power", "Up to 12 turbine stages behind one generator, 40 J/t each. A cooling tower gives you the water back.", of(N, "steam_turbine turbine_stage cooling_tower"), "steam_power"],
     ["Reuse the leftovers", "The reprocessor gets plutonium out of spent rods. Seal the waste in a cask.", of(N, "reprocessor plutonium waste_cask"), "reprocessing"],
+    ["Pick a kind of reactor", "One module in the vessel's wall changes what it is. A steam separator makes it boil: half as much power again, but vented steam is radioactive. A salt exchanger with thorium makes 40 % more steam and can't melt down.", of(N, "steam_separator salt_exchanger thorium_fuel_rod"), "boiling_water"],
+    ["Breed plutonium and tritium", "Load a breeder or lithium rod for every two real fuel rods. A neutron reflector in the wall makes it four times as fast: leave the graphite out and use MOX or high-assay rods.", of(N, "neutron_reflector fertile_fuel_rod lithium_fuel_rod bred_fuel_rod tritium_cell"), "breeding"],
+    ["Light a fusion ring", "Pick Fusion Ring in the site planner and build it. It takes 2 MJ, a deuterium cell and a tritium cell to start, then gives over 3,000 J/t at 2,000 V. Keep the field at or above the feed and it never goes out.", of(N, "fusion_core fusion_vessel fusion_magnet deuterium_cell tritium_cell"), "fusion_power"],
   ]],
   ["Space", "space", [
     ["Look up", "Drag the night sky with a telescope and hold a faint star until it's sharp. The first one to find a star may name it.", of(S, "telescope"), null],
@@ -64,7 +67,7 @@ export const MAIN = [
     ["Quantum circuits", "16 boards, 32 doped wafers and 768 coal in each one.", of(N, "quantum_circuit carbonado flow_battery"), "quantum"],
     ["Everything the sun has", "A Dyson panel makes 800 J/t and works at night. The superconductor ring holds 160 MJ.", of(N, "dyson_panel superconductor_ring miner_android_3"), "everything_the_sun_has"],
     ["Warheads", "One core takes 4 high-assay uranium, 4 plutonium and a high voltage unit. This is meant to be very expensive.", of(N, "warhead_core arming_key firefly little_sun"), "warheads"],
-    ["Missiles", "Place a Launch Pad under open sky. Right-click it with a Rocket Booster, then with a bomb. Right-click with an empty hand, type the target, and launch with an Arming Key on you. Range is 30,000 blocks, and everyone near the target hears sirens 15 seconds before.", of(N, "launch_pad rocket_booster arming_key"), "missiles"],
+    ["Missiles", "Place a Launch Pad under open sky. Right-click it with a Rocket Booster, then with a bomb. Right-click with an empty hand, type the target, and launch with an Arming Key on you. Range is 30,000 blocks, and everyone near the target hears sirens 15 seconds before. In a nation of two or more, a second member with a key has to launch too, within 30 seconds.", of(N, "launch_pad rocket_booster arming_key"), "missiles"],
     ["Arm one by hand", "Place a bomb, right-click it, set the timer and press Arm. Or switch it to remote and fire it with a Detonator. Breaking a bomb makes it safe.", of(N, "little_sun detonator arming_key"), "warheads"],
     ["Morningstar", "Eight cores, helium-3 from the moon and a nether star.", of(N, "morningstar"), "fusion_stage"],
   ]],
