@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { all, find, fromPath, items, kids, makes, meta, MODS, needed, path, plain, rank, RARITY, recipes, shopping, stationOf, uses } from "./data.js";
-import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, TipProvider, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
+import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, TipProvider, useJump, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
 import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
 import { KEYS, MAIN, SIDE } from "./guide.js";
@@ -213,7 +213,7 @@ function Upgrades() {
 // ============================================================ paths
 function Paths({ at }) {
   useTitle("Paths");
-  useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
+  useJump(at);
   return <main id="paths"><h1>Paths</h1><p className="lead">How to max out each field: what to get first, what the good players aim for, and the small tricks. Each step links to the items and to the research that unlocks them.</p>
     <div className="toc">{PATHS.map(p => <a key={p.id} className="chip" href={"#/paths/" + p.id}>{p.title}</a>)}</div>
     {PATHS.map(p => <section key={p.id} id={p.id}><h2>{p.title}</h2><p className="lead">{p.lead}</p>
@@ -230,7 +230,7 @@ function Steps({ l, from = 0 }) {
 }
 function Guide({ at }) {
   useTitle("Guide");
-  useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
+  useJump(at);
   let n = 0;
   return <main id="guide"><h1>Guide</h1><p className="lead">The road from a pan of gravel to a reactor. Hover anything to see what it does. In game, hold Shift on an item for its steps.</p>
     <div className="toc">{MAIN.map(([t, id]) => <a key={id} className="chip" href={"#/guide/" + id}>{t}</a>)}<a className="chip" href="#/reactor">How to run a reactor</a><a className="chip" href="#/guide/side">On the side</a></div>
@@ -242,7 +242,7 @@ function Guide({ at }) {
 
 function RunReactor({ at }) {
   useTitle("How to run a reactor");
-  useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
+  useJump(at);
   return <main id="guide"><h1>How to run a reactor</h1><p className="lead">For a reactor that's already built. In game, press Guide on the reactor's screen: it reads the gauges and shows the next step, every time you run it. Not built yet? <a href="#/guide/reactor">Start here</a>.</p>
     <div className="toc">{RUN.map(([t, id]) => <a key={id} className="chip" href={"#/reactor/" + id}>{t}</a>)}<a className="chip" href="#/reactor/fix">When something goes wrong</a></div>
     {RUN.map(([t, id, lead, l]) => <section key={id} id={id}><h2>{t}</h2><p className="lead">{lead}</p><Steps l={l} /></section>)}
@@ -294,31 +294,71 @@ function Entry({ r }) {
 
 // ============================================================ chemistry
 const HAZ = { toxic: "☠ Toxic", corrosive: "⚠ Corrosive", oxidiser: "◎ Oxidiser", flammable: "♨ Flammable", harmful: "! Harmful", irritant: "! Irritant", water: "≈ Reacts with water", asphyxiant: "○ Asphyxiant in a closed room", "water life": "✿ Harmful to water life" };
-function Substance({ f, s: [n, mass, use, fact, hz] }) {
+function Substance({ f, s: [n, mass, use, fact, hz], to }) {
   const lines = [`§8${pretty(f)}`, "", `§7✦ §fMolar mass§7: §f${mass.toFixed(2)} g/mol`, "", use && `§6Uses: §7${cap(use)}.`, fact && `§8§o${cap(fact)}`, "", hz.length ? "§cHazards: " + hz.map(h => HAZ[h] || h).join(" · ") : "§aHazards: None to speak of"].filter(l => l !== undefined && l !== null && l !== false);
   const card = () => <div className="lore"><p className="name">{cap(n)}</p>{lines.map((l, k) => l ? <p key={k}><Mc text={l} /></p> : <p key={k} className="gap" />)}</div>;
-  const tip = useTip(card, null, n);
-  return <button className="sub" {...tip}><b>{pretty(f)}</b><small>{cap(n)}</small></button>;
+  const tip = useTip(card, to, n), Tag = to ? "a" : "button";
+  return <Tag className="sub" href={to && "#" + to} {...tip}><b>{pretty(f)}</b><small>{cap(n)}</small></Tag>;
+}
+// how each thing gets on the shelf. "start" is sold from day one, "pull" comes out of an item, "make" needs a reaction
+const HOW = { start: ["From the start", "#8d96a5"], pull: ["Atom Synthesizer", "#64a8ff"], make: ["Reaction", "#7fd98f"] };
+const howTo = (u, k) => u.start.includes(k) ? "start" : k in u.best ? "make" : "pull";
+const named = (c, k) => cap(c.unlock.shelf[k]?.[0] || c.substances[k]?.[0] || (k === "H2O" ? "water" : pretty(k)));
+const Chem = ({ c, k }) => c.unlock.shelf[k] ? <a href={"#/chemistry/" + encodeURIComponent(k)}>{named(c, k)}</a> : <>{named(c, k)}</>;
+function Shelf({ c, q }) {
+  const u = c.unlock, l = Object.entries(u.shelf).filter(([k, [n]]) => !q || k.toLowerCase().includes(q) || n.includes(q));
+  const part = (t, l) => l.length > 0 && <section><h2>{t}<small> {l.length}</small></h2><div className="subs">{l.map(([k, [n]]) => <a key={k} className="sub" href={"#/chemistry/" + encodeURIComponent(k)} style={{ "--how": HOW[howTo(u, k)][1] }}><b>{pretty(k)}</b><small>{cap(n)}</small></a>)}</div></section>;
+  return <><p className="key">{Object.values(HOW).map(([t, col]) => <span key={t}><i style={{ background: col }} />{t}</span>)}</p>{part("Elements", l.filter(x => x[1][1]))}{part("Compounds", l.filter(x => !x[1][1]))}{!l.length && <p className="empty">Nothing matches. Try a name or a formula.</p>}</>;
+}
+function Rx({ c, n, step }) {
+  const r = c.reactions[n], io = c.unlock.io[n];
+  return <div className="row rx"><span className="no">{step || r[4] || ""}</span><div><b>{r[0]}</b><small>{say([r[2] === "mix" ? "just mix" : r[2], r[3]].filter(Boolean).join(". "))}</small>
+    <small>Put in {io[0].map((k, x) => <span key={k}>{x > 0 && (x === io[0].length - 1 ? " and " : ", ")}<Chem c={c} k={k} /></span>)}</small></div></div>;
+}
+function Unlock({ k }) {
+  const c = useChem(), u = c?.unlock, it = u?.shelf[k], [more, setMore] = useState(false);
+  useTitle(it ? "How to unlock " + it[0] : "Chemistry");
+  if (!c) return <main><p className="note">Loading.</p></main>;
+  if (!it) return <main id="chemistry"><h1>That isn't on the shelf</h1><p className="lead">Look through <a href="#/chemistry">every element and compound</a>.</p></main>;
+  const from = u.extract.filter(e => e[1].includes(k)), all = Object.keys(u.io).filter(n => u.io[n][1].includes(k) && !u.io[n][0].includes(k)).sort((a, b) => (+b === u.best[k]) - (+a === u.best[k]) || u.io[a][0].length - u.io[b][0].length);
+  const uses = Object.keys(u.io).filter(n => u.io[n][0].includes(k)), gives = [...new Set(uses.flatMap(n => u.io[n][1]))].filter(x => u.shelf[x] && x !== k);
+  // the whole way, first thing first: what to pull out of items, then each reaction in order
+  const steps = [], base = [], seen = new Set();
+  const walk = x => { if (seen.has(x) || x === "H2O") return; seen.add(x); const n = u.best[x]; if (n === undefined) return void base.push(x); u.io[n][0].forEach(walk); if (!steps.includes(n)) steps.push(n); };
+  walk(k);
+  const info = c.substances[k], how = howTo(u, k), nuclear = /^(Fe|Cu|Sn|Zn|Pb|Ag|Au|Mg|Al|Si|C)$/.test(k);
+  return <main id="chemistry"><p className="crumbs"><a href="#/chemistry">Chemistry</a> / {it[1] ? "Element " + it[1] : "Compound"}</p>
+    <h1>{cap(it[0])} <span className="formula">{pretty(k)}</span></h1>
+    <p className="lead">{how === "start" ? "Nothing to unlock: the supplier sells it from the start." : how === "pull" ? "Put one of the items below in an Atom Synthesizer. After that, the stocking panel sells it." : "It's in no item, so make it once in the lab. After that, the stocking panel sells it."}{info?.[2] && " Used for " + info[2].replace(/\.$/, "") + "."}</p>
+    {from.length > 0 && <section><h2>In an Atom Synthesizer</h2><div className="rows">{from.map(e => <div className="row" key={e[2]}><div className="slots">{e[0].slice(0, 6).map(i => <Slot key={i} i={i} size={32} />)}</div><div><b>{e[0].slice(0, 6).map(i => items[i].n).join(", ")}{e[0].length > 6 && ` and ${e[0].length - 6} more`}</b><small>{say(e[2])}</small><small>Gives {e[1].map((x, n) => <span key={x}>{n > 0 && ", "}<Chem c={c} k={x} /></span>)}</small></div></div>)}</div></section>}
+    {nuclear && <section><h2>From ore</h2><p className="note">Techron: Nuclear's ore washer makes {it[0]} dust. Fill an empty jar with it.</p></section>}
+    {how === "make" && <section><h2>The quickest way, from nothing</h2><div className="rows">
+      {base.length > 0 && <div className="row rx"><span className="no">1</span><div><b>Get these first</b><small>{base.map((x, n) => <span key={x}>{n > 0 && ", "}<Chem c={c} k={x} /> ({u.start.includes(x) ? "sold from the start" : "Atom Synthesizer"})</span>)}</small></div></div>}
+      {steps.map((n, x) => <Rx key={n} c={c} n={n} step={x + (base.length ? 2 : 1)} />)}</div></section>}
+    {all.length > 0 && <section><h2>{how === "make" ? "Every reaction that makes it" : "Or by reaction"}<small> {all.length}</small></h2><div className="rows">{(more ? all : all.slice(0, 8)).map(n => <Rx key={n} c={c} n={n} />)}</div>{all.length > 8 && !more && <button className="quiet" onClick={() => setMore(true)}>Show all {all.length}</button>}</section>}
+    {gives.length > 0 && <section><h2>It helps to make</h2><div className="subs">{gives.slice(0, 24).map(x => c.substances[x] ? <Substance key={x} f={x} s={c.substances[x]} to={"/chemistry/" + encodeURIComponent(x)} /> : <a key={x} className="sub" href={"#/chemistry/" + encodeURIComponent(x)}><b>{pretty(x)}</b><small>{named(c, x)}</small></a>)}</div></section>}
+  </main>;
 }
 function Chemistry() {
   useTitle("Chemistry");
-  const c = useChem(), [tab, setTab] = useState("rx"), [q, setQ] = useState(""), [cat, setCat] = useState(""), [n, setN] = useState(80);
+  const c = useChem(), [tab, setTab] = useState("un"), [q, setQ] = useState(""), [cat, setCat] = useState(""), [n, setN] = useState(80);
   useEffect(() => setN(80), [q, cat, tab]);
   const cats = useMemo(() => c ? [...c.reactions.reduce((m, r) => m.set(r[1], (m.get(r[1]) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]) : [], [c]);
   const t = q.toLowerCase().trim(), T = [...t].map(d => "₀₁₂₃₄₅₆₇₈₉"[d] || d).join("");
   const rx = c ? c.reactions.filter(r => (!cat || r[1] === cat) && (!t || r[0].toLowerCase().includes(T) || r[3].toLowerCase().includes(t) || r[1].includes(t))).sort((a, b) => (a[4] || 999) - (b[4] || 999)) : [];
   const su = c ? Object.entries(c.substances).filter(([f, s]) => !t || f.toLowerCase().includes(t) || s[0].toLowerCase().includes(t)) : [];
   const chemCraft = recipes.filter(r => r.k === "chemistry");
-  return <main id="chemistry"><h1>Chemistry</h1><p className="lead">Every reaction works with real amounts. A number means it's one of the 300 experiments in the recipe book.</p>
-    <Seg label="What to look at" value={tab} set={setTab} options={[["rx", "Reactions"], ["su", "Substances"], ["cr", "Crafts"]]} />
+  return <main id="chemistry"><h1>Chemistry</h1><p className="lead">Every reaction works with real amounts. Pick anything to see how to unlock it.</p>
+    <Seg label="What to look at" value={tab} set={setTab} options={[["un", "How to unlock"], ["rx", "Reactions"], ["su", "Substances"], ["cr", "Crafts"]]} />
     {!c ? <p className="note">Loading.</p> : tab === "cr" ? <><p className="note">Get the chemicals into a vessel, then use the item on it.</p>{chemCraft.map((r, k) => <Recipe key={k} r={r} names={c.substances} />)}</> : <>
       <div className="line"><input type="search" value={q} placeholder={tab === "rx" ? "NaCl, blue, fizzes" : "Name or formula"} aria-label="Filter" spellCheck="false" onChange={e => setQ(e.target.value)} />
         {tab === "rx" && <select aria-label="Kind of reaction" value={cat} onChange={e => setCat(e.target.value)}><option value="">Every kind</option>{cats.map(([k, v]) => <option key={k} value={k}>{cap(k)} ({v})</option>)}</select>}
-        <span className="note">{fmt(tab === "rx" ? rx.length : su.length)}</span></div>
-      {tab === "rx" ? <div className="rows">{rx.slice(0, n).map((r, k) => <div className="row rx" key={r[0] + k}><span className="no">{r[4] || ""}</span><div><b>{r[0]}</b><small>{say([r[2] === "mix" ? "just mix" : r[2], r[3]].filter(Boolean).join(". "))}</small></div><span className="ver">{r[1]}</span></div>)}</div>
-        : <div className="subs">{su.slice(0, n * 5).map(([f, s]) => <Substance key={f} f={f} s={s} />)}</div>}
+        {tab !== "un" && <span className="note">{fmt(tab === "rx" ? rx.length : su.length)}</span>}</div>
+      {tab === "rx" && <p className="note">A number means it's one of the 300 experiments in the recipe book.</p>}
+      {tab === "un" ? <Shelf c={c} q={t} /> : tab === "rx" ? <div className="rows">{rx.slice(0, n).map((r, k) => <div className="row rx" key={r[0] + k}><span className="no">{r[4] || ""}</span><div><b>{r[0]}</b><small>{say([r[2] === "mix" ? "just mix" : r[2], r[3]].filter(Boolean).join(". "))}</small></div><span className="ver">{r[1]}</span></div>)}</div>
+        : <div className="subs">{su.slice(0, n * 5).map(([f, s]) => <Substance key={f} f={f} s={s} to={c.unlock.shelf[f] && "/chemistry/" + encodeURIComponent(f)} />)}</div>}
       {tab === "rx" && rx.length > n && <button className="quiet" onClick={() => setN(n + 200)}>Show more</button>}
-      {(tab === "rx" ? rx : su).length === 0 && <p className="empty">Nothing matches. Try a formula or a colour.</p>}
+      {tab !== "un" && (tab === "rx" ? rx : su).length === 0 && <p className="empty">Nothing matches. Try a formula or a colour.</p>}
     </>}
   </main>;
 }
@@ -326,8 +366,8 @@ function Chemistry() {
 // ============================================================ the page
 function App() {
   const at = useRoute(), [p, query] = at.split("?"), s = p.split("/").filter(Boolean), id = s[0] === "item" ? fromPath(s[1], s[2]) : null, page = s[0] || "home";
-  const where = page === "item" ? p : page === "guide" || page === "reactor" || page === "research" ? page : p;
-  useEffect(() => { if (!((page === "guide" || page === "reactor") && s[1])) scrollTo(0, 0); }, [where]);
+  const jumps = page === "guide" || page === "reactor" || page === "paths", where = jumps || page === "research" ? page : p;
+  useEffect(() => { if (!(jumps && s[1])) scrollTo(0, 0); }, [where]);
   useEffect(() => {
     const wide = innerWidth > 900, home = page === "home";
     [Reactor.x, Reactor.y, Reactor.size, Reactor.dim] = home ? (wide ? [.74, .47, 1.05, 1] : [.5, .16, .9, .55]) : [.95, .98, 1.5, .25];
@@ -338,7 +378,7 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? <Chemistry />
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
       : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;

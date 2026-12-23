@@ -46,7 +46,6 @@ export const CHAINS = [
   ]],
   ["The mines", [
     ["Pickaxes", "", of(F, "rookie_pickaxe promising_pickaxe mithril_pickaxe refined_mithril_pickaxe titanium_pickaxe refined_titanium_pickaxe alloy_pickaxe")],
-    ["Chisels", "For the glacite tunnels.", of(F, "glacite_chisel reinforced_chisel glacite_plated_chisel perfect_chisel")],
     ["Mithril drills", "The forge turns the first into the second and keeps its gems and parts.", of(F, "mithril_drill_226 mithril_drill_326")],
     ["Titanium drills", "Starts over from a drill motor, then the forge turns each one into the next and keeps its gems and parts.", of(F, "titanium_drill_355 titanium_drill_455 titanium_drill_555 titanium_drill_655 sovereign_drill")],
     ["Gemstone drills", "", of(F, "ruby_drill gemstone_drill topaz_drill jasper_drill")],

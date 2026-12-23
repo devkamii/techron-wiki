@@ -133,6 +133,15 @@ export function Recipe({ r, names }) {
   </div>;
 }
 
+/** scrolls to a part of the page, and again when its link is clicked a second time (the address doesn't change then). */
+export function useJump(at) {
+  useEffect(() => {
+    const jump = () => at && document.getElementById(at)?.scrollIntoView({ block: "start" });
+    const again = e => { if (e.target.closest?.("a")?.getAttribute("href") === location.hash) jump(); };
+    jump(); addEventListener("click", again);
+    return () => removeEventListener("click", again);
+  }, [at]);
+}
 /** the switch with the sliding blue pill. */
 export function Seg({ value, set, options, label }) {
   const box = useRef(null), pill = useRef(null);

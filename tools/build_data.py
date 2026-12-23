@@ -104,6 +104,8 @@ def frontier_stats(d):
     out += [['damage', f"+{d['damage']}"]] if d.get('damage') else []
     out += [['armor', f"+{d['armor']} ({d['armor'] * 10} defense)"]] if d.get('armor') else []
     out += [[k.replace('_', ' '), f"+{v:,g}" + (' %' if k.startswith('crit') else '')] for k, v in d['stats'].items() if v]
+    if d['kind'] == 'pet':
+        out += [[k.replace('_', ' ') + ' at level 100', f'up to +{v:g}'] for k, v in fro['pets'][d['pet']]['stats']]
     if d['kind'] == 'minion':
         s = d['seconds']; out.append(['makes 1 every', f'{s}s' if s < 60 else f'{s / 60:g} min' if s < 3600 else f'{s / 3600:g} h'])
     return out
@@ -296,6 +298,9 @@ by = load(os.path.join(HERE, 'by_hand.json'))
 for k, v in by.items():
     if k in ITEMS:
         ITEMS[k]['get'] = {'w': v['why'], **({'needs': v['needs']} if v.get('needs') else {})}
+FROM = {'gem': 'gem veins you mine', 'hard_stone': 'hard stone you mine', 'harvest': 'crops you harvest', 'log': 'logs you cut', 'catch': 'things you catch fishing'}
+for k, x in fro['pets'].items():
+    ITEMS['techron_frontier:pet_' + k]['get'] = {'w': 'a very rare find: ' + ', '.join(f"1 in {round(1 / c):,} {FROM.get(w, w.replace('_', ' ') + 's you defeat')}" for w, c in x['from']) + '. magic find helps'}
 for c, s in cat['crops'].items():
     ITEMS[C + c]['get'] = {'w': f"grow it: best in {', '.join(s)}. seeds come from grass or a seed packet", 'needs': [C + 'seed_packet']}
 
@@ -319,7 +324,31 @@ for f, l in load(D('chemistry', 'lore.json')).items():
     if f in sub:
         low[f] = [sub[f]['name'], sub[f]['molar_mass'], l.get('uses') or '', l.get('fact') or '', l.get('hazards', [])]
 exp = {e['reaction']: e['n'] for e in load(D('chemistry', 'experiments.json'))}
-rx = [[r['equation'], r['category'], r['condition'], r['see'], exp.get(r['id'], 0)] for r in load(D('chemistry', 'reactions.json'))]
+raw = load(D('chemistry', 'reactions.json')); ext = load(D('chemistry', 'extraction.json'))
+rx = [[r['equation'], r['category'], r['condition'], r['see'], exp.get(r['id'], 0)] for r in raw]
+# every shelf key and how it's unlocked: [name, kind, symbol, how]. how: 0 from the start, 'x' extracted, 'm' made, 'd' from nuclear's dust
+DIA = {'H': 'H2', 'N': 'N2', 'O': 'O2', 'F': 'F2', 'Cl': 'Cl2', 'Br': 'Br2', 'I': 'I2'}
+els = {DIA.get(e['symbol'], e['symbol']): e for e in load(D('chemistry', 'elements.json'))}
+pulled = {g for e in ext['extract'] for g in e['gives']}
+shelf = {k: [els[k]['name'] if k in els else sub[k]['name'], els[k]['z'] if k in els else 0] for k in [*pulled, *ext['included'], *ext['made']]}
+# the quickest way to each made one: round by round, what can be made from what you already have. the lab can't do these conditions (RxRule.never)
+CANT = {'furnace', 'pressure', 'light', 'leave out in light'}
+bare = lambda terms: sorted({t[0].split('·')[0] for t in terms})
+have, best = pulled | set(ext['included']) | {'H2O'}, {}
+react = [(n, bare(r['reactants']), bare(r['products'])) for n, r in enumerate(raw) if (r['condition'] or '').lower() not in CANT]
+while True:
+    new = {}
+    for n, a, b in sorted(react, key=lambda x: len(x[1])):
+        if set(a) <= have:
+            for k in b:
+                if k not in have and k not in a:
+                    new.setdefault(k, n)
+    if not new:
+        break
+    best.update(new); have |= set(new)
+print('no way to:', [k for k in shelf if k not in have])
+unlock = {'shelf': dict(sorted(shelf.items(), key=lambda x: (x[1][1] or 999, x[1][0]))), 'extract': [[e['items'], e['gives'], e['why']] for e in ext['extract']], 'start': ext['included'],
+          'best': best, 'io': {n: [a, b] for n, a, b in react}}
 
 # ---------------------------------------------------------------- vanilla items that show up
 used = set()
@@ -327,7 +356,7 @@ for r in RX:
     for x in r['in']:
         used |= set(x.get('o', []))
     used |= {x['i'] for x in r['out'] if 'i' in x} | {r.get('at')}
-used |= {n for v in ITEMS.values() for n in v.get('get', {}).get('needs', [])}
+used |= {n for v in ITEMS.values() for n in v.get('get', {}).get('needs', [])} | {i for e in ext['extract'] for i in e['items']}
 gone = sorted(u for u in used if u and u not in ITEMS and not u.startswith('minecraft:'))
 print('unknown ids:', gone)
 for u in sorted(x for x in used if x and x.startswith('minecraft:')):
@@ -413,7 +442,7 @@ def write(name, d):
     open(f'{dest}/{name}.json', 'w', encoding='utf8', newline='\n').write(s); print(name, len(s.encode()) // 1024, 'kB')
 
 
-write('items', ITEMS); write('recipes', RX); write('chemistry', {'substances': low, 'reactions': rx})
+write('items', ITEMS); write('recipes', RX); write('chemistry', {'substances': low, 'reactions': rx, 'unlock': unlock})
 write('meta', {'versions': VERSIONS, 'sheets': SH, 'research': RS, 'milestones': MS, 'elements': {k: [v['name'], v['mass'], v['colour'], v['melt_c']] for k, v in el.items()}})
 print(len(ITEMS), 'items,', len(RX), 'recipes')
 print(collections.Counter(e['r'] for e in ITEMS.values() if e['m'] != 'minecraft'))

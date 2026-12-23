@@ -120,14 +120,19 @@ def draw(shape, pal, fill):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
 
 
+# blocks whose texture has another name
+RENAMED = {'magma_block': 'magma', 'snow_block': 'snow', 'moss_carpet': 'moss_block', 'smooth_quartz': 'quartz_block_bottom', 'dried_kelp_block': 'dried_kelp_side',
+           'light_weighted_pressure_plate': 'gold_block', 'skeleton_skull': 'bone_block_side'}
+
+
 def icon(n, M, chem):
     own = f'{chem}/assets/minecraft/textures/item/{n}.png'       # techron chemistry's own dyes
     if os.path.exists(own) and n != 'firework_star':
         return Image.open(own).convert('RGBA'), True
     base = {'wood': '_log'}
     names = [n, re.sub('_wood$', '_log', n), re.sub('_slab$', '_planks', n), n.replace('smooth_stone_slab', 'smooth_stone'), n + '_side', n + '_front', n + '_top', n.replace('trapped_', ''),
-             n.replace('_carpet', '_wool'), n.replace('smooth_quartz_slab', 'quartz_block_bottom'), n.replace('stone_button', 'stone'), 'suspicious_sand_0' if n == 'suspicious_sand' else n, n + '_00', 'sunflower_front' if n == 'sunflower' else n, 'pumpkin_side' if n == 'pumpkin' else n, 'oak_planks' if 'chest' in n else n, n + '_side_off' if n == 'x' else n]
-    shape = next((s for r, s in SHAPE if re.search(r, n)), None)
+             n.replace('_carpet', '_wool'), n.replace('smooth_quartz_slab', 'quartz_block_bottom'), n.replace('stone_button', 'stone'), 'suspicious_sand_0' if n == 'suspicious_sand' else n, n + '_00', 'sunflower_front' if n == 'sunflower' else n, 'pumpkin_side' if n == 'pumpkin' else n, 'oak_planks' if 'chest' in n else n, re.sub('^waxed_|_slab$|_stairs$', '', n), RENAMED.get(n, n)]
+    shape = None if n in RENAMED else next((s for r, s in SHAPE if re.search(r, n)), None)
     a = None
     for kind in (('item', 'block') if shape else ('block', 'item')):
         for k in names:
