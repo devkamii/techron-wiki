@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { all, find, fromPath, items, kids, makes, meta, MODS, needed, path, plain, rank, RARITY, recipes, shopping, stationOf, uses } from "./data.js";
 import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, TipProvider, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
 import { CHAINS } from "./chains.js";
+import { PATHS } from "./paths.js";
 import { KEYS, MAIN, SIDE } from "./guide.js";
 import { Reactor } from "./reactor.js";
 import "./style.css";
@@ -19,7 +20,7 @@ function useChem(want = true) {
 }
 
 // ============================================================ the bar
-const TABS = [["/", "Home"], ["/items", "Items"], ["/guide", "Guide"], ["/research", "Research"], ["/upgrades", "Upgrades"], ["/chemistry", "Chemistry"]];
+const TABS = [["/", "Home"], ["/items", "Items"], ["/guide", "Guide"], ["/paths", "Paths"], ["/research", "Research"], ["/upgrades", "Upgrades"], ["/chemistry", "Chemistry"]];
 function Bar({ at }) {
   const nav = useRef(null), pill = useRef(null);
   const on = TABS.findIndex(([p]) => p === "/" ? at === "/" : at.startsWith(p) || p === "/items" && at.startsWith("/item/"));
@@ -208,6 +209,20 @@ function Upgrades() {
     {CHAINS.map(([g, l]) => <section key={g}><h2 className="over">{g}</h2>{l.map(c => <Chain key={c[0]} c={c} />)}</section>)}</main>;
 }
 
+// ============================================================ paths
+function Paths({ at }) {
+  useTitle("Paths");
+  useEffect(() => { if (at) document.getElementById(at)?.scrollIntoView({ block: "start" }); }, [at]);
+  return <main id="paths"><h1>Paths</h1><p className="lead">How to max out each field: what to get first, what the good players aim for, and the small tricks. Each step links to the items and to the research that unlocks them.</p>
+    <div className="toc">{PATHS.map(p => <a key={p.id} className="chip" href={"#/paths/" + p.id}>{p.title}</a>)}</div>
+    {PATHS.map(p => <section key={p.id} id={p.id}><h2>{p.title}</h2><p className="lead">{p.lead}</p>
+      <h3 className="sub">Order</h3><Steps l={p.goals} />
+      <h3 className="sub">Metas</h3><Steps l={p.metas.map(([t, x]) => [t, x, []])} />
+      <h3 className="sub">Tricks</h3><Steps l={p.tricks.map(([t, x]) => [t, x, []])} />
+    </section>)}
+  </main>;
+}
+
 // ============================================================ guide
 function Steps({ l, from = 0 }) {
   return <ol className="steps">{l.map(([t, text, slots, re], k) => { const r = meta.research[re]; return <li key={t}><i>{from + k + 1}</i><div><h3>{t}{r?.rp ? <a className="rp" href={"#/research/" + re}>{r.rp} RP</a> : null}</h3><p>{text}</p>{slots.length > 0 && <div className="slots">{slots.map(i => <Slot key={i} i={i} size={36} />)}</div>}</div></li>; })}</ol>;
@@ -312,7 +327,7 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "chemistry" ? <Chemistry />
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? <Chemistry />
       : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;
