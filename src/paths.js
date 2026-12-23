@@ -264,4 +264,24 @@ export const PATHS = [
       ["Scan from orbit", "The survey satellite shows ore on the Orrery's orbit page."],
     ],
   },
+  {
+    title: "Minions", id: "minions", lead: "Minions work while you're away, even with the world closed. Place the right ones, fuel them, and make room for more.",
+    goals: [
+      ["Place your first", "Cobblestone, iron or wheat. They're the quick ones to start with.", of(F, "cobblestone_minion iron_minion wheat_minion"), null],
+      ["Make the ground right", "A minion needs its own 5 by 5 floor of the right block, or it gets sad and stops.", of(F, "cobblestone_minion"), null],
+      ["Fuel it", "Give it coal in its own screen. Oil barrels, volta and magma cores work too, and raise its tier with what it makes.", ["minecraft:coal"].concat(of(F, "oil_barrel volta magma_core")), null],
+      ["Get more room", "You start with 5. Every 8 levels of farming, mining and combat together make room for one more.", [], null],
+      ["Rare minions", "The rare ones are slow. A diamond minion takes 2 hours for one item, so set it and come back.", of(F, "diamond_minion emerald_minion ruby_minion glacite_minion titanium_minion"), null],
+      ["Empty it", "It never fills up. Take 1, 64 or everything. Only you can, and the people you /trust.", [], null],
+    ],
+    metas: [
+      ["Pick by what you need", "Crop minions for farming, mining minions for ore, and the rare ones for gems and glacite."],
+      ["Keep the floor right", "A wrong floor stops the minion. Check the 5 by 5 floor before you walk away."],
+      ["Room is the limit", "Every 8 levels of farming, mining and combat together gives one more slot. Level up to get more minions."],
+    ],
+    tricks: [
+      ["Fuel before you leave", "Fuel raises the tier, so a fuelled minion makes more while you're gone."],
+      ["Trust a friend", "/trust lets someone empty your minions for you."],
+    ],
+  },
 ];
