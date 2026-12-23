@@ -1,4 +1,4 @@
-const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", T = "techron_nations:", F = "techron_frontier:";
+const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", T = "techron_nations:", F = "techron_frontier:", V = "techron_voice:", B = "techron_backpacks:";
 const of = (p, s) => s.split(" ").map(x => p + x);
 // [title, text, items, research to unlock]
 export const MAIN = [
@@ -147,7 +147,7 @@ export const SIDE = [
     ["Sacks", "Right-click a sack to put it away for good. What you gather then goes there by itself, and /sacks gets it back.", of(F, "small_mining_sack small_gem_sack small_farming_sack small_foraging_sack small_fishing_sack")],
     ["Compactors", "Press 160 of something into 1 and back whenever you like. 160 of those make a brick, and 160 bricks a crate. A personal compactor does it while you gather: shift-click in /compactor to pick how far it goes.", of(F, "personal_compactor_4000 personal_compactor_7000 dense_cobblestone brick_cobblestone crate_cobblestone")],
     ["Sell without thinking", "/autosell sells what you put on its list to the Admin Shop every 5 seconds, out of your sacks too.", []],
-    ["Storage units", "One kind of item, a whole lot of it. Right-click puts in, a hit takes out.", of(F, "wooden_unit diamond_unit")],
+    ["Storage units", "One kind of item, a whole lot of it. Right-click puts in, a hit takes a stack out. Right-click with an empty hand and type exactly how many you want.", of(F, "wooden_unit diamond_unit")],
     ["Wardrobe and vault", "/wardrobe swaps whole armor sets. /vault is a chest you have everywhere.", []],
   ]],
   ["Enchanting your way", F + "arcane_tome", [
@@ -158,7 +158,7 @@ export const SIDE = [
   ]],
   ["Woods and water", F + "treecapitator", [
     ["Chop", "Foraging Fortune gives more logs. Better axes take more of the tree at once. One log in 500 is heartwood.", of(F, "rookie_axe jungle_axe treecapitator heartwood_axe heartwood")],
-    ["Fish", "Fishing Speed makes them bite sooner. Sea Creature Chance decides how often something fishes back.", of(F, "rookie_rod prism_rod tide_rod storm_rod leviathan_rod tide_pearl")],
+    ["Fish", "Fishing Speed makes them bite sooner. Sea Creature Chance decides how often something fishes back. Hit it with the rod, it's as good as a sword.", of(F, "rookie_rod prism_rod tide_rod storm_rod leviathan_rod tide_pearl")],
     ["Go deeper", "Sea walkers come first. Guardians need Fishing 20, the leviathan 30.", of(F, "leviathan_scale tidal_chestplate")],
   ]],
   ["Getting around and building", F + "launch_pad", [
@@ -170,6 +170,24 @@ export const SIDE = [
     ["Magic Find", "It raises every odd in the mod a little. It never makes a rare thing common.", of(F, "fine_citrine")],
     ["Hunt what you can't see", "Ghosts drift through the glacite tunnels. You only see them up close. About one in 800 leaves sorrow behind.", of(F, "sorrow")],
     ["Forge the set", "Every piece needs something from the end of every road: the mines, the fields, the woods, the sea and the wither. The whole set gives 100 Magic Find.", of(F, "sorrow_helmet sorrow_chestplate sorrow_leggings sorrow_boots")],
+  ]],
+  ["Talking to each other", V + "walkie_talkie", [
+    ["Set up your microphone", "Press V. Pick your microphone, test it, and choose between push to talk and voice activation. Hold Caps Lock to talk.", []],
+    ["Mind who's near", "Y switches between whispering, talking and shouting: 8, 48 and 80 blocks. Walls muffle you. Sculk hears you too, unless you whisper.", of(V, "megaphone")],
+    ["Get a radio", "Right-click it and pick a channel, then hold R to talk. Radios run on redstone dust you carry, or on a charger. Storms shorten their reach.", of(V, "walkie_talkie field_radio")],
+    ["Reach everywhere", "Radios near one tower hear radios near any other in the same dimension. A relay satellite of your own reaches everywhere, even other dimensions.", [...of(V, "radio_tower radio_speaker"), S + "relay_satellite"]],
+    ["Make a group", "In the voice menu, with a password if you like. A group hears each other at any distance. There's also a key to talk to your whole nation, set it in the controls.", []],
+  ]],
+  ["A backpack", B + "backpack", [
+    ["Wear it", "Sneak and right-click in the air to put it on. Your chestplate stays on. B opens it.", of(B, "backpack")],
+    ["Make it bigger", "Each size is made out of the one before it, and everything in it stays in it.", of(B, "copper_backpack iron_backpack gold_backpack diamond_backpack netherite_backpack")],
+    ["Upgrade it", "Upgrades go into the slots on the left. Right-click one in there to use it or to switch it off. Right-click it with an item to put that on its list.", of(B, "upgrade_base magnet_upgrade pickup_upgrade refill_upgrade feeding_upgrade crafting_upgrade void_upgrade tank_upgrade bedroll_upgrade jukebox_upgrade")],
+    ["Power on your back", "Put a charged battery into it. The charger fills your radios and everything else you carry, the smelter melts ores, and solar panels fill the battery again.", [N + "battery", ...of(B, "charger_upgrade smelter_upgrade solar_upgrade")]],
+  ]],
+  ["When you die", "minecraft:skeleton_skull", [
+    ["Find your grave", "Everything you had is in it, with 10 % of your money. The chat tells you where it is, and /grave does too.", []],
+    ["Be quick", "Anybody can open it and take your things and the money. Only you get the experience.", []],
+    ["Take it all back", "Right-click it. Everything goes back where it was. Sneak and right-click to pick things out yourself.", []],
   ]],
   ["A world government", "techron_nations:government_wand", [
     ["Set it up", "Optional, and only for operators. /nations central setup gives you the wand. Mark two corners of a building, then pick who sits in it: admins, nation leaders, elected people, or leaders with an admin veto.", ["techron_nations:government_wand"]],
@@ -192,5 +210,5 @@ export const SIDE = [
 ];
 export const KEYS = [
   ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings"], ["F10", "Streamer mode"],
-  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings. The Look tab turns rarity colors and 3D tools and weapons on, both off at first"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["/menu", "All Frontier menus"], ["/level", "Your Techron Level and its rewards"], ["/bestiary", "Every mob you've killed"], ["/autosell", "Sells what you pick by itself"], ["/heal, /feed", "Operators only"], ["/ah", "Auction house"], ["/home", "To your nation's capital"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
+  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings. The Look tab turns rarity colors and 3D tools and weapons on, both off at first"], ["M", "HUD editor"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["Caps Lock", "Push to talk"], ["R", "Talk on the radio"], ["V", "Voice menu"], ["Y", "Whisper, talk or shout"], ["B", "Your backpack"], ["/grave", "Where your graves are"], ["/menu", "All Frontier menus"], ["/level", "Your Techron Level and its rewards"], ["/bestiary", "Every mob you've killed"], ["/autosell", "Sells what you pick by itself"], ["/heal, /feed", "Operators only"], ["/ah", "Auction house"], ["/home", "To your nation's capital"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
 ];

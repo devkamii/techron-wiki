@@ -149,7 +149,7 @@ class Models:
             t = m['textures'].get(t[1:], '')
         return self.tex(t) if t else np.full((1, 1, 4), 255, np.uint8)
 
-    def boxes(self, s, m, tf=lambda p: p, tint=None):
+    def boxes(self, s, m, tf=lambda p: p, tint=None, dye=None):
         for e in m.get('elements', []):
             a, b = np.array(e['from'], float), np.array(e['to'], float)
             c = lambda *w: np.array([[(a, b)[i][0], (a, b)[j][1], (a, b)[k][2]] for i, j, k in w], float)
@@ -174,7 +174,7 @@ class Models:
                 tex = self.look(m, f['texture'])
                 part = tex[int(min(u[1], u[3]) / 16 * tex.shape[0]):max(1, math.ceil(max(u[1], u[3]) / 16 * tex.shape[0])), int(min(u[0], u[2]) / 16 * tex.shape[1]):max(1, math.ceil(max(u[0], u[2]) / 16 * tex.shape[1]))]
                 clear = part.size and ((part[..., 3] > 15) & (part[..., 3] < 240)).mean() > .2
-                s.add(tf(p), np.array(uv) / 16, tex, tint or (255, 255, 255, 255), clear)
+                s.add(tf(p), np.array(uv) / 16, tex, tint or (dye if 'tintindex' in f else None) or (255, 255, 255, 255), clear)
 
     def mesh(self, s, data, tex, tint=0xFFFFFFFF, off=(0, 0, 0), k=1, glass=False, spin=None):
         a = np.array(data, float).reshape(-1, 4, 9)
@@ -342,7 +342,8 @@ class Models:
         gui = m['display'].get('gui', {}); r = gui.get('rotation', [30, 225, 0])
         s = Scene()
         if m.get('elements'):
-            self.boxes(s, m)
+            # undyed leather, the same colour as in the mod's PackClient
+            self.boxes(s, m, dye=(0x9A, 0x62, 0x38, 255) if ns == 'techron_backpacks' else None)
         elif m.get('loader') == 'neoforge:obj':
             self.obj(s, m)
         elif not self.lab_item(s, name, m) and not self.geo(s, ns, name):

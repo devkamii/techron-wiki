@@ -45,4 +45,7 @@ the address is also in the client mod (`TechronClient.WIKI`), techron core (`Wik
 | [techron-seasons](https://github.com/devkamii/techron-seasons) | seasons and weather |
 | [techron-celestial](https://github.com/devkamii/techron-celestial) | space |
 | [techron-frontier](https://github.com/devkamii/techron-frontier) | mines, drills, farming gear and minions |
+| [techron-voice](https://github.com/devkamii/techron-voice) | proximity voice chat and radios |
+| [techron-backpacks](https://github.com/devkamii/techron-backpacks) | backpacks with upgrades |
+| [techron-graves](https://github.com/devkamii/techron-graves) | graves that keep your things |
 | [techron-client](https://github.com/devkamii/techron-client) | the client and launcher |

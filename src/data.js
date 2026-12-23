@@ -17,6 +17,8 @@ export const MODS = {
   seasons: ["Seasons", "Seasons, weather and forecasts", "techron_seasons:barometer"],
   celestial: ["Celestial", "Real stars, satellites and drones to other worlds", "techron_celestial:orrery"],
   frontier: ["Frontier", "Mines, drills, farming gear and minions", "techron_frontier:titanium_drill_655"],
+  voice: ["Voice", "Proximity voice chat, walkie-talkies and radio towers", "techron_voice:walkie_talkie"],
+  backpacks: ["Backpacks", "Backpacks with upgrades that charge your batteries", "techron_backpacks:backpack"],
 };
 export const STATION = {
   crafting: "Crafting table", bench: "Drafting bench", smelting: "Furnace", blasting: "Blast furnace", smoking: "Smoker", campfire: "Campfire", stonecutting: "Stonecutter",
