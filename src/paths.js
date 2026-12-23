@@ -60,7 +60,7 @@ export const PATHS = [
     title: "Military", id: "military", lead: "Stay alive, hit hard, then hold land. Defense and ferocity first, then guard androids and the nuclear answer.",
     goals: [
       ["Defense", "100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate feral_chestplate"), null],
-      ["Ferocity weapons", "Fang dagger, goblin cleaver, sunder axe, then the feral fang. Every hit lands twice at 100 Ferocity.", of(F, "fang_dagger goblin_cleaver sunder_axe feral_fang"), null],
+      ["Ferocity weapons", "Fang dagger, goblin cleaver, sunder axe, the feral fang, then the wraithscythe. Every hit lands twice at 100 Ferocity.", of(F, "fang_dagger goblin_cleaver sunder_axe feral_fang wraithscythe"), null],
       ["Drops from the mines", "Goblins, automatons, yogs, sludges and glacite walkers each drop something you need. Fill the Bestiary to get the Techron points.", of(F, "goblin_egg precursor_part sludge_juice magma_core glacite_jewel"), null],
       ["Guard android Mk1", "A guard you can program and leave at a dock. It needs the androids tree: 474 RP with everything it needs first.", of(N, "guard_android_1 android_dock android_chassis"), "androids"],
       ["Guard android Mk2", "Mk2 needs androids and lithium. 649 RP in total.", of(N, "guard_android_2"), "androids_2"],
@@ -288,7 +288,7 @@ export const PATHS = [
     title: "Combat", id: "combat", lead: "Stay standing in the mines and the glacite tunnels, hit harder, and fill the Bestiary on the way.",
     goals: [
       ["Armor for Defense", "100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate feral_chestplate"), null],
-      ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does. Start with the fang dagger.", of(F, "fang_dagger sunder_axe feral_fang walker_blade"), null],
+      ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does. Start with the fang dagger.", of(F, "fang_dagger sunder_axe feral_fang walker_blade tidepiercer stormbow"), null],
       ["What lives down there", "Goblins and golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each drops something you need.", of(F, "goblin_egg precursor_part sludge_juice magma_core worm_membrane glacite_jewel"), null],
       ["Fill the Bestiary", "/bestiary lists every mob and what it drops. Each has 12 tiers. Every tier is a Techron point, every 5 are +1 Health and every 20 +1 Magic Find.", [], null],
       ["Magic Find", "It raises every odd in the mod a little. It never makes a rare thing common.", of(F, "fine_citrine"), null],

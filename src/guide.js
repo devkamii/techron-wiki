@@ -122,7 +122,9 @@ export const SIDE = [
   ]],
   ["Fighting", F + "feral_fang", [
     ["Health and Defense", "Ten hearts are 100 Health, and gear can add more. The ten hearts on your screen always show how much of all of it is left, and food heals a share of it. 100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate")],
-    ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does.", of(F, "fang_dagger sunder_axe feral_fang feral_chestplate")],
+    ["Ferocity", "100 Ferocity means every hit lands twice, 200 three times. 50 means every second one does.", of(F, "fang_dagger sunder_axe feral_fang wraithscythe feral_chestplate")],
+    ["Pick your weapon", "The Tidepiercer lives off crits, the Stormbow hits from far away, and the Wraithscythe is the last one: it takes the Feral Fang and four Sorrow.", of(F, "tidepiercer stormbow wraithscythe")],
+    ["Against other players", "Strength and crits together add at most half to a hit on a player. Ferocity strikes at most once more, up to half the time, and half as hard. So the best sword still means a fight, and Defense counts in full. Servers can change it.", of(F, "bastion_chestplate")],
     ["What lives down there", "Goblins and golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each one drops something you need.", of(F, "goblin_egg precursor_part volta sludge_juice magma_core worm_membrane glacite_jewel")],
     ["Fill the Bestiary", "/bestiary lists every mob there is and what the ones down here drop. Each has 12 tiers. Every tier is a Techron point, every 5 are +1 Health and every 20 +1 Magic Find.", []],
   ]],

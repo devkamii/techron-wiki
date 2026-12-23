@@ -61,7 +61,8 @@ export const CHAINS = [
     ["Fishing rods", "", of(F, "rookie_rod prism_rod tide_rod storm_rod leviathan_rod")],
     ["Fishing armor", "", of(F, "angler_chestplate tidal_chestplate")],
     ["Farming armor", "", of(F, "farmhand_chestplate melon_chestplate croplet_chestplate squash_chestplate ferment_chestplate")],
-    ["Weapons with ferocity", "", of(F, "fang_dagger goblin_cleaver sunder_axe feral_fang")],
+    ["Weapons with ferocity", "", of(F, "fang_dagger goblin_cleaver sunder_axe feral_fang wraithscythe")],
+    ["Weapons for crits and range", "", of(F, "walker_blade tidepiercer stormbow")],
   ]],
   ["Carrying more", [
     ["Sacks", "One line for each: mining, gems, farming, foraging and fishing.", of(F, "small_mining_sack medium_mining_sack large_mining_sack")],

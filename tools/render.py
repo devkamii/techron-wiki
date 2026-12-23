@@ -132,6 +132,10 @@ class Models:
             out = {**p, 'textures': dict(p.get('textures', {})), 'display': dict(p.get('display', {}))}
         out['textures'].update({k: (v if isinstance(v, str) else v.get('sprite', '')) for k, v in j.get('textures', {}).items()})
         out['display'].update(j.get('display', {}))
+        # several small models in one: solid parts first, then what glows
+        if 'children' in j:
+            j['elements'] = [e for c in j['children'].values() for e in c['elements']]
+            out['textures'].update(next(iter(j['children'].values()))['textures'])
         for k in ('elements', 'loader', 'model', 'flip_v'):
             if k in j:
                 out[k] = j[k]
