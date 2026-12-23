@@ -306,4 +306,123 @@ export const PATHS = [
       ["Go home to heal", "/home takes you to your nation's capital, and food heals a share of your Health."],
     ],
   },
+  {
+    title: "Metal", id: "metal", lead: "From a sifted pile of ore to purer alloys. Every metal goes through the same line.",
+    goals: [
+      ["Sift", "The ore sifter shakes sifted ore into grit, one kind for each metal.", of(N, "ore_sifter ferrous_grit cuprous_grit stannic_grit"), "ore_sifter"],
+      ["Wash", "The ore washer turns grit into real elements you can weigh, 85 to 95 % pure. It needs water.", of(N, "ore_washer pebble"), "ore_washer"],
+      ["Press", "The compressor turns 9 of a size into the next size up, and back.", of(N, "compressor bunch pack"), "compressor"],
+      ["Smelt", "Refine metal to make it purer, or cast it into ingots. Iron needs the bellows, so put a crank on the smelter.", of(N, "smelter"), "smelter"],
+      ["Bronze", "88 % copper and 12 % tin, by mass. Work it out in the notepad first.", of(N, "bronze_ingot"), "bronze"],
+      ["Cargo", "Cargo tubes and nodes move items from one machine to the next.", of(N, "cargo_tube cargo_input_node cargo_output_node"), "cargo"],
+    ],
+    metas: [
+      ["Pure is worth the time", "Refined metal is 85 to 95 % pure, and purer metal is what the later tiers need."],
+      ["Press your stock", "Nine of one size make one of the next, so keep the small pieces pressed to save room."],
+    ],
+    tricks: [
+      ["Work the mass out first", "Write the recipe in the notepad before you cast bronze, so the mix is right the first time."],
+    ],
+  },
+  {
+    title: "Nuclear", id: "nuclear", lead: "Get protected, make fuel, build the reactor, then turn steam into power and reuse what's left.",
+    goals: [
+      ["Get protected first", "A geiger counter clicks when it's bad. Each piece of the hazmat suit keeps out 24 %.", of(N, "geiger_counter hazmat_helmet hazmat_chestplate hazmat_leggings hazmat_boots iodine_tablets"), "radioactivity"],
+      ["Split your first atom", "The fission chamber fires one neutron at one atom. Every new pair of pieces pays 3 RP.", of(N, "fission_chamber"), "splitting_atoms"],
+      ["Make fuel", "Uranic grit goes through four machines and comes out as a fuel rod. Stand centrifuges in a row to speed them all up.", of(N, "leach_tank fluorinator gas_centrifuge fuel_press leu_fuel_rod"), "fuel_cycle"],
+      ["Build the reactor", "A closed box, 3 to 11 blocks inside. Fuel channels, graphite, and about one control rod for every three channels. Keep the water coming, even after you shut it down.", of(N, "reactor_casing fuel_channel graphite_block control_rod reactor_controller water_port steam_port"), "reactors"],
+      ["Turn steam into power", "Up to 12 turbine stages behind one generator, 40 J/t each. A cooling tower gives you the water back.", of(N, "steam_turbine turbine_stage cooling_tower"), "steam_power"],
+      ["Reuse the leftovers", "The reprocessor gets plutonium out of spent rods. Seal the waste in a cask.", of(N, "reprocessor plutonium waste_cask"), "reprocessing"],
+    ],
+    metas: [
+      ["Keep the water on", "The reactor needs water even after you shut it down, so the pumps are part of the reactor."],
+      ["Stages add up", "Up to 12 turbine stages go behind one generator, so more stages means more power from the same steam."],
+    ],
+    tricks: [
+      ["Stand centrifuges in a row", "They speed up together when they stand next to each other."],
+      ["Seal the waste", "Spent fuel goes in a waste cask, not a chest."],
+    ],
+  },
+  {
+    title: "Fluids", id: "fluids", lead: "Pumps, pipes and tanks. Pick the pipe for what you pump, or the acid eats it.",
+    goals: [
+      ["Pump", "The first pump moves fluid from one place to another.", of(N, "pump"), "fluids"],
+      ["Copper pipe", "Fine for water. Acid eats it, so switch before you pump any.", of(N, "copper_pipe"), "fluids"],
+      ["Lead and glass pipes", "Lead for acid, glass where you want to see what's moving.", of(N, "lead_pipe glass_pipe"), "fluids"],
+      ["Tanks", "A tank holds fluid for later. Column and poly tanks hold more, the pressure vessel most.", of(N, "tank column_tank poly_tank pressure_vessel"), null],
+    ],
+    metas: [
+      ["Match the pipe to the fluid", "Acid eats copper, so use lead for it. Copper is fine for water."],
+      ["Bigger tanks, fewer pumps", "A pressure vessel holds the most, so the pumps run less often."],
+    ],
+    tricks: [
+      ["Check before you pump", "Look at what's going through a pipe before you start the pump."],
+    ],
+  },
+  {
+    title: "Carrying", id: "carrying", lead: "Sacks, compactors and storage units. Carry more and sell by yourself.",
+    goals: [
+      ["Small sacks", "Right-click a sack to put it away for good. What you gather goes there by itself, and /sacks gets it back.", of(F, "small_mining_sack small_gem_sack small_farming_sack small_foraging_sack small_fishing_sack"), null],
+      ["Medium and large sacks", "The medium sacks, then the large ones. Each kind has its own.", of(F, "medium_mining_sack large_mining_sack large_farming_sack large_fishing_sack"), null],
+      ["Compactors", "Press 160 of something into 1 and back whenever you like. 160 of those make a brick, and 160 bricks a crate.", of(F, "dense_cobblestone brick_cobblestone crate_cobblestone"), null],
+      ["Personal compactor", "It compacts while you gather. Shift-click in /compactor to pick how far it goes.", of(F, "personal_compactor_4000 personal_compactor_7000"), null],
+      ["Storage units", "One kind of item, a whole lot of it. Right-click puts in, a hit takes out.", of(F, "wooden_unit copper_unit iron_unit gold_unit diamond_unit"), null],
+      ["Sell by yourself", "/autosell sells what you put on its list to the Admin Shop every 5 seconds, out of your sacks too.", [], null],
+    ],
+    metas: [
+      ["Sacks before compactors", "Sacks hold what you gather, and compactors make it smaller. Get the sacks first."],
+      ["Storage for the stock", "Use storage units for the things you hoard in large numbers."],
+    ],
+    tricks: [
+      ["Use /sacks", "It gets your sacks back when you need them."],
+      ["Wardrobe and vault", "/wardrobe swaps whole armor sets, and /vault is a chest you have everywhere."],
+    ],
+  },
+  {
+    title: "Techron Level", id: "level", lead: "Every skill, minion and commission adds points. Level up for the rewards.",
+    goals: [
+      ["Everything counts", "Skills, Miner's Glory, commissions, the garden, minions, the Bestiary, advancements, playing, fighting and travelling. 100 points are a level.", [], null],
+      ["See what's next", "/level shows your progress, where the points come from and what every level pays. Every tenth pays five times as much.", [], null],
+      ["Sack of sacks", "Level 3 opens it.", [], null],
+      ["Wardrobe and vault", "Level 5 opens the wardrobe. Level 8 opens the portable vault.", [], null],
+      ["Second job", "Level 10 gives a second job. Level 20 gives a third.", [], null],
+    ],
+    metas: [
+      ["Level by playing", "Every part of the mod adds points, so you don't need to focus on one thing to level."],
+    ],
+    tricks: [
+      ["Use /menu", "It opens every menu, and /stats shows your numbers."],
+    ],
+  },
+  {
+    title: "Androids", id: "androids", lead: "Program them in words, put them down, and let them work. Miner, farmer, woodcutter, fisher, guard.",
+    goals: [
+      ["Build a Mk1", "Put it down, right-click it and write it a program out of words. It runs on a dock or on coal.", of(N, "android_dock miner_android_1 farmer_android_1 woodcutter_android_1 fisher_android_1 guard_android_1"), "androids"],
+      ["Mk2", "The second mark of each kind. Research androids, mark 2.", of(N, "miner_android_2 farmer_android_2 woodcutter_android_2 fisher_android_2 guard_android_2"), "androids_2"],
+      ["Mk3", "The top mark. Research androids, mark 3.", of(N, "miner_android_3 farmer_android_3 woodcutter_android_3 fisher_android_3 guard_android_3"), "androids_3"],
+    ],
+    metas: [
+      ["Mk3 for the big jobs", "Every mark is more capable, and the mk3 needs the quantum tree."],
+    ],
+    tricks: [
+      ["Use the ready-made programs", "There are ready-made ones, so you can start without writing your own."],
+      ["Write programs in words", "Click a word to add it, scroll to change the count, drag to move it, right-click to throw it out."],
+    ],
+  },
+  {
+    title: "Building and travel", id: "building", lead: "Hooks, staffs, launch pads and wands. Get around fast and build big.",
+    goals: [
+      ["Hook", "A grappling hook pulls you across gaps.", of(F, "grappling_hook"), null],
+      ["Staff", "A blink staff skips 8 blocks.", of(F, "blink_staff"), null],
+      ["Launch pads", "A line of launch pads makes a road.", of(F, "launch_pad"), null],
+      ["Wands", "The builder's wand carries a wall on by one layer. The canal wand runs water from one end to the other. Both do 50 blocks at once, and only on land your nation has claimed.", of(F, "builders_wand water_wand"), null],
+      ["Home and spawn", "/home takes you to your nation's capital, /spawn to the server's spawn. Stand still for 3 seconds.", [], null],
+    ],
+    metas: [
+      ["Claim the land first", "The wands work only on land your nation has claimed, so claim before you build."],
+    ],
+    tricks: [
+      ["Use launch pads for roads", "A line of pads moves you faster than walking."],
+    ],
+  },
 ];
