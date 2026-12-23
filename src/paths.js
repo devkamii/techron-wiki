@@ -1,7 +1,7 @@
 // how to max out a field: what to get first, what the good players do, and the small tricks.
 // goals: [title, text, items, research to unlock], weakest or earliest first.
 // metas and tricks: [title, text] only.
-const N = "techron_nuclear:", C = "techron_chemistry:", S = "techron_celestial:", W = "techron_seasons:", T = "techron_nations:", F = "techron_frontier:";
+const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", T = "techron_nations:", F = "techron_frontier:";
 const of = (p, s) => s.split(" ").map(x => p + x);
 // research totals include every node it needs first, read off the tree
 export const PATHS = [
@@ -146,6 +146,122 @@ export const PATHS = [
     ],
     tricks: [
       ["Chop with the bigger axe", "Better axes take more of the tree at once. The treecapitator is the one to get."],
+    ],
+  },
+  {
+    title: "Industry", id: "industry", lead: "Steel, circuits, silicon and solar. Each tier is built from the last, so the order is the path.",
+    goals: [
+      ["Steel", "Ore crusher, then the arc furnace. Two steel make a plate, and nearly every machine starts with a frame of them.", of(N, "ore_crusher arc_furnace steel_ingot steel_plate machine_frame"), "heavy_industry"],
+      ["Coal to diamonds", "192 coal in four steps. The diamond press is the one to get early, and you'll need a lot.", of(N, "diamond_press carbon_lump compressed_carbon carbon_chunk synthetic_diamond"), "under_pressure"],
+      ["Silicon", "Raw silicon, one perfect crystal, four wafers, then dope them. Boards are made of wafers.", of(N, "crystal_grower silicon_boule wafer_saw silicon_wafer doped_wafer circuit_board advanced_circuit"), "circuits"],
+      ["Solar", "The first panel gives 2 J/t. Each better one is built out of four of the last, so a Dyson panel has 256 of the first inside.", of(N, "solar_panel mono_solar_panel concentrator_panel space_grade_panel dyson_panel"), "first_light"],
+      ["Helping machines", "Crop accelerators, auto breeders, an XP collector, an item magnet and block breaker and placer.", of(N, "crop_accelerator auto_breeder xp_collector item_magnet block_breaker block_placer"), "helping_hands"],
+      ["Androids", "A miner, farmer, woodcutter, fisher and guard, each in three marks. They run on a dock or on coal.", of(N, "android_dock miner_android_1 farmer_android_1 guard_android_1"), "androids"],
+      ["Quantum", "Quantum circuits take 16 boards, 32 doped wafers and 768 coal each.", of(N, "quantum_circuit carbonado flow_battery"), "quantum"],
+      ["Everything the sun has", "A Dyson panel makes 800 J/t and works at night. The superconductor ring holds 160 MJ.", of(N, "dyson_panel superconductor_ring miner_android_3"), "everything_the_sun_has"],
+    ],
+    metas: [
+      ["Build the chain, not the parts", "Each solar tier is four of the one before, and each android mark needs the last. Make a stock of the middle parts before you start the next tier."],
+      ["Power before the big machines", "Most of the industry branch needs power parts, so do the power path first."],
+      ["Machines run the chores", "Crop accelerators, breeders and the XP collector work while you do something else. Get them before the big farms."],
+    ],
+    tricks: [
+      ["Use the parts you make", "Plate and frame come out of the same steel line. Keep spares of both."],
+      ["Feed machines from cargo", "Hoppers, pipes or cargo tubes move items without you carrying them."],
+    ],
+  },
+  {
+    title: "The lab", id: "lab", lead: "Reactions, glass, grenades and the microscope that shows what anything is made of.",
+    goals: [
+      ["Mixing mat and beaker", "A mixing mat and a 100 ml beaker, a balance and a burner. The recipe book has every reaction from the start.", of(C, "mixing_mat beaker_100ml balance bunsen_burner recipe_book"), null],
+      ["Flasks", "250 ml and 500 ml flasks for bigger mixes.", of(C, "conical_flask_250ml conical_flask_500ml"), null],
+      ["Measuring cylinders", "The smaller the cylinder, the finer you can read it. 5 ml to 100 ml.", of(C, "graduated_cylinder_5ml graduated_cylinder_10ml graduated_cylinder_25ml graduated_cylinder_50ml graduated_cylinder_100ml"), null],
+      ["Microscopes", "The light microscope first. The electron microscope shows what any item is made of, and needs a high voltage unit.", of(C, "light_microscope electron_microscope high_voltage_unit"), null],
+      ["Grenades", "Concussion, smoke, frost, flash, incendiary and gravity, each from a reaction.", of(C, "concussion_grenade smoke_grenade frost_grenade flash_grenade incendiary_grenade gravity_grenade"), null],
+    ],
+    metas: [
+      ["The book does the first 300", "The recipe book leads you through 300 experiments. Do them in order and the reagents come to you."],
+      ["High voltage opens the late lab", "The electron microscope and the reactors both need a high voltage unit. Build the power path first."],
+    ],
+    tricks: [
+      ["Read the smaller cylinder", "A small cylinder reads finer. Measure your mix in the smallest one that fits."],
+      ["Make the hand warmers", "They're one of the first useful things a mixture turns into."],
+    ],
+  },
+  {
+    title: "Kitchen", id: "kitchen", lead: "Pots, heat, knives and cheese, then a robot chef and a restaurant that makes stars.",
+    goals: [
+      ["Pots and heat", "A saucepan, then a cooking pot. Heat from a brick hearth, then an iron stove, then an electric one.", of(K, "saucepan cooking_pot brick_hearth iron_stove electric_stove"), null],
+      ["Knives", "Kitchen knife, steel, damascus, then carbonado. Each one makes the cutting marks wider.", of(K, "kitchen_knife steel_knife damascus_knife carbonado_knife"), null],
+      ["Cheese", "Four of one make one of the next: cheese, aged, then vintage. Vintage takes 16 cheeses and over half an hour.", of(K, "cheese aged_cheese vintage_cheese"), null],
+      ["Robot chefs", "Mk1 cooks from ready ingredients. Mk2 is built from two of them, and Mk3 starts from raw food and gets 3 stars every time.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3"), null],
+      ["Flavour core", "The flavour extractor makes one essence each for sweet, sour, salty, bitter and umami. All five make a flavour core.", of(K, "flavour_extractor flavour_core"), null],
+      ["Restaurant", "Set dishes and prices on a menu board. Guests take the free chairs at tables within 16 blocks.", of(K, "menu_board table chair order_bell till"), null],
+    ],
+    metas: [
+      ["Stars are the money", "Finished dishes get 1 to 3 stars from your cuts, heat, timing and plating. More stars, better buffs and better prices."],
+      ["Robots first, then the restaurant", "A robot chef makes the food, so the restaurant can run while you do something else."],
+    ],
+    tricks: [
+      ["Read the pot's colour", "White steam is cooking, gold is ready, grey is burning."],
+      ["Let the crock and cellar work", "They need no power, only time. Start them early."],
+    ],
+  },
+  {
+    title: "Nations", id: "nations", lead: "Found a nation, claim land, build an army, then hold a seat in the world government.",
+    goals: [
+      ["Found it", "Right-click a nation table. It costs $250 from your wallet, and you choose the name, government, colour and flag.", of(T, "nation_table"), null],
+      ["Claim land", "Each claim banner takes one chunk, from $500 out of the treasury. Every chunk costs more than the last.", of(T, "claim_banner map_table"), null],
+      ["Make it yours", "Paint a flag, hang banners and print posters.", of(T, "flag_pole land_wall_banner land_poster land_nation_sign"), null],
+      ["Stay in touch", "The field radio talks to your nation only. The pocket scanner shows your land and nearby mobs.", of(T, "land_field_radio land_pocket_scanner"), null],
+      ["Build an army", "Military points: platoon ground 25, soldiers 15, every satellite in orbit 150, every nuke 400, and each new kind of other weapon 10. /nation military shows the breakdown.", of(N, "little_sun launch_pad"), null],
+      ["The world government", "Optional, for operators. Mark two corners of a building with the government wand. Seats can propose news, a world tax and grants.", of(T, "government_wand"), null],
+    ],
+    metas: [
+      ["Satellites count for the most", "Each one in orbit is 150 military points, the second biggest source after a nuke. The space path pays off here too."],
+      ["A nuke counts while it's carried", "It counts while a citizen carries it, or it stands on your land or a launch pad. Not while it's in a chest."],
+    ],
+    tricks: [
+      ["Check the breakdown", "/nation military shows where your points come from, so you know what to add next."],
+      ["Use /home", "/home takes you to your nation's capital."],
+    ],
+  },
+  {
+    title: "Seasons", id: "seasons", lead: "Read the sky, dress for it, bottle the year and farm all year round.",
+    goals: [
+      ["See it coming", "A barometer shows the next two days. Launch a weather satellite and you see a week.", of(W, "barometer weather_panel weather_satellite"), null],
+      ["Dress for it", "Above 36 °C you get hungry in the open. Below -8 °C you freeze, unless you wear any armor or stand by a fire.", of(W, "field_thermometer thermal_chestplate"), null],
+      ["Catch essences", "A season still fills a glass bottle every two minutes. Each season has its own essence, and so do storms, snow, sun and fog.", of(W, "season_still spring_dew summer_ember autumn_amber winter_rime storm_charge"), null],
+      ["Press crystals", "Sixteen essences make one crystal. You need all four seasons, so start in spring.", of(W, "essence_condenser spring_crystal summer_crystal autumn_crystal winter_crystal"), null],
+      ["Farm all year", "Sprinklers speed crops up. Grow lamps and climate controllers let them ignore the season.", of(W, "sprinkler_1 sprinkler_2 sprinkler_3 grow_lamp climate_controller_1"), null],
+      ["Change the sky", "The weather machine takes an essence and 1,000,000 FE. The season engine takes a crystal and 20,000,000 FE.", of(W, "weather_core weather_machine heart_of_the_year season_engine"), null],
+    ],
+    metas: [
+      ["Crystals need all four seasons", "Sixteen of each essence, from all four, make a crystal. Plan the still by season."],
+      ["Out of season crops slow down", "They grow at 20 % and stop in winter. Under glass they grow all year."],
+    ],
+    tricks: [
+      ["Harvest with the right scythe", "The harvest scythe, then the scythe of the four seasons."],
+      ["Keep a fire by you", "Standing by one stops the cold, even without armor."],
+    ],
+  },
+  {
+    title: "Space", id: "space", lead: "Look up, launch satellites, then send a drone to other worlds.",
+    goals: [
+      ["Look up", "Drag the night sky with a telescope and hold a faint star until it's sharp. The first one to find a star may name it.", of(S, "telescope"), null],
+      ["Satellite bus", "Foil, gyroscopes, a star tracker, a flight computer and an ion thruster. You need alloys, advanced circuits and a power crystal first.", of(S, "thermal_foil gyroscope star_tracker flight_computer ion_thruster satellite_bus payload_fairing"), null],
+      ["The pad", "Place a Rocket Pad in the Overworld with open sky above it. Right-click it with a Rocket Stage, then with 12 Rocket Fuel.", of(S, "rocket_pad rocket_stage rocket_fuel"), null],
+      ["Satellites", "Right-click the Orrery within 40 blocks of a pad, open Satellites and press Load. Up to 6 go on one rocket. A satellite stays up for 60 days.", of(S, "survey_satellite weather_satellite solar_satellite relay_satellite interceptor_satellite"), null],
+      ["Drone to other worlds", "Load the pad with the drone and press Send in Worlds. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone orrery relay_satellite moon_dust helium_3"), null],
+      ["Star siphon", "It draws plasma into empty cells. The Sun works by day, the rest at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
+    ],
+    metas: [
+      ["Relay before far worlds", "The asteroids, Europa and Titan all need a relay satellite."],
+      ["Interceptors stop missiles", "One stops a missile aimed within 200 blocks of your dishes."],
+    ],
+    tricks: [
+      ["Load by hand or from the Orrery", "Right-click the pad with everything, then with an empty hand. Sneak and right-click to unload."],
+      ["Scan from orbit", "The survey satellite shows ore on the Orrery's orbit page."],
     ],
   },
 ];
