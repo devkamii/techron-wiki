@@ -174,18 +174,18 @@ export const SIDE = [
   ["Talking to each other", V + "walkie_talkie", [
     ["Set up your microphone", "Press V. Pick your microphone, test it, and choose between push to talk and voice activation. Hold Caps Lock to talk.", []],
     ["Mind who's near", "Y switches between whispering, talking and shouting: 8, 48 and 80 blocks. Walls muffle you. Sculk hears you too, unless you whisper.", of(V, "megaphone")],
-    ["Get a radio", "Right-click it and pick a channel, then hold R to talk. Radios run on redstone dust you carry, or on a charger. Storms shorten their reach.", of(V, "walkie_talkie field_radio")],
+    ["Get a radio", "Right-click it and pick a channel, then hold R to talk. Four buttons keep your favorite channels. Radios run on redstone dust you carry, or on a charger. Storms shorten their reach.", of(V, "walkie_talkie field_radio")],
     ["Reach everywhere", "Radios near one tower hear radios near any other in the same dimension. A relay satellite of your own reaches everywhere, even other dimensions.", [...of(V, "radio_tower radio_speaker"), S + "relay_satellite"]],
     ["Make a group", "In the voice menu, with a password if you like. A group hears each other at any distance. There's also a key to talk to your whole nation, set it in the controls.", []],
   ]],
   ["A backpack", B + "backpack", [
-    ["Wear it", "Sneak and right-click in the air to put it on. Your chestplate stays on. B opens it.", of(B, "backpack")],
+    ["Wear it", "Sneak and right-click in the air to put it on. Your chestplate stays on. B opens it. Shift-click Stow to put in everything but your hotbar, and middle-click to sort.", of(B, "backpack")],
     ["Make it bigger", "Each size is made out of the one before it, and everything in it stays in it.", of(B, "copper_backpack iron_backpack gold_backpack diamond_backpack netherite_backpack")],
     ["Upgrade it", "Upgrades go into the slots on the left. Right-click one in there to use it or to switch it off. Right-click it with an item to put that on its list.", of(B, "upgrade_base magnet_upgrade pickup_upgrade refill_upgrade feeding_upgrade crafting_upgrade void_upgrade tank_upgrade bedroll_upgrade jukebox_upgrade")],
     ["Power on your back", "Put a charged battery into it. The charger fills your radios and everything else you carry, the smelter melts ores, and solar panels fill the battery again.", [N + "battery", ...of(B, "charger_upgrade smelter_upgrade solar_upgrade")]],
   ]],
   ["When you die", "minecraft:skeleton_skull", [
-    ["Find your grave", "Everything you had is in it, with 10 % of your money. The chat tells you where it is, and /grave does too.", []],
+    ["Find your grave", "Everything you had is in it, with 10 % of your money. The chat tells you where it is and which way to go, and /grave does too. Up close, a light only you can see stands over it.", []],
     ["Be quick", "Anybody can open it and take your things and the money. Only you get the experience.", []],
     ["Take it all back", "Right-click it. Everything goes back where it was. Sneak and right-click to pick things out yourself.", []],
   ]],
