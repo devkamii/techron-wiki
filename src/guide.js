@@ -187,7 +187,8 @@ export const SIDE = [
   ["Shops with a mind", "minecraft:emerald", [
     ["Find a shopkeeper", "They stand in the tower at spawn. Right-click one and pick something. Money comes from your wallet.", []],
     ["Watch the price", "Everybody shares one market. Buy a lot and it gets dearer, sell a lot and it gets cheaper. Left alone, a price goes half the way back to normal every hour.", []],
-    ["Sell when it's high", "Shops pay half of the price, so sell what others are short of.", []],
+    ["Sell when it's high", "Shops pay half of the price at most, so sell what others are short of.", []],
+    ["What you can't buy", "Of the ores, only coal, copper, iron and redstone are for sale. Shops buy all the others at the Admin Shop's price, and that one never moves. Techron parts are for sale, but making them yourself is far cheaper.", ["minecraft:diamond", "minecraft:gold_ingot"]],
     ["Take the lift", "Stand on the pad at the back of the lobby. It takes you up to the court, and back down.", ["techron_shopkeepers:lift_pad"]],
   ]],
   ["When you die", "minecraft:skeleton_skull", [
@@ -197,7 +198,7 @@ export const SIDE = [
   ]],
   ["A world government", "techron_nations:government_wand", [
     ["Set it up", "Optional, and only for operators. /nations central setup gives you the wand. Mark two corners of a building, then pick who sits in it: admins, nation leaders, elected people, or leaders with an admin veto.", ["techron_nations:government_wand"]],
-    ["Take a seat", "Sit on any stairs in the building, or type /council inside it. Seats can propose news, a world tax, grants, and closing or opening the founding of new nations.", []],
+    ["Take a seat", "Type /council inside the building. Seats can propose news, a world tax, grants, and closing or opening the founding of new nations.", []],
     ["Vote", "More than half of the seats passes it. The building is protected and nobody can claim it.", []],
   ]],
   ["Seasons", W + "barometer", [

@@ -6,7 +6,7 @@ H = 'techron_shopkeepers:'
 LORE = {
     H + 'techron_light': ('common', 'Block', [], 'A panel that shines blue by itself. The edges of the Hotbox tower are made of it.', [], []),
     H + 'white_techron_light': ('common', 'Block', [], 'A panel that shines white by itself.', [], []),
-    H + 'hologram_projector': ('legendary', 'Admin Block', [], 'Projects a hologram above itself.', [('Next Picture', 'Right Click', 'Goes through the logo, a globe, live market prices, the map of nations and more.')], ['Only for server admins.']),
+    H + 'hologram_projector': ('legendary', 'Admin Block', [], 'Projects a hologram above itself.', [('Next Picture', 'Sneak + Right Click', 'Goes through the logo, a globe, live market prices, the map of nations and more.')], ['Only for server admins.']),
     H + 'showpipe_feeder': ('legendary', 'Admin Block', [], "Sends items through the Glass Cargo Tubes next to it, over and over. They're only pictures, so it never runs out and nobody can take them.", [], ['Only for server admins.']),
     H + 'lift_pad': ('legendary', 'Admin Block', [], 'Stand on it and a lift takes you up. Stand at the top and it takes you back.', [('Set the Height', 'Command', '/lift <blocks> while looking at it.')], ['Only for server admins.']),
     N + 'flag_pole': ('rare', 'Block', [('Height', '3 blocks'), ('Wind', 'Gusts, stronger in rain')], "A polished steel pole with a gold finial. It flies your nation's flag and changes the moment the flag does.",
