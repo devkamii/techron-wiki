@@ -666,5 +666,17 @@
  "techron_frontier:garden_pest_spawn_egg": {
   "why": "creative only",
   "needs": []
+ },
+ "techron_shopkeepers:hologram_projector": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_shopkeepers:lift_pad": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_shopkeepers:showpipe_feeder": {
+  "why": "creative only",
+  "needs": []
  }
 }

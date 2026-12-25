@@ -19,6 +19,7 @@ export const MODS = {
   frontier: ["Frontier", "Mines, drills, farming gear and minions", "techron_frontier:titanium_drill_655"],
   voice: ["Voice", "Proximity voice chat, walkie-talkies and radio towers", "techron_voice:walkie_talkie"],
   backpacks: ["Backpacks", "Backpacks with upgrades that charge your batteries", "techron_backpacks:backpack"],
+  shopkeepers: ["Shopkeepers", "Shopkeepers whose prices move with what you trade", "techron_shopkeepers:hologram_projector"],
 };
 export const STATION = {
   crafting: "Crafting table", bench: "Drafting bench", smelting: "Furnace", blasting: "Blast furnace", smoking: "Smoker", campfire: "Campfire", stonecutting: "Stonecutter",

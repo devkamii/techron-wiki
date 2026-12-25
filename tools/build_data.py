@@ -17,7 +17,7 @@ ap.add_argument('--game', nargs='*', default=glob.glob(os.path.join(ROOT, '..', 
                 + glob.glob(os.path.join(ROOT, '..', 'techron core', 'mod', 'build', 'moddev', 'artifacts', '*resources.jar')))
 A = ap.parse_args()
 TMP = tempfile.mkdtemp()
-MODS = ['nuclear', 'chemistry', 'culinary', 'nations', 'seasons', 'celestial', 'frontier', 'voice', 'backpacks', 'graves', 'core', 'client']
+MODS = ['nuclear', 'chemistry', 'culinary', 'nations', 'seasons', 'celestial', 'frontier', 'voice', 'backpacks', 'graves', 'shopkeepers', 'core', 'client']
 R, VERSIONS = {}, {}
 
 

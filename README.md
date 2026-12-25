@@ -48,4 +48,5 @@ the address is also in the client mod (`TechronClient.WIKI`), techron core (`Wik
 | [techron-voice](https://github.com/devkamii/techron-voice) | proximity voice chat and radios |
 | [techron-backpacks](https://github.com/devkamii/techron-backpacks) | backpacks with upgrades |
 | [techron-graves](https://github.com/devkamii/techron-graves) | graves that keep your things |
+| [techron-shopkeepers](https://github.com/devkamii/techron-shopkeepers) | shopkeepers with prices that move |
 | [techron-client](https://github.com/devkamii/techron-client) | the client and launcher |
