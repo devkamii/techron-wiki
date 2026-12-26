@@ -201,7 +201,8 @@ export const SIDE = [
     ["Take it all back", "Right-click it. Everything goes back where it was. Sneak and right-click to pick things out yourself.", []],
   ]],
   ["A world government", "techron_nations:government_wand", [
-    ["Set it up", "Optional, and only for operators. /nations central setup gives you the wand. Mark two corners of a building, then pick who sits in it: admins, nation leaders, elected people, or leaders with an admin veto.", ["techron_nations:government_wand"]],
+    ["Set it up", "Optional, and only for operators. /nations central setup gives you the wand. Mark two corners of a building, then pick who sits in it: admins, nation leaders, elected people, or leaders with an admin veto. Sneak on both corners to take everything from bedrock to the sky.", ["techron_nations:government_wand"]],
+    ["Name and flag", "Walk onto its land and its name and flag slide in. Operators change them with /nations central name and /nations central flag icon, which turns the server's own icon into the flag. Flag poles and banners in there fly it too.", []],
     ["Take a seat", "Type /council inside the building. Seats can propose news, a world tax, grants, and closing or opening the founding of new nations.", []],
     ["Vote", "More than half of the seats passes it. The building is protected and nobody can claim it.", []],
   ]],

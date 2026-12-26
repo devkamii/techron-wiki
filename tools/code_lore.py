@@ -6,6 +6,7 @@ H = 'techron_shopkeepers:'
 LORE = {
     H + 'techron_light': ('common', 'Block', [], 'A panel that shines blue by itself. The edges of the Hotbox tower are made of it.', [], []),
     H + 'white_techron_light': ('common', 'Block', [], 'A panel that shines white by itself.', [], []),
+    N + 'government_wand': ('legendary', 'Admin Tool', [], 'Marks out the building of the central government.', [('Mark', 'Right Click', 'Click one corner of the building, then the opposite one. Then pick who runs it and what it decides.'), ('Whole Height', 'Sneak + Right Click', 'The same, but from bedrock to the sky. For a whole town.')], ['Only for server admins. /nations central setup gives you one.']),
     H + 'hologram_projector': ('legendary', 'Admin Block', [], 'Projects a hologram above itself.', [('Next Picture', 'Sneak + Right Click', 'Goes through the logo, a globe, live market prices, the map of nations and more.')], ['Only for server admins.']),
     H + 'showpipe_feeder': ('legendary', 'Admin Block', [], "Sends items through the Glass Cargo Tubes next to it, over and over. They're only pictures, so it never runs out and nobody can take them.", [], ['Only for server admins.']),
     H + 'lift_pad': ('legendary', 'Admin Block', [], 'Stand on it and a lift takes you up. Stand at the top and it takes you back.', [('Set the Height', 'Command', '/lift <blocks> while looking at it.')], ['Only for server admins.']),
