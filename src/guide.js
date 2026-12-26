@@ -129,6 +129,7 @@ export const SIDE = [
     ["Pick your weapon", "The Tidepiercer lives off crits, the Stormbow hits from far away, and the Wraithscythe is the last one: it takes the Feral Fang and four Sorrow.", of(F, "tidepiercer stormbow wraithscythe")],
     ["Against other players", "Strength and crits together add at most half to a hit on a player. Ferocity strikes at most once more, up to half the time, and half as hard. So the best sword still means a fight, and Defense counts in full. Servers can change it.", of(F, "bastion_chestplate")],
     ["What lives down there", "Goblins and golden goblins, treasure hoarders, automatons, thysts, sludges, yogs, stone worms, glacite walkers and their bowmen. Each one drops something you need.", of(F, "goblin_egg precursor_part volta sludge_juice magma_core worm_membrane glacite_jewel")],
+    ["Share the loot", "What you kill, dig up or blow up goes straight into your inventory. When several players hurt the same mob, its drops are split by who did how much damage.", []],
     ["Fill the Bestiary", "/bestiary lists every mob there is and what the ones down here drop. Each has 12 tiers. Every tier is a Techron point, every 5 are +1 Health and every 20 +1 Magic Find.", []],
   ]],
   ["Minions", F + "diamond_minion", [
