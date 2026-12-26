@@ -154,6 +154,9 @@ export const SIDE = [
   ["Enchanting your way", F + "arcane_tome", [
     ["Pick what you want", "An enchanting table opens a list of everything that fits the item, from every mod. Point at one to read what it does, pick one and pay with levels. Sneak to get the old table.", ["minecraft:enchanting_table"]],
     ["Bookshelves still matter", "Better levels need more of them around the table.", ["minecraft:bookshelf"]],
+    ["Build for what you fight", "First Strike opens a fight and Execute ends it. Ender Slayer, Cubism and Dragon Hunter hit their own kind harder. Life Steal and Vampirism heal you.", []],
+    ["One ultimate", "Swarm gets stronger with monsters around you, Legion with other players. A weapon takes only one of the two.", []],
+    ["Smelt while you mine", "Smelting Touch turns ore into ingots as you break it, and Fortune still counts.", []],
     ["The last level", "The rarest enchantments need an arcane tome for their last level. You may play a long time before you see one.", of(F, "arcane_tome")],
     ["Let machines do it", "The auto enchanter and disenchanter take these books too.", of(N, "auto_enchanter auto_disenchanter")],
   ]],
