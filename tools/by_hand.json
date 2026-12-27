@@ -691,5 +691,49 @@
    "techron_press:mailbox",
    "minecraft:paper"
   ]
+ },
+ "techron_registry:registrar": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_registry:registry_wand": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_registry:photo_mark": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_registry:studio_camera": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_registry:filing_cabinet": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_registry:stamp_desk": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_registry:office_door": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_registry:id_card": {
+  "why": "the registrar makes yours, for free",
+  "needs": []
+ },
+ "techron_registry:founding_permit": {
+  "why": "sign for it at the registrar, for free",
+  "needs": [
+   "techron_registry:id_card"
+  ]
+ },
+ "techron_registry:marriage_certificate": {
+  "why": "two people sign it at the registrar",
+  "needs": [
+   "techron_registry:id_card"
+  ]
  }
 }

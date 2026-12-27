@@ -21,6 +21,7 @@ export const MODS = {
   backpacks: ["Backpacks", "Backpacks with upgrades that charge your batteries", "techron_backpacks:backpack"],
   shopkeepers: ["Shopkeepers", "Shopkeepers whose prices move with what you trade", "techron_shopkeepers:hologram_projector"],
   phone: ["Phone", "A phone with messages, calls, chess and apps", "techron_phone:phone"],
+  registry: ["Registry", "An ID with your photo, permits, clerks and a court", "techron_registry:id_card"],
   press: ["Press", "A daily newspaper, mail and signed contracts", "techron_press:newspaper"],
 };
 export const STATION = {

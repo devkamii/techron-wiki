@@ -207,6 +207,14 @@ export const SIDE = [
     ["It counts when all signed", "Then the money is held for all of you, and it goes back when the deal is over. A deal for good ends when everybody signs an ending letter.", []],
     ["Look after the original", "Burned or lost, the deal doesn't count until everybody signs it again. Craft it with paper and an ink sac for a copy that anybody can read.", []],
   ]],
+  ["Your ID", "techron_registry:id_card", [
+    ["Get your photo taken", "Follow the line of light to the registrar in the court. Step on the mark, pick a pose, sign the form. It's free, and so is a new one when you lose it.", ["techron_registry:id_card"]],
+    ["Show it", "Right-click somebody with your ID and they see it for a moment. The Wallet app on your phone shows it too, with all your papers.", []],
+    ["Ask for a founding permit", "You need one to found a nation. Write the name and one sentence, sign it, done. It keeps the name for you for a week.", ["techron_registry:founding_permit"]],
+    ["Get married", "Stand at the registrar together. Both of you need an ID and both sign. The certificate costs $50.", ["techron_registry:marriage_certificate"]],
+    ["Hang it on the wall", "A paper frame shows an ID, a permit, a certificate or a contract. Anybody can right-click it to read.", ["techron_registry:paper_frame"]],
+    ["Somebody broke a contract", "Report it at the registrar. A clerk who isn't part of it decides. The money they put down goes to the others, and it can end up in the newspaper.", ["techron_press:contract"]],
+  ]],
   ["Your phone", "techron_phone:phone", [
     ["Make one", "Two advanced circuits, a lithium battery, a phosphor screen, an optical lens and plastic. Right-click it and it's yours for good.", ["techron_phone:phone"]],
     ["You can't lose it", "Type /phone and it's back in your bag. The old one is dead then. You keep it when you die, too.", []],
@@ -229,6 +237,7 @@ export const SIDE = [
   ["A world government", "techron_nations:government_wand", [
     ["Set it up", "Optional, and only for operators. /nations central setup gives you the wand. Mark two corners of a building, then pick who sits in it: admins, nation leaders, elected people, or leaders with an admin veto. Sneak on both corners to take everything from bedrock to the sky.", ["techron_nations:government_wand"]],
     ["Name and flag", "Walk onto its land and its name and flag slide in. Operators change them with /nations central name and /nations central flag icon, which turns the server's own icon into the flag. Flag poles and banners in there fly it too.", []],
+    ["Open a registry", "Place a Registrar, put a Photo Mark within 12 blocks of them, and type /registry setup for the wand that marks where new players stay until they have an ID. /registry clerk add lets a player work there: they get a desk, the files, and a wage from the government.", ["techron_registry:registrar", "techron_registry:photo_mark", "techron_registry:stamp_desk", "techron_registry:filing_cabinet"]],
     ["Take a seat", "Type /council inside the building. Seats can propose news, a world tax, grants, and closing or opening the founding of new nations.", []],
     ["Vote", "More than half of the seats passes it. The building is protected and nobody can claim it.", []],
   ]],
