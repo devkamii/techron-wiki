@@ -197,7 +197,7 @@ export const SIDE = [
   ]],
   ["Newspaper and mail", "techron_press:newspaper", [
     ["Put up a mailbox", "Everybody gets one. The Daily Tower lands in it every morning, for free. When the flag is up, something is waiting.", ["techron_press:mailbox"]],
-    ["Print your own ad", "Click any This Could Be Yours in the paper. A line, a small box or half a page, with a picture of what you sell. Everything under Rumours is made up, and you can switch it off in your mailbox.", ["techron_press:newspaper"]],
+    ["Print your own ad", "Click any This Could Be Yours in the paper. A line is $20,000, a small box $35,000 and half a page $75,000, for three days, with a picture of what you sell. Everything under Rumours is made up, and you can switch it off in your mailbox.", ["techron_press:newspaper"]],
     ["Write to somebody", "Pick Write a Letter in your mailbox. It costs one sheet of paper and arrives at once.", ["techron_press:letter"]],
     ["Send a package", "It holds nine stacks. Right-click somebody's mailbox with it, or send it from your own. A grenade inside goes off when it's opened.", ["techron_press:package"]],
   ]],
@@ -206,6 +206,20 @@ export const SIDE = [
     ["Seal and sign", "Press a seal stamp into red wax, then hold the mouse and write your name. After the first signature nobody can change a word.", ["techron_press:red_wax", "techron_press:seal_stamp"]],
     ["It counts when all signed", "Then the money is held for all of you, and it goes back when the deal is over. A deal for good ends when everybody signs an ending letter.", []],
     ["Look after the original", "Burned or lost, the deal doesn't count until everybody signs it again. Craft it with paper and an ink sac for a copy that anybody can read.", []],
+  ]],
+  ["Your phone", "techron_phone:phone", [
+    ["Make one", "Two advanced circuits, a lithium battery, a phosphor screen, an optical lens and plastic. Right-click it and it's yours for good.", ["techron_phone:phone"]],
+    ["You can't lose it", "Type /phone and it's back in your bag. The old one is dead then. You keep it when you die, too.", []],
+    ["Keep it charged", "Two hours of looking at it empties it. Any charger fills it, and so does a backpack with a charger in it.", []],
+    ["Write and call", "Tap a name to write, call, or leave a voicemail. Up to six people fit on one call. Press the up arrow to answer and the down arrow to hang up.", []],
+    ["Get more apps", "The map, weather, geiger counter, bank, market and newspaper are made out of the machine they replace, two circuits and some money. Tap a locked app to see what it takes. Messages, calls and games are free.", []],
+  ]],
+  ["Chess", "techron_phone:chessboard", [
+    ["Put up a board", "Right-click it and you look at it from above. Open a seat for anybody, or play one of six bots. Everybody around sees the pieces move and who's winning.", ["techron_phone:chessboard"]],
+    ["Play", "Point at a piece to see where it can go. Click or pull it there. You can offer a draw, ask to take a move back, or resign.", []],
+    ["Play from anywhere", "The Chess app on your phone does the same. Pick 1, 3, 5 or 10 minutes, or by mail, where you take as long as you like.", ["techron_phone:phone"]],
+    ["Climb the ladder", "Everybody starts at 1000. Games between players change your rating, bots don't.", []],
+    ["Look back at it", "Click Game Review in chat after a game. It shows how well you played, your mistakes and what was better, and you can play on from any move.", []],
   ]],
   ["When you die", "minecraft:skeleton_skull", [
     ["Find your grave", "Everything you had is in it, with 10 % of your money. The chat tells you where it is and which way to go, and /grave does too. Up close, a light only you can see stands over it.", []],

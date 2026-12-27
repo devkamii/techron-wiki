@@ -50,4 +50,5 @@ the address is also in the client mod (`TechronClient.WIKI`), techron core (`Wik
 | [techron-graves](https://github.com/devkamii/techron-graves) | graves that keep your things |
 | [techron-shopkeepers](https://github.com/devkamii/techron-shopkeepers) | shopkeepers with prices that move |
 | [techron-press](https://github.com/devkamii/techron-press) | a daily newspaper, mail and signed contracts |
+| [techron-phone](https://github.com/devkamii/techron-phone) | a phone: messages, calls, chess on a real board, games and apps |
 | [techron-client](https://github.com/devkamii/techron-client) | the client and launcher |

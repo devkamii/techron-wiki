@@ -20,6 +20,7 @@ export const MODS = {
   voice: ["Voice", "Proximity voice chat, walkie-talkies and radio towers", "techron_voice:walkie_talkie"],
   backpacks: ["Backpacks", "Backpacks with upgrades that charge your batteries", "techron_backpacks:backpack"],
   shopkeepers: ["Shopkeepers", "Shopkeepers whose prices move with what you trade", "techron_shopkeepers:hologram_projector"],
+  phone: ["Phone", "A phone with messages, calls, chess and apps", "techron_phone:phone"],
   press: ["Press", "A daily newspaper, mail and signed contracts", "techron_press:newspaper"],
 };
 export const STATION = {
