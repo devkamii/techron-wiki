@@ -195,6 +195,18 @@ export const SIDE = [
     ["What you can't buy", "Of the ores, only coal, copper, iron and redstone are for sale. Shops buy all the others at the Admin Shop's price, and that one never moves. Techron parts are for sale, but making them yourself is far cheaper.", ["minecraft:diamond", "minecraft:gold_ingot"]],
     ["Take the lift", "Stand on the pad at the back of the lobby. It takes you up to the court, and back down.", ["techron_shopkeepers:lift_pad"]],
   ]],
+  ["Newspaper and mail", "techron_press:newspaper", [
+    ["Put up a mailbox", "Everybody gets one. The Daily Tower lands in it every morning, for free. When the flag is up, something is waiting.", ["techron_press:mailbox"]],
+    ["Print your own ad", "Click any This Could Be Yours in the paper. A line, a small box or half a page, with a picture of what you sell. Everything under Rumours is made up, and you can switch it off in your mailbox.", ["techron_press:newspaper"]],
+    ["Write to somebody", "Pick Write a Letter in your mailbox. It costs one sheet of paper and arrives at once.", ["techron_press:letter"]],
+    ["Send a package", "It holds nine stacks. Right-click somebody's mailbox with it, or send it from your own. A grenade inside goes off when it's opened.", ["techron_press:package"]],
+  ]],
+  ["Contracts", "techron_press:contract", [
+    ["Write it down", "Right-click a blank contract. Say what everybody promises, who signs, how long it lasts and what everybody puts down.", ["techron_press:contract"]],
+    ["Seal and sign", "Press a seal stamp into red wax, then hold the mouse and write your name. After the first signature nobody can change a word.", ["techron_press:red_wax", "techron_press:seal_stamp"]],
+    ["It counts when all signed", "Then the money is held for all of you, and it goes back when the deal is over. A deal for good ends when everybody signs an ending letter.", []],
+    ["Look after the original", "Burned or lost, the deal doesn't count until everybody signs it again. Craft it with paper and an ink sac for a copy that anybody can read.", []],
+  ]],
   ["When you die", "minecraft:skeleton_skull", [
     ["Find your grave", "Everything you had is in it, with 10 % of your money. The chat tells you where it is and which way to go, and /grave does too. Up close, a light only you can see stands over it.", []],
     ["Be quick", "Anybody can open it and take your things and the money. Only you get the experience.", []],

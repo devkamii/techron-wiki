@@ -20,6 +20,7 @@ export const MODS = {
   voice: ["Voice", "Proximity voice chat, walkie-talkies and radio towers", "techron_voice:walkie_talkie"],
   backpacks: ["Backpacks", "Backpacks with upgrades that charge your batteries", "techron_backpacks:backpack"],
   shopkeepers: ["Shopkeepers", "Shopkeepers whose prices move with what you trade", "techron_shopkeepers:hologram_projector"],
+  press: ["Press", "A daily newspaper, mail and signed contracts", "techron_press:newspaper"],
 };
 export const STATION = {
   crafting: "Crafting table", bench: "Drafting bench", smelting: "Furnace", blasting: "Blast furnace", smoking: "Smoker", campfire: "Campfire", stonecutting: "Stonecutter",

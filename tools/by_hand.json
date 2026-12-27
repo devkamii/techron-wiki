@@ -678,5 +678,18 @@
  "techron_shopkeepers:showpipe_feeder": {
   "why": "creative only",
   "needs": []
+ },
+ "techron_press:newspaper": {
+  "why": "comes to your mailbox every morning",
+  "needs": [
+   "techron_press:mailbox"
+  ]
+ },
+ "techron_press:letter": {
+  "why": "write one at your mailbox, for one sheet of paper",
+  "needs": [
+   "techron_press:mailbox",
+   "minecraft:paper"
+  ]
  }
 }
