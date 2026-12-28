@@ -229,6 +229,16 @@ export const SIDE = [
     ["Climb the ladder", "Everybody starts at 1000. Games between players change your rating, bots don't.", []],
     ["Look back at it", "Click Game Review in chat after a game. It shows how well you played, your mistakes and what was better, and you can play on from any move.", []],
   ]],
+  ["Your own greenhouse", "techron_botany:dome_controller", [
+    ["Place the middle", "Put a Dome Controller on flat, solid ground with 4 free blocks around it. Blue blocks show you what goes where, one layer at a time. Red means something is in the way.", ["techron_botany:dome_controller"]],
+    ["Fill the blue blocks", "121 of them, in Dome Glass and Dome Frame. At least 15% has to be frame. Put a door in the middle of a side, and use a vent for one block of glass. Right-click the controller to see what's missing.", ["techron_botany:dome_glass", "techron_botany:dome_frame", "techron_botany:dome_door", "techron_botany:dome_vent"]],
+    ["Bring power and water", "A Dome Port goes into the wall like glass. Lead a wire and a pipe to it, or right-click it with a water bucket.", ["techron_botany:dome_port"]],
+    ["Make it warm and humid", "A Dome Heater inside uses 8 J/t. A Ceiling Sprinkler hangs from the glass and drinks 10 mB a second. Hang up a Control Panel to set how warm and humid it should be.", ["techron_botany:dome_heater", "techron_botany:ceiling_sprinkler", "techron_botany:control_panel"]],
+    ["Grow vanilla", "It likes 24° to 30° and more than 80% humidity. In a warm dome it grows all year. Find the seeds in chests, at wandering traders, or with luck in compost.", ["techron_botany:vanilla_seeds", "techron_botany:vanilla"]],
+    ["Grow frostbloom", "It likes -5° to 5°, so in winter it grows outside too, or in a dome with an open vent. Eat it and fire can't hurt you for a minute.", ["techron_botany:frostbloom_seeds", "techron_botany:frostbloom"]],
+    ["When something's wrong", "The panel turns orange and says why. Leaves that hang are a warning. After ten minutes far too cold or dry a plant wilts, and after ten more it starts again as a seed.", []],
+    ["While you're away", "Ten minutes after the last one of your nation has left, the dome stands still. Nothing grows and nothing dies. You can have 4 domes and your nation 8.", []],
+  ]],
   ["When you die", "minecraft:skeleton_skull", [
     ["Find your grave", "Everything you had is in it, with 10 % of your money. The chat tells you where it is and which way to go, and /grave does too. Up close, a light only you can see stands over it.", []],
     ["Be quick", "Anybody can open it and take your things and the money. Only you get the experience.", []],

@@ -735,5 +735,25 @@
   "needs": [
    "techron_registry:id_card"
   ]
+ },
+ "techron_botany:vanilla_seeds": {
+  "why": "in chests, from wandering traders, and sometimes out of a full composter",
+  "needs": []
+ },
+ "techron_botany:vanilla": {
+  "why": "grow it from its seeds",
+  "needs": [
+   "techron_botany:vanilla_seeds"
+  ]
+ },
+ "techron_botany:frostbloom_seeds": {
+  "why": "in chests, from wandering traders, and sometimes out of a full composter",
+  "needs": []
+ },
+ "techron_botany:frostbloom": {
+  "why": "grow it from its seeds",
+  "needs": [
+   "techron_botany:frostbloom_seeds"
+  ]
  }
 }
