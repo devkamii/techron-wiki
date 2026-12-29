@@ -5,6 +5,7 @@ import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, 
 import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
 import { KEYS, MAIN, SIDE } from "./guide.js";
+import { HEALERS, STATS } from "./statpage.js";
 import { Reactor } from "./reactor.js";
 import { FIX, RUN } from "./runreactor.js";
 import "./style.css";
@@ -21,7 +22,7 @@ function useChem(want = true) {
 }
 
 // ============================================================ the bar
-const TABS = [["/", "Home"], ["/items", "Items"], ["/guide", "Guide"], ["/paths", "Paths"], ["/research", "Research"], ["/upgrades", "Upgrades"], ["/chemistry", "Chemistry"]];
+const TABS = [["/", "Home"], ["/items", "Items"], ["/stats", "Stats"], ["/guide", "Guide"], ["/paths", "Paths"], ["/research", "Research"], ["/upgrades", "Upgrades"], ["/chemistry", "Chemistry"]];
 function Bar({ at }) {
   const nav = useRef(null), pill = useRef(null);
   const on = TABS.findIndex(([p]) => p === "/" ? at === "/" : at.startsWith(p) || p === "/guide" && at.startsWith("/reactor") || p === "/items" && at.startsWith("/item/"));
@@ -210,6 +211,26 @@ function Upgrades() {
     {CHAINS.map(([g, l]) => <section key={g}><h2 className="over">{g}</h2>{l.map(c => <Chain key={c[0]} c={c} />)}</section>)}</main>;
 }
 
+// ============================================================ stats
+function Stats() {
+  useTitle("Stats");
+  const from = name => {
+    const k = name.toLowerCase();
+    return all.flatMap(i => stats(i).filter(([s]) => s === k || s === k + " at level 100").map(([s, v]) => [i, s === k ? v : v + " as a level 100 pet"]))
+      .sort((a, b) => parseFloat(b[1].replace(/[^\d.]/g, "")) - parseFloat(a[1].replace(/[^\d.]/g, "")));
+  };
+  return <main><h1>Stats</h1><p className="lead">Every Frontier stat, including the ones the menu in game doesn't show.</p>
+    {STATS.map(([name, hidden, text, more]) => {
+      const list = from(name), rest = [...more, ...meta.gear[name.toLowerCase()] || []];
+      return <section key={name}><h2>{name} {hidden && <small>hidden</small>}</h2><p>{text}</p>
+        {rest.length > 0 && <ul>{rest.map(t => <li key={t}>{t}</li>)}</ul>}
+        {name === "Health Regen" && <><p>Healing it makes stronger:</p><ul>{HEALERS.map(([id, t]) => <li key={t}>{id && <a href={"#" + path("techron_frontier:" + id)}>{items["techron_frontier:" + id].n}: </a>}{t}</li>)}</ul></>}
+        {list.length > 0 && <details className="fold"><summary>{list.length} item{list.length > 1 && "s"} with it</summary><div className="rows">{list.map(([i, v]) => <Row key={i} i={i} note={v} />)}</div></details>}
+      </section>;
+    })}
+  </main>;
+}
+
 // ============================================================ paths
 function Paths({ at }) {
   useTitle("Paths");
@@ -378,7 +399,7 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
       : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;

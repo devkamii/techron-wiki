@@ -304,6 +304,19 @@ for k, x in fro['pets'].items():
 for c, s in cat['crops'].items():
     ITEMS[C + c]['get'] = {'w': f"grow it: best in {', '.join(s)}. seeds come from grass or a seed packet", 'needs': [C + 'seed_packet']}
 
+# ---------------------------------------------------------------- what raises a stat without being an item: sets, enchantments, reforges
+GEAR = {}
+def gear(stat, what): GEAR.setdefault(stat.replace('_', ' '), []).append(what)
+for k, v in fro['sets'].items():
+    for s, x in v.items():
+        gear(s, f'{k.title()} set, all four pieces: +{x:g}')
+for k, v in fro['enchants'].items():
+    gear(v['stat'], f"{k.replace('_', ' ').title()} enchantment: +{v['per']:g} a level")
+for kind, l in fro['reforges'].items():
+    for v in l.values():
+        for s, x in v['stats'].items():
+            gear(s, f"{v['name']} {kind} reforge: +{x:g}")
+
 # ---------------------------------------------------------------- research
 RS = {}
 for f in glob.glob(D('nuclear', 'techron/research/*.json')):
@@ -448,7 +461,7 @@ def write(name, d):
 
 
 write('items', ITEMS); write('recipes', RX); write('chemistry', {'substances': low, 'reactions': rx, 'unlock': unlock})
-write('meta', {'versions': VERSIONS, 'sheets': SH, 'research': RS, 'milestones': MS, 'elements': {k: [v['name'], v['mass'], v['colour'], v['melt_c']] for k, v in el.items()}})
+write('meta', {'gear': GEAR, 'versions': VERSIONS, 'sheets': SH, 'research': RS, 'milestones': MS, 'elements': {k: [v['name'], v['mass'], v['colour'], v['melt_c']] for k, v in el.items()}})
 print(len(ITEMS), 'items,', len(RX), 'recipes')
 print(collections.Counter(e['r'] for e in ITEMS.values() if e['m'] != 'minecraft'))
 made = {x.get('i') for r in RX for x in r['out']}
