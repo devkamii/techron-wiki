@@ -1,0 +1,8 @@
+{
+ "build": 202612282056,
+ "sha512": "9521299dfae349fb5717d908ee61051fc079764adb6ff0c5a0a8fa7d76e99e67b496baff61a3f2f8ad2115cd0960225268d9e28e35db2cc9a35d74515e48249b",
+ "sign": "xMEO4GUWWjrz/1Hq6odJP7nwNNH/EbFct/RUfsQ6Q/jfKlEdsiMIGWaw/u8AmyUwy8oxz4Bf2Tw4IE9VGhG/BA==",
+ "size": 26645504,
+ "url": "https://github.com/devkamii/techron-wiki/releases/download/client-202612282056/Techron.Client.exe",
+ "version": "0.4.0"
+}
