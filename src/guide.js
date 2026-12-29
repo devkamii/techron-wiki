@@ -296,7 +296,7 @@ export const KEYS = [
 
 // what's new in the client, the newest first. shown on the download page
 export const NEWS = [
-  ["An angel on a shoulder", "The All-Seeing talks from Discord: a small angel with speech bubbles and emotes"],
+  ["An angel on a shoulder", "The All-Seeing talks from Discord: a small angel with speech bubbles, emotes and 16 faces"],
   ["Origins", "Pick a species with a small perk, a small price and one special ability"],
   ["Combat and fight log", "No teleporting out of a fight, and leaving the game in one costs you everything you carry"],
   ["Updates itself", "The client gets new mods on its own. This is the last time you download it by hand"],
