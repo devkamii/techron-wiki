@@ -64,7 +64,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 24px; color: var(--dim); fo
 .search.big { width: min(430px, 100%); }
 .search.big input { padding: 15px 18px; border-radius: 14px; font-size: 16px; background: rgba(17, 17, 20, .92); }
 .search.big .hits { left: 0; right: auto; width: 100%; }
-.dock { display: flex; gap: 12px; margin-top: 16px; }
+.dock { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .play { display: grid; place-items: center; width: 176px; height: 56px; border-radius: 16px; background: var(--blue); color: #fff; font-size: 17px; box-shadow: 0 10px 40px -10px rgba(47, 123, 255, .8); transition: transform .3s var(--spring), box-shadow .35s; }
 .play:hover { transform: scale(1.025); box-shadow: 0 14px 54px -8px rgba(47, 123, 255, .95); text-decoration: none; }
 .play:active { transform: scale(.97); }
@@ -229,3 +229,4 @@ dt { color: var(--dim); } dd { text-align: right; }
   .steps li { padding: 14px; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; } }
+#download .dock + .note { margin-top: 14px; }

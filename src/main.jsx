@@ -4,7 +4,7 @@ import { all, find, fromPath, items, kids, makes, meta, MODS, needed, path, plai
 import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, TipProvider, useJump, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
 import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
-import { KEYS, MAIN, SIDE } from "./guide.js";
+import { KEYS, MAIN, NEWS, SIDE } from "./guide.js";
 import { HEALERS, STATS } from "./statpage.js";
 import { Reactor } from "./reactor.js";
 import { FIX, RUN } from "./runreactor.js";
@@ -76,7 +76,7 @@ function Home() {
       <h1>Wiki</h1>
       <p className="count">{fmt(all.length)} items, {fmt(recipes.length)} recipes, {Object.keys(meta.research).length} things to research</p>
       <Search big />
-      <div className="dock"><a className="play" href="#/guide">Start here</a><a className="quiet tall" href="#/items">Every item</a></div>
+      <div className="dock"><a className="play" href="#/guide">Start here</a><a className="quiet tall" href="#/items">Every item</a><a className="quiet tall" href="#/download">Download</a></div>
     </section>
     <section>
       <h2>Mods</h2>
@@ -90,6 +90,22 @@ function Home() {
       <h2>Keys and commands</h2>
       <div className="keys">{KEYS.map(([k, t]) => <p key={k}><kbd>{k}</kbd>{t}</p>)}</div>
     </section>
+  </main>;
+}
+
+// ============================================================ the client
+function Download() {
+  useTitle("Download");
+  const [c, set] = useState();
+  useEffect(() => { fetch("client.json", { cache: "no-cache" }).then(r => r.json()).then(set).catch(() => set(null)); }, []);
+  const d = c && String(c.build), when = c && new Date(+d.slice(0, 4), d.slice(4, 6) - 1, +d.slice(6, 8)).toLocaleDateString("en-US", { dateStyle: "long" });
+  return <main id="download"><h1>Techron Client</h1>
+    <p className="lead">Everything you need to play: the game, every Techron mod and the settings. For Windows.</p>
+    {c === null ? <p className="note">It isn't up yet. Come back a little later.</p> : c && <><div className="dock"><a className="play" href={c.url}>Download</a></div><p className="note">Version {c.version} from {when}, {Math.round(c.size / 1e6)} MB</p></>}
+    <section><h2>How it works</h2><div className="rows">
+      {[["Open it", "Windows may ask because it doesn't know the file. Click More info, then Run anyway"], ["Sign in and press Play", "The first start downloads Minecraft, about 1 GB"], ["Forget about updates", "When there's a new version it gets it by itself and opens again. That happens when you start it or press Play"]].map(([a, b]) => <div className="row" key={a}><div><b>{a}</b><small>{b}</small></div></div>)}
+    </div></section>
+    <section><h2>What's new</h2><div className="rows">{NEWS.map(([a, b]) => <div className="row" key={a}><div><b>{a}</b><small>{b}</small></div></div>)}</div></section>
   </main>;
 }
 
@@ -399,7 +415,7 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "download" ? <Download /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
       : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;

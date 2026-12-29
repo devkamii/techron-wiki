@@ -248,6 +248,21 @@ export const SIDE = [
     ["Build a lot at once", "Hold a chalk line, and a block in your other hand. Click one corner, then the other. You see it before you build it, up to 512 blocks. Sneak and right-click to start over.", ["techron_building:chalk_line"]],
     ["Hide your cables", "Hold a cable, sneak and right-click a normal solid block. The cable is in the wall now and carries power like any other. Do it again to take it out. While you hold a cable or a multimeter, blocks with one inside glow.", ["techron_nuclear:cable"]],
   ]],
+  ["Pick an origin", "techron_origins:origin_mirror", [
+    ["Choose who you are", "The game asks when you join. Every species has a small perk, a small price and one special ability. The first one is free. /origin opens it again.", []],
+    ["Use your ability", "Press X. The corner of your screen shows your face, the key, and how many seconds it still needs. You can change the key in the controls.", []],
+    ["Shark Fox and Lion", "The Shark Fox holds its breath for about a minute, digs under water as fast as on land and dashes. It gets hungrier in hot, dry places. The Lion hits a little harder and its roar makes monsters weak and slow. Falls hurt it one block sooner.", []],
+    ["Archangel and Cat", "The Archangel glides while you sneak in the air and heals players nearby a little. It has one heart less. The Cat takes half the damage from falls, creepers leave it alone and it can see in the dark. It swims slower.", []],
+    ["Chameleon and Meerkat", "The Chameleon reaches one block further and blends in for 8 seconds, but walks slower. The Meerkat digs dirt faster, is a little smaller and makes monsters glow. It has one heart less.", []],
+    ["Echidna and Twin-Tailed Fox", "The Echidna has strong fists and a ground punch, but swims slower. The Twin-Tailed Fox walks faster and lifts itself up with its tails. It has one heart less.", []],
+    ["Change your mind", "Make an Origin Mirror, hold it and right-click. It breaks when you pick somebody else.", ["techron_origins:origin_mirror"]],
+  ]],
+  ["Fight other players", "minecraft:iron_sword", [
+    ["Combat", "A stray hit or a few joking punches are nothing. About four punches or two hits with a weapon put both of you in combat. You can't teleport until it's been quiet for 3 minutes.", []],
+    ["A real fight", "When both sides hit back, or somebody gets badly hurt, it's a fight. That takes 5 quiet minutes, and ender pearls, portals, chorus fruit, the auction house, the bazaar and your ender chest command don't work either.", []],
+    ["Running away", "The clock stands still while somebody you fought is within 48 blocks, for 10 minutes at most. The top of your screen says who.", []],
+    ["Leaving the game", "You have 60 seconds in total to come back. After that you die where you stood: everything you carry drops, without a grave. In a real fight the winner also gets 25% of your money. A server restart is never your fault.", []],
+  ]],
   ["When you die", "minecraft:skeleton_skull", [
     ["Find your grave", "Everything you had is in it, with 10 % of your money. The chat tells you where it is and which way to go, and /grave does too. Up close, a light only you can see stands over it.", []],
     ["Be quick", "Anybody can open it and take your things and the money. Only you get the experience.", []],
@@ -275,6 +290,13 @@ export const SIDE = [
   ]],
 ];
 export const KEYS = [
-  ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings, and a menu to pick any song"], ["F10", "Streamer mode"],
+  ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["X", "Your origin's special ability"], ["/origin", "Shows every origin, and yours"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings, and a menu to pick any song"], ["F10", "Streamer mode"],
   ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings. The Handy tab hides things you don't need. The Look tab turns rarity colors and 3D tools and weapons on, both off at first"], ["M", "HUD editor. Panels move by their title, the list rolls up"], ["/nick", "Another name for you, everywhere. /nick off takes it away"], ["/picture", "Upload a picture and hang it on a wall, floor or ceiling"], ["/commands", "Every handy command you can use"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["/pay", "Sends money to a player"], ["/nation info", "Your nation, or any other by name"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["Caps Lock", "Push to talk"], ["R", "Talk on the radio"], ["V", "Voice menu"], ["Y", "Whisper, talk or shout"], ["B", "Your backpack"], ["/grave", "Where your graves are"], ["Right click a shopkeeper", "Buy and sell. Prices move with what everybody trades, and drift back by themselves"], ["/menu", "All Frontier menus"], ["/level", "Your Techron Level and its rewards"], ["/bestiary", "Every mob you've killed"], ["/autosell", "Sells what you pick by itself"], ["/heal, /feed", "Operators only"], ["/ah", "Auction house"], ["/home", "To your nation's capital"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
+];
+
+// what's new in the client, the newest first. shown on the download page
+export const NEWS = [
+  ["Origins", "Pick a species with a small perk, a small price and one special ability"],
+  ["Combat and fight log", "No teleporting out of a fight, and leaving the game in one costs you everything you carry"],
+  ["Updates itself", "The client gets new mods on its own. This is the last time you download it by hand"],
 ];
