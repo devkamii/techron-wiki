@@ -62,6 +62,7 @@ export const MAIN = [
     ["Use what's up there", "Survey: scan for ore from the Orrery's orbit page. Weather: a forecast on the Orrery. Solar: place a Beam Receiver under open sky for 160 FE a tick. Relay: lets drones reach far worlds. Interceptor: stops one missile aimed within 200 blocks of your dishes.", of(S, "orrery receiver dish"), null],
     ["Drive on another world", "Load the pad with the drone, by hand or from the Orrery (within 40 blocks). Satellites can ride along. Open Worlds and press Send. When it lands, take the camera, drive to a find, press Space to drill, then send it home. The capsule comes down near your pad. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone orrery relay_satellite moon_dust helium_3"), null],
     ["Drink from a star", "The star siphon draws plasma into empty cells. The Sun works by day, the rest at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
+    ["Look past our own galaxy", "Build a space telescope: a satellite bus with a telescope, solar wings, foil and a gyroscope around it. It works by day and in any weather, it only needs open sky. Pick a place, keep it in the ring and scroll until it's sharp, through three filters. Every photo reaches further: 13 of them, from a nebula in our own galaxy to the oldest light there is.", of(S, "space_telescope"), null],
   ]],
   ["The last page", "end", [
     ["Quantum circuits", "16 boards, 32 doped wafers and 768 coal in each one.", of(N, "quantum_circuit carbonado flow_battery"), "quantum"],
@@ -296,6 +297,7 @@ export const KEYS = [
 
 // what's new in the client, the newest first. shown on the download page
 export const NEWS = [
+  ["A space telescope", "Turns above its base like Hubble, by day too, and takes photos of black holes and other galaxies"],
   ["An angel on a shoulder", "The All-Seeing talks from Discord: a small angel with speech bubbles, emotes and 16 faces"],
   ["Origins", "Pick a species with a small perk, a small price and one special ability"],
   ["Combat and fight log", "No teleporting out of a fight, and leaving the game in one costs you everything you carry"],

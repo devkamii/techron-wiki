@@ -254,6 +254,7 @@ export const PATHS = [
       ["Satellites", "Right-click the Orrery within 40 blocks of a pad, open Satellites and press Load. Up to 6 go on one rocket. A satellite stays up for 60 days.", of(S, "survey_satellite weather_satellite solar_satellite relay_satellite interceptor_satellite"), null],
       ["Drone to other worlds", "Load the pad with the drone and press Send in Worlds. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone orrery relay_satellite moon_dust helium_3"), null],
       ["Star siphon", "It draws plasma into empty cells. The Sun works by day, the rest at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
+      ["Space telescope", "Build a space telescope: a satellite bus with a telescope, solar wings, foil and a gyroscope around it. It works by day and in any weather, it only needs open sky. Pick a place, keep it in the ring and scroll until it's sharp, through three filters. Every photo reaches further: 13 of them, from a nebula in our own galaxy to the oldest light there is.", of(S, "space_telescope"), null],
     ],
     metas: [
       ["Relay before far worlds", "The asteroids, Europa and Titan all need a relay satellite."],
