@@ -17,7 +17,7 @@ ap.add_argument('--game', nargs='*', default=glob.glob(os.path.join(ROOT, '..', 
                 + glob.glob(os.path.join(ROOT, '..', 'techron core', 'mod', 'build', 'moddev', 'artifacts', '*resources.jar')))
 A = ap.parse_args()
 TMP = tempfile.mkdtemp()
-MODS = ['nuclear', 'chemistry', 'culinary', 'nations', 'seasons', 'celestial', 'frontier', 'voice', 'backpacks', 'graves', 'shopkeepers', 'press', 'phone', 'registry', 'botany', 'core', 'client']
+MODS = ['nuclear', 'chemistry', 'culinary', 'nations', 'seasons', 'celestial', 'frontier', 'voice', 'backpacks', 'graves', 'shopkeepers', 'press', 'phone', 'registry', 'botany', 'building', 'core', 'client']
 R, VERSIONS = {}, {}
 
 
@@ -380,6 +380,11 @@ for a in ('television', 'stocking_panel'):
     for i in ITEMS:
         if re.match(f'techron_chemistry:{a}_', i):
             ITEMS[i]['v'] = 'techron_chemistry:' + a
+
+for kind in ('vertical_slab', 'half_slab'):
+    for i in ITEMS:
+        if re.match(f'techron_building:.*_{kind}$', i) and i != f'techron_building:oak_{kind}':
+            ITEMS[i]['v'] = f'techron_building:oak_{kind}'
 
 # ---------------------------------------------------------------- pictures: one sheet per mod
 M = Models([R[m] for m in MODS] + [GAME], os.path.join(HERE, 'lab_meshes.json.gz'))

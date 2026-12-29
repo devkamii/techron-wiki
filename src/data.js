@@ -23,6 +23,7 @@ export const MODS = {
   phone: ["Phone", "A phone with messages, calls, chess and apps", "techron_phone:phone"],
   registry: ["Registry", "An ID with your photo, permits, clerks and a court", "techron_registry:id_card"],
   botany: ["Botany", "Glass domes with their own climate, vanilla and frostbloom", "techron_botany:vanilla"],
+  building: ["Building", "Vertical slabs, half slabs, a trowel and a chalk line", "techron_building:trowel"],
   press: ["Press", "A daily newspaper, mail and signed contracts", "techron_press:newspaper"],
 };
 export const STATION = {
