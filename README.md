@@ -25,7 +25,11 @@ then run `publish.bat`. github pages serves the `docs` folder.
 | `tools/vanilla.py` | small hand made pictures for vanilla ingredients |
 | `tools/code_lore.py` | tooltips of nations and seasons, which live in java. **change these by hand** when the mod changes |
 | `tools/by_hand.json` | how to get things that have no recipe |
-| `src/guide.js` | the words of the guide, and the key list |
+| `src/guides.js` | the starter guides: first hour, electricity, cooking, chemistry and so on |
+| `src/guide.js` | every other guide, the groups on the guides page, and the key list |
+| `src/paths.js` | how to get really good at one thing |
+| `src/power.js` | how much power everything needs, makes and stores. **change these by hand** when a mod changes |
+| `tools/check_guides.mjs` | checks that every item, research and guide the texts name exists. run it before you build |
 | `src/chains.js` | the upgrade paths |
 
 the address is also in the client mod (`TechronClient.WIKI`), techron core (`WikiScreen.URL`) and the launcher (`wikiURL` in main.go).

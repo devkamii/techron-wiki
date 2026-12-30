@@ -1,6 +1,6 @@
 // how to max out a field: what to get first, what the good players do, and the small tricks.
 // goals: [title, text, items, research to unlock], weakest or earliest first.
-// metas and tricks: [title, text] only.
+// metas are "good to know", tricks are small tips: [title, text] only.
 const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", T = "techron_nations:", F = "techron_frontier:";
 const of = (p, s) => s.split(" ").map(x => p + x);
 // research totals include every node it needs first, read off the tree
@@ -8,21 +8,21 @@ export const PATHS = [
   {
     title: "Mining", id: "mining", lead: "From a rookie pickaxe to a sovereign drill. Get them in this order and you never waste a gem.",
     goals: [
-      ["Rookie to promising", "Your first pickaxe, then the promising one. Enough to break a mithril vein.", of(F, "rookie_pickaxe promising_pickaxe"), null],
+      ["Rookie to promising", "Start with the rookie pickaxe: 2 cobblestone, an iron and 2 sticks. Then get the promising one, which can break your first mithril.", of(F, "rookie_pickaxe promising_pickaxe"), null],
       ["Mithril Mines", "Find the mine with a mine compass and follow the shaft down. Mithril comes first, then titanium, gemstones and the glacite tunnels.", of(F, "mine_compass mithril_pickaxe"), null],
       ["Refine the pickaxe", "Refined mithril, then titanium. Each one is made in the forge.", of(F, "refined_mithril_pickaxe titanium_pickaxe refined_titanium_pickaxe"), null],
-      ["First drill", "The forge builds mithril drill M-226, then M-326. The second keeps the gems and parts of the first.", of(F, "drill_motor mithril_drill_226 mithril_drill_326"), null],
-      ["Engine and tank", "The mithril-plated engine and the mithril-infused tank. Each one has a better version: titanium, ruby, sapphire and amber engines; titanium, gemstone and sovereign tanks.", of(F, "mithril_engine mithril_tank titanium_engine titanium_tank"), null],
+      ["First drill", "The forge builds mithril drill M-226, then M-326. When you upgrade, the new drill keeps the gems and parts of the old one.", of(F, "drill_motor mithril_drill_226 mithril_drill_326"), null],
+      ["Engine and tank", "An engine makes the drill faster, a tank lets it hold more fuel. Start with the mithril ones. After that come titanium, ruby, sapphire and amber engines, and titanium, gemstone and sovereign tanks.", of(F, "mithril_engine mithril_tank titanium_engine titanium_tank"), null],
       ["Titanium drills", "DT-355 up to DT-655. The forge turns each one into the next and keeps its gems and parts.", of(F, "titanium_drill_355 titanium_drill_455 titanium_drill_555 titanium_drill_655"), null],
       ["Sovereign drill", "The top drill. It takes the amber engine and the perfectly-cut tank.", of(F, "sovereign_drill amber_engine sovereign_tank"), null],
       ["Gems to perfect", "40 of one quality make one of the next, and 4 flawless ones make a perfect one. Start with the gemstone gauntlet so the drill doubles a quarter of them.", of(F, "rough_ruby flawed_ruby fine_ruby flawless_ruby perfect_ruby gemstone_gauntlet"), null],
       ["Carry it all", "A large mining sack, then a personal compactor. It presses what you gather while you work.", of(F, "large_mining_sack personal_compactor_7000"), null],
     ],
     metas: [
-      ["Keep the drill running", "Fill its barrel with oil, biofuel or volta. The engine makes the drill better and the tank holds the fuel, so those are the first upgrades after the drill itself."],
+      ["Keep the drill running", "An empty drill is useless. Always carry a barrel of oil, biofuel or volta. Right after the drill itself, get an engine and a tank."],
       ["Spend Miner's Glory on the rows you use", "Every level gives tokens. Each row takes its own powder: mithril, gemstone or glacite. Pick the rows for the vein you mine most."],
       ["Commissions pay for the next drill", "You always have a few running, on the last tab of the J screen. Finish them while you mine."],
-      ["Fortune is the number to chase", "100 Mining Fortune doubles what you get. Press J to see your numbers, and gear for fortune before anything else."],
+      ["Fortune is the number to chase", "100 Mining Fortune doubles everything you mine. Press J to see yours. When you choose between two things, take the one with more Fortune."],
     ],
     tricks: [
       ["Upgrade, don't restart", "The forge keeps gems and parts when it upgrades a drill. Keep the old drill until the new one is built."],
@@ -44,10 +44,10 @@ export const PATHS = [
       ["Year-round crops", "Out of season crops grow at 20 % and stop in winter. A grow lamp or a climate controller lets them ignore the season.", of(W, "grow_lamp climate_controller_1 sprinkler_1"), null],
     ],
     metas: [
-      ["Fortune first", "Harvest fortune decides what every other hoe is worth, so push it to 100 before you buy the next hoe tier."],
-      ["Enter every contest you can", "Medals decide the rank. The top 60 % get bronze, 30 % silver, 10 % gold, 5 % platinum and 2 % diamond."],
+      ["Fortune first", "Farming Fortune counts for every crop and every hoe. Get to 100 before you buy a better hoe."],
+      ["Enter every contest you can", "You don't have to be first. Even the better 60 % get a bronze medal, and medals buy the good hoes."],
       ["Put minions on the crops that sell", "Minions never fill up and work offline. Put them on the crops you use most."],
-      ["Seasons matter", "Sprinklers speed crops up. Grow lamps and climate controllers let them ignore winter, so plant on the same schedule all year."],
+      ["Seasons matter", "In the wrong season crops grow at a fifth of their speed. Put glass over the field and you never have to think about it."],
     ],
     tricks: [
       ["Let the hoe replant", "Replenish is an enchantment for hoes and axes. It takes one seed out of the harvest and plants the crop again."],
@@ -62,10 +62,10 @@ export const PATHS = [
       ["Defense", "100 Defense halves the damage you take, 300 quarters it. A piece of armor's points count ten times as Defense.", of(F, "bastion_chestplate feral_chestplate"), null],
       ["Ferocity weapons", "Fang dagger, goblin cleaver, sunder axe, the feral fang, then the wraithscythe. Every hit lands twice at 100 Ferocity.", of(F, "fang_dagger goblin_cleaver sunder_axe feral_fang wraithscythe"), null],
       ["Drops from the mines", "Goblins, automatons, yogs, sludges and glacite walkers each drop something you need. Fill the Bestiary to get the Techron points.", of(F, "goblin_egg precursor_part sludge_juice magma_core glacite_jewel"), null],
-      ["Guard android Mk1", "A guard you can program and leave at a dock. It needs the androids tree: 474 RP with everything it needs first.", of(N, "guard_android_1 android_dock android_chassis"), "androids"],
-      ["Guard android Mk2", "Mk2 needs androids and lithium. 649 RP in total.", of(N, "guard_android_2"), "androids_2"],
-      ["Guard android Mk3", "The top guard. It needs quantum circuits too. 1,231 RP in total.", of(N, "guard_android_3"), "androids_3"],
-      ["Warheads", "Reactors and reprocessing come first. One core takes 4 high-assay uranium, 4 plutonium and a high voltage unit.", of(N, "warhead_core arming_key detonator"), "warheads"],
+      ["Guard android Mk1", "A robot that guards a place while you're away. All the research up to it costs 474 RP.", of(N, "guard_android_1 android_dock android_chassis"), "androids"],
+      ["Guard android Mk2", "Twice as fast, and it goes home by itself to charge. 649 RP for everything up to it.", of(N, "guard_android_2"), "androids_2"],
+      ["Guard android Mk3", "The best guard, four times as fast as the first. 1,231 RP for everything up to it.", of(N, "guard_android_3"), "androids_3"],
+      ["Warheads", "You need a running reactor and a reprocessor first. One core takes 4 high-assay uranium, 4 plutonium and a high voltage unit.", of(N, "warhead_core arming_key detonator"), "warheads"],
       ["Missiles", "A launch pad under open sky, a rocket booster and a bomb. Range is 30,000 blocks.", of(N, "launch_pad rocket_booster"), "missiles"],
       ["Air defence", "The interceptor satellite stops one missile aimed within 200 blocks of your dishes. Do the space path first to get one up.", of(S, "interceptor_satellite orrery dish"), null],
       ["Hold the land", "Claim banners and nation signs mark your land. The nation table runs your nation.", of(T, "claim_banner land_nation_sign nation_table"), null],
@@ -74,7 +74,7 @@ export const PATHS = [
       ["Defense before weapons", "Armor keeps you alive while the damage tiers come in. Start with the bastion and feral chestplates."],
       ["Androids are the army that stays home", "Guards work off a dock or coal, so they hold a place while you're away. Mk3 is the big one."],
       ["Missiles need an answer", "An interceptor satellite can stop a missile, but only if it's within 200 blocks of your dishes. Build one before you rely on missiles."],
-      ["Research costs go up fast", "Missiles need quantum and warheads: 1,046 RP with everything it needs. Warheads alone are 509."],
+      ["Research costs go up fast", "Everything up to warheads is 509 RP. Everything up to missiles is 1,046."],
     ],
     tricks: [
       ["Program the androids in words", "Click a word to add it, scroll to change the count, drag to move it. There are ready-made programs too."],
@@ -84,25 +84,25 @@ export const PATHS = [
     ],
   },
   {
-    title: "Research", id: "research", lead: "Research points are the one thing that unlocks everything. Pick by what each node costs with everything it needs first, not by its own price.",
+    title: "Research", id: "research", lead: "Research points are the one thing that unlocks everything. Here's what everything really costs.",
     goals: [
-      ["Free nodes", "Gold pan, hand crank, drafting bench and notepad are all 0 RP. Take them first.", of(N, "gold_pan hand_crank drafting_bench"), null],
-      ["The cheap metal and power", "Ore sifter, washer, compressor, smelter, cargo and bronze together come to 60 RP. Then the power branch: shafts, electricity, batteries, motors and fluids.", of(N, "ore_sifter ore_washer compressor smelter"), null],
-      ["Heavy industry", "25 RP. It needs electric motor, compressor, smelter and power outlets, so the power branch comes first. Closure 132 RP.", of(N, "arc_furnace steel_ingot ore_crusher"), "heavy_industry"],
-      ["Circuits and solar", "Circuits 267 RP with everything it needs. First light, the solar panels, is 307.", of(N, "circuit_board advanced_circuit solar_panel"), "circuits"],
-      ["Lithium and androids", "Androids is 474 RP with everything it needs. Lithium is 454.", of(N, "miner_android_1 lithium_battery"), "androids"],
-      ["Reactors", "Reactors 359 RP with everything. Reprocessing is 389, and steam turbines 384.", of(N, "reactor_casing control_rod steam_turbine"), "reactors"],
-      ["Warheads and missiles", "Warheads 509 RP, missiles 1,046 RP with quantum.", of(N, "warhead_core launch_pad"), "warheads"],
-      ["The end", "Quantum is 751 RP. Everything the sun has is 1,626 RP with everything it needs. The whole tree is 2,834 RP.", of(N, "dyson_panel superconductor_ring"), "everything_the_sun_has"],
+      ["The free ones", "Gold pan, hand crank, drafting bench and notepad are all 0 RP. Take them first.", of(N, "gold_pan hand_crank drafting_bench"), null],
+      ["The cheap metal and power", "Ore sifter, washer, compressor, smelter, cargo and bronze cost 60 RP together. After that go for shafts, the Stirling Engine and electricity, 40 more.", of(N, "ore_sifter ore_washer compressor smelter"), null],
+      ["Heavy industry", "Steel. The box itself is 25 RP, with everything before it 132. It needs the electric motor, the compressor, the smelter and power outlets.", of(N, "arc_furnace steel_ingot ore_crusher"), "heavy_industry"],
+      ["Circuits and solar", "Circuits are 267 RP with everything before them, solar panels 307.", of(N, "circuit_board advanced_circuit solar_panel"), "circuits"],
+      ["Lithium and androids", "Androids are 474 RP with everything before them, lithium 454.", of(N, "miner_android_1 lithium_battery"), "androids"],
+      ["Reactors", "A reactor is 359 RP with everything before it, the steam turbine 384, the reprocessor 389.", of(N, "reactor_casing control_rod steam_turbine"), "reactors"],
+      ["Warheads and missiles", "Warheads are 509 RP with everything before them, missiles 1,046.", of(N, "warhead_core launch_pad"), "warheads"],
+      ["The end", "Quantum is 751 RP with everything before it. Everything the sun has is 1,626. All of the tree together is 2,834.", of(N, "dyson_panel superconductor_ring"), "everything_the_sun_has"],
     ],
     metas: [
-      ["Read the closure, not the node", "A node's price is only its own. Its closure is everything it needs first. Closures overlap, so one node's prerequisites often cover another's."],
-      ["Power before industry", "Most of the industry branch needs power parts. Do the power branch first and the industry nodes cost less time to reach."],
-      ["Nuclear unlocks the late game", "Reactors, reprocessing, warheads and missiles all sit on one branch. Plan it as one trip."],
-      ["Points come from play", "Research points come from your xp and from milestones. Spend them as the milestones come in."],
+      ["Look at the whole price", "A box shows only its own price. You also pay for every box before it. The numbers above count all of that. A lot of it is shared, so the second thing you want is cheaper than it looks."],
+      ["Power before industry", "Most of the industry boxes want something from the power part first. Do power, and industry gets quick."],
+      ["Nuclear unlocks the late game", "Reactors, reprocessing, warheads and missiles are all in one line. Do them one after the other."],
+      ["Points come from play", "Do new things and you get points. Take items apart in the lab for 1 RP each. The guide Research points, fast has the whole list."],
     ],
     tricks: [
-      ["Check what a node needs", "Open a node on the research page. Every prerequisite shows, so you see the full cost before you spend anything."],
+      ["Look before you pay", "Click a box on the Research page here. It shows everything it needs first."],
       ["Use the drafting bench", "Almost every item from the tree is made on it. Unlock the bench early, it's free."],
       ["Keep the journal close", "The Scientist's Journal holds your research. Spend points there when you hit a milestone."],
     ],
@@ -110,19 +110,19 @@ export const PATHS = [
   {
     title: "Power", id: "power", lead: "Turn a shaft, make electricity, then move it far. Almost every machine in the mods runs off this.",
     goals: [
-      ["Shafts and cogs", "A shaft gives machines speed and a cog moves it on. Sifters, washers and compressors run straight off one.", of(N, "shaft small_cog large_cog gearbox"), "mechanical_power"],
-      ["Water wheels", "Free power. Stack several on one shaft and they add up.", of(N, "water_wheel large_water_wheel"), "water_wheel"],
-      ["Stirling engine", "Burns anything a furnace does.", of(N, "stirling_engine"), "stirling_engine"],
-      ["Dynamo", "Gear a dynamo up to 128 rpm for the full 14 V. Machines stop under 11 V.", of(N, "dynamo cable multimeter"), "electricity"],
-      ["Batteries", "Six lead-acid cells make a battery. It fills when there's spare power.", of(N, "lead_acid_cell battery battery_bank"), "batteries"],
-      ["Transformers", "A line trips at the limit of its thinnest cable. A transformer gets far more power through the same one.", of(N, "transformer heavy_cable"), "transformers"],
-      ["Bigger generators", "Combustion, wind and geothermal. Each one has a converter inside, so they can share a line.", of(N, "combustion_generator wind_turbine geothermal_generator"), "wind"],
-      ["Reactor power", "The steam turbine needs a reactor. The rest of the power tree is built on what this makes.", of(N, "steam_turbine"), "steam_power"],
+      ["Shafts and cogs", "A shaft turns, and machines on it work without any wire. A sifter, a washer and a compressor can sit right on one.", of(N, "shaft small_cog large_cog gearbox"), "mechanical_power"],
+      ["Water wheels", "Free power for ever, but small: about 2 J/t from a small wheel and 7 from a large one, through a dynamo. Put several on one shaft and they add up.", of(N, "water_wheel large_water_wheel"), "water_wheel"],
+      ["Stirling engine", "6 J/t from anything a furnace burns. The best first source: put a cable on it and you're done.", of(N, "stirling_engine"), "stirling_engine"],
+      ["Dynamo", "Turns a spinning shaft into power. It wants 128 rpm for the full 14 V. Too slow and it gives under 11 V, and then machines stop.", of(N, "dynamo cable multimeter"), "electricity"],
+      ["Batteries", "Six lead-acid cells make one. It holds 120,000 J. A bank holds 800,000.", of(N, "lead_acid_cell battery battery_bank"), "batteries"],
+      ["Transformers", "More volts, so the same cable carries more. 2, 4 or 8 times as much.", of(N, "transformer heavy_cable"), "transformers"],
+      ["Bigger generators", "Combustion 20 J/t, wind up to 36, geothermal 40. Put them all on one cable, they get along.", of(N, "combustion_generator wind_turbine geothermal_generator"), "wind"],
+      ["Reactor power", "40 J/t for every turbine stage, up to 12 stages. That's 480 for one turbine.", of(N, "steam_turbine"), "steam_power"],
     ],
     metas: [
       ["Shafts before wires", "Shafts run machines with no wires at all. Put shafts on the machines you use most."],
-      ["Keep lines thin and short", "Cable limits are set by the thinnest piece. Use a transformer to get the most through one line."],
-      ["Batteries keep the spare", "A battery fills when there's power to spare, so none of it is wasted. Build them before the generators run short."],
+      ["Keep lines thin and short", "The weakest cable decides what a line can carry. If it trips, use heavy cable or a transformer, or make two lines."],
+      ["Batteries keep the spare", "At night, or while your machines rest, power is wasted without one. Build it before you build more generators."],
     ],
     tricks: [
       ["Gear the dynamo first", "Get it to 128 rpm before you connect machines. Under 11 V they stop."],
@@ -149,19 +149,19 @@ export const PATHS = [
     ],
   },
   {
-    title: "Industry", id: "industry", lead: "Steel, circuits, silicon and solar. Each tier is built from the last, so the order is the path.",
+    title: "Industry", id: "industry", lead: "Steel, circuits, silicon and solar. Each step is built from the one before, so go in this order.",
     goals: [
-      ["Steel", "Ore crusher, then the arc furnace. Two steel make a plate, and nearly every machine starts with a frame of them.", of(N, "ore_crusher arc_furnace steel_ingot steel_plate machine_frame"), "heavy_industry"],
-      ["Coal to diamonds", "192 coal in four steps. The diamond press is the one to get early, and you'll need a lot.", of(N, "diamond_press carbon_lump compressed_carbon carbon_chunk synthetic_diamond"), "under_pressure"],
-      ["Silicon", "Raw silicon, one perfect crystal, four wafers, then dope them. Boards are made of wafers.", of(N, "crystal_grower silicon_boule wafer_saw silicon_wafer doped_wafer circuit_board advanced_circuit"), "circuits"],
+      ["Steel", "Ore crusher first, then the arc furnace: 40 J/t for 12 seconds an ingot. Two ingots make a plate, and a machine frame is 12 ingots in all.", of(N, "ore_crusher arc_furnace steel_ingot steel_plate machine_frame"), "heavy_industry"],
+      ["Coal to diamonds", "192 coal for one diamond. The press needs 128 J/t. Get it early, you'll need many.", of(N, "diamond_press carbon_lump compressed_carbon carbon_chunk synthetic_diamond"), "under_pressure"],
+      ["Silicon", "Raw silicon, one crystal, four wafers, then the oven, then boards. Needs up to 80 J/t.", of(N, "crystal_grower silicon_boule wafer_saw silicon_wafer doped_wafer circuit_board advanced_circuit"), "circuits"],
       ["Solar", "The first panel gives 2 J/t. Each better one is built out of four of the last, so a Dyson panel has 256 of the first inside.", of(N, "solar_panel mono_solar_panel concentrator_panel space_grade_panel dyson_panel"), "first_light"],
       ["Helping machines", "Crop accelerators, auto breeders, an XP collector, an item magnet and block breaker and placer.", of(N, "crop_accelerator auto_breeder xp_collector item_magnet block_breaker block_placer"), "helping_hands"],
-      ["Androids", "A miner, farmer, woodcutter, fisher and guard, each in three marks. They run on a dock or on coal.", of(N, "android_dock miner_android_1 farmer_android_1 guard_android_1"), "androids"],
+      ["Androids", "Miner, farmer, woodcutter, fisher and guard, in three versions each. They run on a dock or on coal.", of(N, "android_dock miner_android_1 farmer_android_1 guard_android_1"), "androids"],
       ["Quantum", "Quantum circuits take 16 boards, 32 doped wafers and 768 coal each.", of(N, "quantum_circuit carbonado flow_battery"), "quantum"],
       ["Everything the sun has", "A Dyson panel makes 800 J/t and works at night. The superconductor ring holds 160 MJ.", of(N, "dyson_panel superconductor_ring miner_android_3"), "everything_the_sun_has"],
     ],
     metas: [
-      ["Build the chain, not the parts", "Each solar tier is four of the one before, and each android mark needs the last. Make a stock of the middle parts before you start the next tier."],
+      ["Build the chain, not the parts", "Four solar panels make the next one, and every android needs the one before. So make a chest full of the middle parts first."],
       ["Power before the big machines", "Most of the industry branch needs power parts, so do the power path first."],
       ["Machines run the chores", "Crop accelerators, breeders and the XP collector work while you do something else. Get them before the big farms."],
     ],
@@ -181,7 +181,7 @@ export const PATHS = [
     ],
     metas: [
       ["The book does the first 300", "The recipe book leads you through 300 experiments. Do them in order and the reagents come to you."],
-      ["High voltage opens the late lab", "The electron microscope and the reactors both need a high voltage unit. Build the power path first."],
+      ["High voltage opens the late lab", "The electron microscope and reactors both need a high voltage unit. It takes a dynamo and lead-acid cells, so get electricity first."],
     ],
     tricks: [
       ["Read the smaller cylinder", "A small cylinder reads finer. Measure your mix in the smallest one that fits."],
@@ -191,10 +191,10 @@ export const PATHS = [
   {
     title: "Kitchen", id: "kitchen", lead: "Pots, heat, knives and cheese, then a robot chef and a restaurant that makes stars.",
     goals: [
-      ["Pots and heat", "A saucepan, then a cooking pot. Heat from a brick hearth, then an iron stove, then an electric one.", of(K, "saucepan cooking_pot brick_hearth iron_stove electric_stove"), null],
+      ["Pots and heat", "A saucepan first, then a cooking pot. Cook on a brick hearth, then an iron stove, then an electric one (20 J/t for a boil).", of(K, "saucepan cooking_pot brick_hearth iron_stove electric_stove"), null],
       ["Knives", "Kitchen knife, steel, damascus, then carbonado. Each one makes the cutting marks wider.", of(K, "kitchen_knife steel_knife damascus_knife carbonado_knife"), null],
       ["Cheese", "Four of one make one of the next: cheese, aged, then vintage. Vintage takes 16 cheeses and over half an hour.", of(K, "cheese aged_cheese vintage_cheese"), null],
-      ["Robot chefs", "Mk1 cooks from ready ingredients. Mk2 is built from two of them, and Mk3 starts from raw food and gets 3 stars every time.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3"), null],
+      ["Robot chefs", "Mk1 (60 J/t) needs everything cut. Mk2 (180) is built out of two of them. Mk3 (540) starts from raw food and always gets 3 stars.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3"), null],
       ["Flavour core", "The flavour extractor makes one essence each for sweet, sour, salty, bitter and umami. All five make a flavour core.", of(K, "flavour_extractor flavour_core"), null],
       ["Restaurant", "Set dishes and prices on a menu board. Guests take the free chairs at tables within 16 blocks.", of(K, "menu_board table chair order_bell till"), null],
     ],
@@ -210,7 +210,7 @@ export const PATHS = [
   {
     title: "Nations", id: "nations", lead: "Found a nation, claim land, build an army, then hold a seat in the world government.",
     goals: [
-      ["Found it", "Right-click a nation table. It costs $250 from your wallet, and you choose the name, government, colour and flag.", of(T, "nation_table"), null],
+      ["Found it", "Get an ID and a founding permit from the registrar, then right-click a nation table. $250 from your wallet.", of(T, "nation_table"), null],
       ["Claim land", "Each claim banner takes one chunk, from $500 out of the treasury. Every chunk costs more than the last.", of(T, "claim_banner map_table"), null],
       ["Make it yours", "Paint a flag, hang banners and print posters.", of(T, "flag_pole land_wall_banner land_poster land_nation_sign"), null],
       ["Stay in touch", "The field radio talks to your nation only. The pocket scanner shows your land and nearby mobs.", of(T, "land_field_radio land_pocket_scanner"), null],
@@ -234,10 +234,10 @@ export const PATHS = [
       ["Catch essences", "A season still fills a glass bottle every two minutes. Each season has its own essence, and so do storms, snow, sun and fog.", of(W, "season_still spring_dew summer_ember autumn_amber winter_rime storm_charge"), null],
       ["Press crystals", "Sixteen essences make one crystal. You need all four seasons, so start in spring.", of(W, "essence_condenser spring_crystal summer_crystal autumn_crystal winter_crystal"), null],
       ["Farm all year", "Sprinklers speed crops up. Grow lamps and climate controllers let them ignore the season.", of(W, "sprinkler_1 sprinkler_2 sprinkler_3 grow_lamp climate_controller_1"), null],
-      ["Change the sky", "The weather machine takes an essence and 1,000,000 FE. The season engine takes a crystal and 20,000,000 FE.", of(W, "weather_core weather_machine heart_of_the_year season_engine"), null],
+      ["Change the sky", "The weather machine takes an essence and 1,000,000 J, the season engine a crystal and 20,000,000 J.", of(W, "weather_core weather_machine heart_of_the_year season_engine"), null],
     ],
     metas: [
-      ["Crystals need all four seasons", "Sixteen of each essence, from all four, make a crystal. Plan the still by season."],
+      ["Crystals need all four seasons", "16 essences make one crystal, and you want one of every season. Fill a chest with essences while the season lasts."],
       ["Out of season crops slow down", "They grow at 20 % and stop in winter. Under glass they grow all year."],
     ],
     tricks: [
@@ -249,12 +249,12 @@ export const PATHS = [
     title: "Space", id: "space", lead: "Look up, launch satellites, then send a drone to other worlds.",
     goals: [
       ["Look up", "Drag the night sky with a telescope and hold a faint star until it's sharp. The first one to find a star may name it.", of(S, "telescope"), null],
-      ["Satellite bus", "Foil, gyroscopes, a star tracker, a flight computer and an ion thruster. You need alloys, advanced circuits and a power crystal first.", of(S, "thermal_foil gyroscope star_tracker flight_computer ion_thruster satellite_bus payload_fairing"), null],
+      ["Satellite bus", "The body of every satellite. It needs foil, gyroscopes, a star tracker, a flight computer and an ion thruster. Get alloys, advanced circuits and a power crystal first.", of(S, "thermal_foil gyroscope star_tracker flight_computer ion_thruster satellite_bus payload_fairing"), null],
       ["The pad", "Place a Rocket Pad in the Overworld with open sky above it. Right-click it with a Rocket Stage, then with 12 Rocket Fuel.", of(S, "rocket_pad rocket_stage rocket_fuel"), null],
       ["Satellites", "Right-click the Orrery within 40 blocks of a pad, open Satellites and press Load. Up to 6 go on one rocket. A satellite stays up for 60 days.", of(S, "survey_satellite weather_satellite solar_satellite relay_satellite interceptor_satellite"), null],
       ["Drone to other worlds", "Load the pad with the drone and press Send in Worlds. You need a relay satellite for the asteroids, Europa and Titan.", of(S, "drone orrery relay_satellite moon_dust helium_3"), null],
-      ["Star siphon", "It draws plasma into empty cells. The Sun works by day, the rest at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
-      ["Space telescope", "Build a space telescope: a satellite bus with a telescope, solar wings, foil and a gyroscope around it. It works by day and in any weather, it only needs open sky. Pick a place, keep it in the ring and scroll until it's sharp, through three filters. Every photo reaches further: 13 of them, from a nebula in our own galaxy to the oldest light there is.", of(S, "space_telescope"), null],
+      ["Star siphon", "Fills empty cells with plasma, for 20 to 200 J/t. The Sun by day, other stars at night.", of(S, "star_siphon empty_cell neutron_fleck"), null],
+      ["Space telescope", "A satellite bus with a telescope, solar wings, foil and a gyroscope. Works by day and in the rain. Take 13 photos, each further away than the last.", of(S, "space_telescope"), null],
     ],
     metas: [
       ["Relay before far worlds", "The asteroids, Europa and Titan all need a relay satellite."],
@@ -268,7 +268,7 @@ export const PATHS = [
   {
     title: "Minions", id: "minions", lead: "Minions work while you're away, even with the world closed. Place the right ones, fuel them, and make room for more.",
     goals: [
-      ["Place your first", "Cobblestone, iron or wheat. They're the quick ones to start with.", of(F, "cobblestone_minion iron_minion wheat_minion"), null],
+      ["Place your first", "Cobblestone, iron or wheat. Cobblestone is just 8 cobblestone and a wooden pickaxe.", of(F, "cobblestone_minion iron_minion wheat_minion"), null],
       ["Make the ground right", "A minion needs its own 5 by 5 floor of the right block, or it gets sad and stops.", of(F, "cobblestone_minion"), null],
       ["Fuel it", "Give it coal in its own screen. Oil barrels, volta and magma cores work too, and raise its tier with what it makes.", ["minecraft:coal"].concat(of(F, "oil_barrel volta magma_core")), null],
       ["Get more room", "You start with 5. Every 8 levels of farming, mining and combat together make room for one more.", [], null],
@@ -281,7 +281,7 @@ export const PATHS = [
       ["Room is the limit", "Every 8 levels of farming, mining and combat together gives one more slot. Level up to get more minions."],
     ],
     tricks: [
-      ["Fuel before you leave", "Fuel raises the tier, so a fuelled minion makes more while you're gone."],
+      ["Fuel before you leave", "Fuel makes a minion faster, so give it some before you log off."],
       ["Trust a friend", "/trust lets someone empty your minions for you."],
     ],
   },
@@ -319,7 +319,7 @@ export const PATHS = [
       ["Cargo manager", "Join it to the tubes and it lists every node, so you can change any filter from one place. A node can also keep to a range of purities.", of(N, "cargo_manager"), "cargo"],
     ],
     metas: [
-      ["Pure is worth the time", "Refined metal is 85 to 95 % pure, and purer metal is what the later tiers need."],
+      ["Pure is worth the time", "The washer gives 85 to 95 % pure metal. Clean it in the smelter: with 99 % you need less of it, and ingots want 95 %."],
       ["Press your stock", "Nine of one size make one of the next, so keep the small pieces pressed to save room."],
     ],
     tricks: [
@@ -331,13 +331,13 @@ export const PATHS = [
     goals: [
       ["Get protected first", "A geiger counter clicks when it's bad. Each piece of the hazmat suit keeps out 24 %.", of(N, "geiger_counter hazmat_helmet hazmat_chestplate hazmat_leggings hazmat_boots iodine_tablets"), "radioactivity"],
       ["Split your first atom", "The fission chamber fires one neutron at one atom. Every new pair of pieces pays 3 RP.", of(N, "fission_chamber"), "splitting_atoms"],
-      ["Make fuel", "Uranic grit goes through four machines and comes out as a fuel rod. Stand centrifuges in a row to speed them all up.", of(N, "leach_tank fluorinator gas_centrifuge fuel_press leu_fuel_rod"), "fuel_cycle"],
-      ["Build the reactor", "A closed box, 3 to 11 blocks inside. Fuel channels, graphite, and about one control rod for every three channels. Keep the water coming, even after you shut it down.", of(N, "reactor_casing fuel_channel graphite_block control_rod reactor_controller water_port steam_port"), "reactors"],
+      ["Make fuel", "Leach tank (24 J/t), fluorinator (32), gas centrifuge (40 each) and fuel press (24). Uranic grit in, a fuel rod out. Put centrifuges in a row to make them faster.", of(N, "leach_tank fluorinator gas_centrifuge fuel_press leu_fuel_rod"), "fuel_cycle"],
+      ["Build the reactor", "A closed box, 3 to 11 blocks wide inside, with fuel channels, graphite and a control rod for about every three channels. It needs water even after you switch it off.", of(N, "reactor_casing fuel_channel graphite_block control_rod reactor_controller water_port steam_port"), "reactors"],
       ["Turn steam into power", "Up to 12 turbine stages behind one generator, 40 J/t each. A cooling tower gives you the water back.", of(N, "steam_turbine turbine_stage cooling_tower"), "steam_power"],
       ["Reuse the leftovers", "The reprocessor gets plutonium out of spent rods. Seal the waste in a cask.", of(N, "reprocessor plutonium waste_cask"), "reprocessing"],
-      ["Pick a kind of reactor", "One module in the vessel's wall changes what it is. A steam separator makes it boil: half as much power again, but vented steam is radioactive. A salt exchanger with thorium makes 40 % more steam and can't melt down.", of(N, "steam_separator salt_exchanger thorium_fuel_rod"), "boiling_water"],
+      ["Pick a kind of reactor", "One block in the wall changes it. A steam separator gives half as much power again, but the steam is radioactive. A salt exchanger with thorium gives 40 % more and can't melt.", of(N, "steam_separator salt_exchanger thorium_fuel_rod"), "boiling_water"],
       ["Breed plutonium and tritium", "Load a breeder or lithium rod for every two real fuel rods. A neutron reflector in the wall makes it four times as fast: leave the graphite out and use MOX or high-assay rods.", of(N, "neutron_reflector fertile_fuel_rod lithium_fuel_rod bred_fuel_rod tritium_cell"), "breeding"],
-      ["Light a fusion ring", "Pick Fusion Ring in the site planner and build it. It takes 2 MJ, a deuterium cell and a tritium cell to start, then gives over 3,000 J/t at 2,000 V. Keep the field at or above the feed and it never goes out.", of(N, "fusion_core fusion_vessel fusion_magnet deuterium_cell tritium_cell"), "fusion_power"],
+      ["Light a fusion ring", "2,000,000 J, a deuterium and a tritium cell to start it. Then over 3,000 J/t. Keep the field as high as the feed and it never goes out.", of(N, "fusion_core fusion_vessel fusion_magnet deuterium_cell tritium_cell"), "fusion_power"],
     ],
     metas: [
       ["Keep the water on", "The reactor needs water even after you shut it down, so the pumps are part of the reactor."],
@@ -404,11 +404,11 @@ export const PATHS = [
     title: "Androids", id: "androids", lead: "Program them in words, put them down, and let them work. Miner, farmer, woodcutter, fisher, guard.",
     goals: [
       ["Build a Mk1", "Put it down, right-click it and write it a program out of words. It runs on a dock or on coal.", of(N, "android_dock miner_android_1 farmer_android_1 woodcutter_android_1 fisher_android_1 guard_android_1"), "androids"],
-      ["Mk2", "The second mark of each kind. Research androids, mark 2.", of(N, "miner_android_2 farmer_android_2 woodcutter_android_2 fisher_android_2 guard_android_2"), "androids_2"],
-      ["Mk3", "The top mark. Research androids, mark 3.", of(N, "miner_android_3 farmer_android_3 woodcutter_android_3 fisher_android_3 guard_android_3"), "androids_3"],
+      ["Mk2", "Twice as fast. Holds 200,000 J, goes home by itself and carries on where it was.", of(N, "miner_android_2 farmer_android_2 woodcutter_android_2 fisher_android_2 guard_android_2"), "androids_2"],
+      ["Mk3", "Four times as fast as the first, and holds a million J. It needs quantum circuits.", of(N, "miner_android_3 farmer_android_3 woodcutter_android_3 fisher_android_3 guard_android_3"), "androids_3"],
     ],
     metas: [
-      ["Mk3 for the big jobs", "Every mark is more capable, and the mk3 needs the quantum tree."],
+      ["Mk3 for the big jobs", "A Mk1 is fine for a small field or a tree farm. For a whole mine you want a Mk2 or Mk3."],
     ],
     tricks: [
       ["Use the ready-made programs", "There are ready-made ones, so you can start without writing your own."],

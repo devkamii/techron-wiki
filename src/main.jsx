@@ -4,7 +4,8 @@ import { all, find, fromPath, items, kids, makes, meta, MODS, needed, path, plai
 import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, TipProvider, useJump, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
 import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
-import { KEYS, MAIN, NEWS, SIDE } from "./guide.js";
+import { GROUPS, GUIDES, KEYS, NEWS } from "./guide.js";
+import { CAP, carries, MAKES, NEEDS, powerOf, slow, STORES, VOLTS, WIRES } from "./power.js";
 import { HEALERS, STATS } from "./statpage.js";
 import { Reactor } from "./reactor.js";
 import { FIX, RUN } from "./runreactor.js";
@@ -22,7 +23,11 @@ function useChem(want = true) {
 }
 
 // ============================================================ the bar
-const TABS = [["/", "Home"], ["/items", "Items"], ["/stats", "Stats"], ["/guide", "Guide"], ["/paths", "Paths"], ["/research", "Research"], ["/upgrades", "Upgrades"], ["/chemistry", "Chemistry"]];
+const TABS = [["/", "Home"], ["/guide", "Guides"], ["/items", "Items"], ["/power", "Power"], ["/research", "Research"], ["/chemistry", "Chemistry"], ["/paths", "Paths"], ["/upgrades", "Upgrades"], ["/stats", "Stats"]];
+// guides and paths by name, for the search. a guide is found by its title, its first line or its id
+const PAGES = [...GUIDES.map(g => [g.title, "/guide/" + g.id, g.icon, "Guide", g.lead + g.id]), ["How to run a reactor", "/reactor", "techron_nuclear:reactor_controller", "Guide", "start scram meltdown"], ["Power: what everything needs", "/power", "techron_nuclear:cable", "Page", "electricity energy joules volts"], ...PATHS.map(p => ["Path: " + p.title, "/paths/" + p.id, pathIcon(p), "Path", ""])].map(x => [...x, (x[0] + " " + x[4]).toLowerCase()]);
+function pathIcon(p) { return p.goals.flatMap(g => g[2])[0] || "techron_nuclear:journal"; }
+function findPages(q, limit) { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return w.length ? PAGES.filter(x => w.every(k => x[5].includes(k))).sort((a, b) => b[0].toLowerCase().includes(w[0]) - a[0].toLowerCase().includes(w[0])).slice(0, limit) : []; }
 function Bar({ at }) {
   const nav = useRef(null), pill = useRef(null);
   const on = TABS.findIndex(([p]) => p === "/" ? at === "/" : at.startsWith(p) || p === "/guide" && at.startsWith("/reactor") || p === "/items" && at.startsWith("/item/"));
@@ -43,7 +48,11 @@ function Bar({ at }) {
 }
 function Search({ big }) {
   const [q, setQ] = useState(""), [open, setOpen] = useState(false), [k, setK] = useState(0), input = useRef(null), box = useRef(null);
-  const hits = useMemo(() => find(q, 8), [q]);
+  // guides come first, unless you typed exactly what an item is called
+  const hits = useMemo(() => {
+    const i = find(q, 7).map(i => [items[i].n, path(i), i, MODS[items[i].m]?.[0] || "Minecraft", "r-" + items[i].r]), g = findPages(q, 3);
+    return i[0]?.[0].toLowerCase() === q.trim().toLowerCase() ? [i[0], ...g, ...i.slice(1)] : [...g, ...i];
+  }, [q]);
   useEffect(() => {
     if (big) return;
     const key = e => { if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !/INPUT|SELECT/.test(document.activeElement.tagName))) { e.preventDefault(); input.current.focus(); input.current.select(); } };
@@ -54,14 +63,14 @@ function Search({ big }) {
   const leave = to => { go(to); setOpen(false); setQ(""); input.current.blur(); };
   const key = e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setK(v => (v + (e.key === "ArrowDown" ? 1 : -1) + hits.length + 1) % (hits.length + 1)); }
-    if (e.key === "Enter" && q.trim()) hits[k] ? leave(path(hits[k])) : leave("/items?q=" + encodeURIComponent(q));
+    if (e.key === "Enter" && q.trim()) hits[k] ? leave(hits[k][1]) : leave("/items?q=" + encodeURIComponent(q));
     if (e.key === "Escape") { setOpen(false); input.current.blur(); }
   };
   return <div className={"search" + (big ? " big" : "")} ref={box} role="search">
-    <input ref={input} type="search" value={q} placeholder={big ? "Search an item, a machine, a dish" : "Search"} aria-label="Search the wiki" spellCheck="false" onChange={e => { setQ(e.target.value); setK(0); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key} />
+    <input ref={input} type="search" value={q} placeholder={big ? "Search an item, a machine, a guide" : "Search"} aria-label="Search the wiki" spellCheck="false" onChange={e => { setQ(e.target.value); setK(0); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key} />
     {open && q.trim() && <div className="hits">
-      {hits.map((i, n) => <button key={i} className={n === k ? "at" : ""} onPointerMove={() => setK(n)} onClick={() => leave(path(i))}><Icon i={i} s={26} /><span className={"r-" + items[i].r}>{items[i].n}</span><small>{MODS[items[i].m]?.[0] || "Minecraft"}</small></button>)}
-      <button className={"all" + (k === hits.length ? " at" : "")} onPointerMove={() => setK(hits.length)} onClick={() => leave("/items?q=" + encodeURIComponent(q))}>{hits.length ? "See every match" : "Nothing by that name. Open the item list"}</button>
+      {hits.map(([name, to, icon, kind, rar], n) => <button key={to} className={n === k ? "at" : ""} onPointerMove={() => setK(n)} onClick={() => leave(to)}><Icon i={icon} s={26} /><span className={rar?.startsWith("r-") ? rar : undefined}>{name}</span><small>{kind}</small></button>)}
+      <button className={"all" + (k === hits.length ? " at" : "")} onPointerMove={() => setK(hits.length)} onClick={() => leave("/items?q=" + encodeURIComponent(q))}>{hits.length ? "See every item" : "Nothing by that name. Open the item list"}</button>
     </div>}
   </div>;
 }
@@ -76,7 +85,11 @@ function Home() {
       <h1>Wiki</h1>
       <p className="count">{fmt(all.length)} items, {fmt(recipes.length)} recipes, {Object.keys(meta.research).length} things to research</p>
       <Search big />
-      <div className="dock"><a className="play" href="#/guide">Start here</a><a className="quiet tall" href="#/items">Every item</a><a className="quiet tall" href="#/download">Download</a></div>
+      <div className="dock"><a className="play" href="#/guide/gravel">Start here</a><a className="quiet tall" href="#/guide">All guides</a><a className="quiet tall" href="#/items">Every item</a><a className="quiet tall" href="#/download">Download</a></div>
+    </section>
+    <section>
+      <h2>Good places to start <small><a href="#/guide">all {GUIDES.length} guides</a></small></h2>
+      <div className="cards">{["gravel", "electricity", "culinary", "lab", "firstmine", "money"].map(k => <GuideCard key={k} g={GUIDE[k]} />)}</div>
     </section>
     <section>
       <h2>Mods</h2>
@@ -143,6 +156,7 @@ function Items({ query }) {
         <button className="quiet" aria-pressed={open} onClick={() => set("variants", open ? "" : "all")}>{open ? "Hide other colours and sizes" : "Show every colour and size"}</button>
       </div>
     </div>
+    {findPages(text, 6).length > 0 && <p className="tags">Guides: {findPages(text, 6).map(([t, to]) => <a key={to} className="chip" href={"#" + to}>{t}</a>)}</p>}
     {groups.map(([g, l]) => <section key={g} className="group">
       <h2>{title(g)} <small>{l.length}</small></h2>
       {list ? <div className="rows">{l.map(i => <Row key={i} i={i} />)}</div> : <div className="slots">{l.map(i => <Slot key={i} i={i} size={40} badge={!open && kids.get(i)?.length} />)}</div>}
@@ -166,7 +180,7 @@ function Item({ i }) {
   const [all_, setAll] = useState(false);
   const usedFor = [...new Set(used.flatMap(n => recipes[n].out.map(o => o.i).filter(Boolean)))];
   const finds = needed.get(i) || [];
-  const list = useMemo(() => shopping(i), [i]);
+  const list = useMemo(() => shopping(i), [i]), power = powerOf(i), read = GUIDES.filter(g => [...g.need || [], ...(g.steps || []).flatMap(x => x[2])].includes(i));
   const src = made.filter(n => !(recipes[n].k === "sifting"));
   const sifted = made.filter(n => recipes[n].k === "sifting");
   return <main id="item">
@@ -185,6 +199,8 @@ function Item({ i }) {
         {e.g && <><h2>How to use it</h2>
           <ol className="how">{e.g.filter(l => !l.startsWith("!")).map(l => <li key={l}>{l}</li>)}</ol>
           {e.g.filter(l => l.startsWith("!")).map(l => <p key={l} className="note">{l.slice(1)}</p>)}</>}
+
+        {power.length > 0 && <><h2>Power</h2><div className="power"><Icon i="techron_nuclear:cable" s={36} /><div>{power.map(x => typeof x === "string" ? <p key={x}>{x}</p> : <b key={x[0]}>{x[0]} <em>{x[1]}</em></b>)}<p><a href="#/power">What everything needs</a> · <a href="#/guide/electricity">Get electricity fast</a></p></div></div></>}
 
         <h2>How to get it</h2>
         {e.c && <p>Creative mode only.</p>}
@@ -207,6 +223,7 @@ function Item({ i }) {
           <details className="fold"><summary>Show the recipes</summary>{used.slice(0, 60).map(n => <Recipe key={n} r={recipes[n]} names={chemy?.substances} />)}{used.length > 60 && <p className="note">The first 60 of {used.length}.</p>}</details></>}
         {finds.length > 0 && <><h2>Lets you get</h2><div className="slots">{finds.map(x => <Slot key={x} i={x} size={32} />)}</div></>}
         {here.length > 0 && <><h2>Made with this <small>{here.length}</small></h2><details className="fold" open={here.length < 13}><summary>{here.length} recipe{here.length > 1 && "s"}</summary>{here.slice(0, 80).map(n => <Recipe key={n} r={recipes[n]} />)}</details></>}
+        {read.length > 0 && <><h2>Guides that use it</h2><p className="tags">{read.map(g => <a key={g.id} className="chip" href={"#/guide/" + g.id}>{g.title}</a>)}</p></>}
         {e.why && <><h2>The real science</h2><p>{say(e.why)}</p></>}
       </div>
     </div>
@@ -249,31 +266,71 @@ function Stats() {
 
 // ============================================================ paths
 function Paths({ at }) {
-  useTitle("Paths");
-  useJump(at);
-  return <main id="paths"><h1>Paths</h1><p className="lead">How to max out each field: what to get first, what the good players aim for, and the small tricks. Each step links to the items and to the research that unlocks them.</p>
-    <div className="toc">{PATHS.map(p => <a key={p.id} className="chip" href={"#/paths/" + p.id}>{p.title}</a>)}</div>
-    {PATHS.map(p => <section key={p.id} id={p.id}><h2>{p.title}</h2><p className="lead">{p.lead}</p>
-      <h3 className="sub">Order</h3><Steps l={p.goals} />
-      <h3 className="sub">Metas</h3><Steps l={p.metas.map(([t, x]) => [t, x, []])} />
-      <h3 className="sub">Tricks</h3><Steps l={p.tricks.map(([t, x]) => [t, x, []])} />
-    </section>)}
+  const p = PATHS.find(p => p.id === at), tips = l => <Steps l={l.map(([t, x]) => [t, x, []])} />;
+  useTitle(p ? p.title + " path" : "Paths");
+  if (!p) return <main id="paths"><h1>Paths</h1><p className="lead">Want to be really good at one thing? Pick it. You see what to get first, what comes after, and what good players do. Brand new? <a href="#/guide">Read a guide</a> first.</p>
+    <div className="cards">{PATHS.map(p => <a key={p.id} className="card" href={"#/paths/" + p.id}><Icon i={pathIcon(p)} s={44} /><span><b>{p.title}</b><small>{p.lead}</small></span></a>)}</div></main>;
+  return <main id="paths"><p className="crumbs"><a href="#/paths">Paths</a></p><h1>{p.title}</h1><p className="lead">{p.lead}</p>
+    <h2>What to get, in order</h2><Steps l={p.goals} />
+    <h2>Good to know</h2>{tips(p.metas)}
+    <h2>Small tricks</h2>{tips(p.tricks)}
+    <h2>Other paths</h2><p className="tags">{PATHS.filter(x => x !== p).map(x => <a key={x.id} className="chip" href={"#/paths/" + x.id}>{x.title}</a>)}</p>
   </main>;
 }
 
 // ============================================================ guide
 function Steps({ l, from = 0 }) {
-  return <ol className="steps">{l.map(([t, text, slots, re], k) => { const r = meta.research[re]; return <li key={t}><i>{from + k + 1}</i><div><h3>{t}{r?.rp ? <a className="rp" href={"#/research/" + re}>{r.rp} RP</a> : null}</h3><p>{text}{re === "reactors" && <> <a href="#/reactor">How to run it</a></>}</p>{slots.length > 0 && <div className="slots">{slots.map(i => <Slot key={i} i={i} size={36} />)}</div>}</div></li>; })}</ol>;
+  return <ol className="steps">{l.map(([t, text, slots, re], k) => { const r = meta.research[re]; return <li key={t}><i>{from + k + 1}</i><div><h3>{t}{r?.rp ? <a className="rp" href={"#/research/" + re}>{r.rp} RP</a> : null}</h3><p><Text t={text} />{re === "reactors" && <> <a href="#/reactor">How to run it</a></>}</p>{slots.length > 0 && <div className="slots">{slots.map(i => <Slot key={i} i={i} size={36} />)}</div>}</div></li>; })}</ol>;
 }
-function Guide({ at }) {
-  useTitle("Guide");
+const GUIDE = Object.fromEntries(GUIDES.map(g => [g.id, g]));
+// a guide named in a text becomes a link to it. one-word titles are left alone, they're normal words too
+const LINKS = Object.fromEntries([...GUIDES.filter(g => g.title.split(" ").length > 2).map(g => [g.title, "/guide/" + g.id]), ["Power page", "/power"], ["Chemistry page", "/chemistry"], ["Research page", "/research"]]);
+const NAMED = new RegExp("(" + Object.keys(LINKS).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")");
+const Text = ({ t }) => t.split(NAMED).map((x, k) => k % 2 ? <a key={k} href={"#" + LINKS[x]}>{x}</a> : x);
+const GuideCard = ({ g }) => <a className="card" href={"#/guide/" + g.id}><Icon i={g.icon} s={44} /><span><b>{g.title}</b><small>{g.lead}</small></span></a>;
+const slug = t => "group-" + t.toLowerCase().replace(/ /g, "-");
+function Guides({ at }) {
+  useTitle("Guides");
   useJump(at);
-  let n = 0;
-  return <main id="guide"><h1>Guide</h1><p className="lead">The road from a pan of gravel to a reactor. Hover anything to see what it does. In game, hold Shift on an item for its steps.</p>
-    <div className="toc">{MAIN.map(([t, id]) => <a key={id} className="chip" href={"#/guide/" + id}>{t}</a>)}<a className="chip" href="#/reactor">How to run a reactor</a><a className="chip" href="#/guide/side">On the side</a></div>
-    {MAIN.map(([t, id, l]) => { const from = n; n += l.length; const rp = l.reduce((s, x) => s + (meta.research[x[3]]?.rp || 0), 0); return <section key={id} id={id}><h2>{t}{rp > 0 && <small>{rp} RP to unlock</small>}</h2><Steps l={l} from={from} /></section>; })}
-    <h1 id="side">On the side</h1><p className="lead">None of this waits for the rest. Start whenever you like.</p>
-    <div className="sides">{SIDE.map(([t, i, l]) => <section key={t}><h2><Icon i={i} s={32} />{t}</h2><Steps l={l} /></section>)}</div>
+  return <main id="guide"><h1>Guides</h1><p className="lead">Short steps in simple words. Pick what you want to do. Point at any item to see what it is, click it to see how it's made. A strange word? <a href="#/guide/words">Look it up</a>.</p>
+    <div className="toc">{GROUPS.map(([g]) => <a key={g} className="chip" href={"#/guide/" + slug(g)}>{g}</a>)}</div>
+    {GROUPS.map(([g, about]) => <section key={g} id={slug(g)}><h2>{g}</h2><p className="note">{about}</p><div className="cards">{GUIDES.filter(x => x.group === g).map(x => <GuideCard key={x.id} g={x} />)}{g === "Nuclear and space" && <a className="card" href="#/reactor"><Icon i="techron_nuclear:control_rod" s={44} /><span><b>How to run a reactor</b><small>For one that's already built: start it, keep it cool, stop it.</small></span></a>}</div></section>)}
+  </main>;
+}
+function GuidePage({ g }) {
+  useTitle(g.title);
+  const near = GUIDES.filter(x => x.group === g.group), n = near.indexOf(g), next = g.next ? g.next.map(k => GUIDE[k]) : [near[n + 1], near[n + 2], near[0]].filter(x => x && x !== g).slice(0, 2);
+  const rp = [...new Set((g.steps || []).map(x => x[3]).filter(Boolean))].reduce((s, k) => s + meta.research[k].rp, 0);
+  return <main id="guide"><p className="crumbs"><a href="#/guide">Guides</a> / <a href={"#/guide/" + slug(g.group)}>{g.group}</a></p>
+    <h1 className="big"><Icon i={g.icon} s={52} />{g.title}</h1><p className="lead">{g.lead}</p>
+    {g.need && <section><h2>What you need</h2><div className="slots">{g.need.map(i => <Slot key={i} i={i} size={36} />)}</div></section>}
+    {g.steps && <section><h2>Step by step {rp > 0 && <small>{rp} RP to unlock all of it</small>}</h2><Steps l={g.steps} /></section>}
+    {g.rows && <div className="rows words">{g.rows.map(([a, b]) => <div className="row" key={a}><div><b>{a}</b><small>{b}</small></div></div>)}</div>}
+    {g.wrong && <section><h2>Stuck?</h2><div className="rows words">{g.wrong.map(([a, b]) => <div className="row" key={a}><div><b>{a}</b><small><Text t={b} /></small></div></div>)}</div></section>}
+    <section><h2>Read next</h2><div className="cards">{next.map(x => <GuideCard key={x.id} g={x} />)}</div></section>
+  </main>;
+}
+
+// ============================================================ power
+const Num = ({ i, v, small, note }) => <div className="row"><Slot i={i} size={32} /><a href={"#" + path(i)}><b>{items[i].n}</b>{note && <small>{note}</small>}</a><span className="num"><b>{v}</b>{small && <small>{small}</small>}</span></div>;
+function Power({ at }) {
+  useTitle("Power");
+  useJump(at);
+  const jt = n => typeof n === "string" ? n : fmt(n) + " J/t";
+  return <main id="power"><h1>Power</h1><p className="lead">How much everything needs, how much everything makes, and what your cable can take. No power yet? <a href="#/guide/electricity">Get electricity fast</a>.</p>
+    <div className="toc">{[["needs", "What needs power"], ["makes", "What makes power"], ["stores", "Batteries"], ["wires", "Cables"]].map(([k, t]) => <a key={k} className="chip" href={"#/power/" + k}>{t}</a>)}</div>
+    <section><h2>In 20 seconds</h2><ul>
+      <li><b>J/t</b> is how much power flows. Add up what your machines need. Make at least that much. Done.</li>
+      <li>FE is the same as J. 1 FE is 1 J.</li>
+      <li>Not enough power? Nothing breaks. Machines just wait and go slower.</li>
+      <li>Machines only use power while they work.</li>
+    </ul></section>
+    <section id="needs"><h2>What needs power</h2>{NEEDS.map(([t, about, l]) => <div key={t}><h3>{t}</h3>{about && <p className="note">{about}</p>}<div className="rows duo">{l.map(([i, n, note]) => <Num key={i} i={i} v={jt(n)} small={typeof n === "string" ? "each time" : slow(i, n) ? `${CAP} on a cable` : null} note={note} />)}</div></div>)}
+      <p className="need warn">A Techron cable gives machines from the other mods, like the kitchen and the seasons, at most {CAP} J/t each. They fill their own store first, so short jobs run at full speed. After that they wait for more. A <a href="#/item/celestial/receiver">Beam Receiver</a> that touches the machine gives it up to 160 J/t. Greenhouse machines get what they need.</p></section>
+    <section id="makes"><h2>What makes power</h2><p className="note">You can put all of them on one cable. They add up.</p><div className="rows duo">{MAKES.map(([i, n, v, note]) => <Num key={i} i={i} v={n ? (n === 3800 ? "about " : "") + jt(n) : "40 J a turn"} small={v ? v + " V" : null} note={note} />)}</div></section>
+    <section id="stores"><h2>Batteries</h2><p className="note">They fill when there's power left over and give it back when there isn't enough.</p><div className="rows duo">{STORES.map(([i, j, a, b, v]) => <Num key={i} i={i} v={j >= 1e6 ? j / 1e6 + " million J" : fmt(j) + " J"} small={v + " V"} note={`Fills with up to ${fmt(a)} J/t, gives up to ${fmt(b)} J/t`} />)}</div></section>
+    <section id="wires"><h2>Cables</h2><p className="note">How many J/t fit through. More volts, more power through the same cable. Too much and the line switches off for 5 seconds. The weakest cable on the line decides.</p>
+      <div className="table"><table><thead><tr><th scope="col">Cable</th>{VOLTS.map(v => <th scope="col" key={v}>{v} V</th>)}</tr></thead><tbody>{WIRES.map(([i, a]) => <tr key={i}><th scope="row"><a href={"#" + path(i)}>{items[i].n}</a><small>{fmt(a)} A</small></th>{VOLTS.map(v => <td key={v}>{fmt(carries(a, v))}</td>)}</tr>)}</tbody></table></div></section>
   </main>;
 }
 
@@ -403,7 +460,7 @@ function Chemistry() {
 // ============================================================ the page
 function App() {
   const at = useRoute(), [p, query] = at.split("?"), s = p.split("/").filter(Boolean), id = s[0] === "item" ? fromPath(s[1], s[2]) : null, page = s[0] || "home";
-  const jumps = page === "guide" || page === "reactor" || page === "paths", where = jumps || page === "research" ? page : p;
+  const jumps = page === "power" || page === "reactor" || page === "guide" && !!s[1] && !GUIDE[s[1]], where = jumps || page === "research" ? page : p;
   useEffect(() => { if (!(jumps && s[1])) scrollTo(0, 0); }, [where]);
   useEffect(() => {
     const wide = innerWidth > 900, home = page === "home";
@@ -415,7 +472,7 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? <Guide at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "download" ? <Download /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? (GUIDE[s[1]] ? <GuidePage key={s[1]} g={GUIDE[s[1]]} /> : <Guides at={s[1]} />) : page === "power" ? <Power at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "download" ? <Download /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
       : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;
