@@ -6,6 +6,8 @@ import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
 import { GROUPS, GUIDES, KEYS, NEWS } from "./guide.js";
 import { CAP, carries, MAKES, NEEDS, powerOf, slow, STORES, VOLTS, WIRES } from "./power.js";
+import { ORIGINS } from "./origins.js";
+import faces from "./faces.png";
 import { HEALERS, STATS } from "./statpage.js";
 import { Reactor } from "./reactor.js";
 import { FIX, RUN } from "./runreactor.js";
@@ -23,9 +25,9 @@ function useChem(want = true) {
 }
 
 // ============================================================ the bar
-const TABS = [["/", "Home"], ["/guide", "Guides"], ["/items", "Items"], ["/power", "Power"], ["/research", "Research"], ["/chemistry", "Chemistry"], ["/paths", "Paths"], ["/upgrades", "Upgrades"], ["/stats", "Stats"]];
+const TABS = [["/", "Home"], ["/guide", "Guides"], ["/items", "Items"], ["/power", "Power"], ["/research", "Research"], ["/chemistry", "Chemistry"], ["/origins", "Origins"], ["/paths", "Paths"], ["/upgrades", "Upgrades"], ["/stats", "Stats"]];
 // guides and paths by name, for the search. a guide is found by its title, its first line or its id
-const PAGES = [...GUIDES.map(g => [g.title, "/guide/" + g.id, g.icon, "Guide", g.lead + g.id]), ["How to run a reactor", "/reactor", "techron_nuclear:reactor_controller", "Guide", "start scram meltdown"], ["Power: what everything needs", "/power", "techron_nuclear:cable", "Page", "electricity energy joules volts"], ...PATHS.map(p => ["Path: " + p.title, "/paths/" + p.id, pathIcon(p), "Path", ""])].map(x => [...x, (x[0] + " " + x[4]).toLowerCase()]);
+const PAGES = [...GUIDES.map(g => [g.title, "/guide/" + g.id, g.icon, "Guide", g.lead + g.id]), ["How to run a reactor", "/reactor", "techron_nuclear:reactor_controller", "Guide", "start scram meltdown"], ["Power: what everything needs", "/power", "techron_nuclear:cable", "Page", "electricity energy joules volts"], ...ORIGINS.map(o => ["Origin: " + o.title, "/origins/" + o.id, "techron_origins:origin_mirror", "Origin", o.power + " species race"]), ...PATHS.map(p => ["Path: " + p.title, "/paths/" + p.id, pathIcon(p), "Path", ""])].map(x => [...x, (x[0] + " " + x[4]).toLowerCase()]);
 function pathIcon(p) { return p.goals.flatMap(g => g[2])[0] || "techron_nuclear:journal"; }
 function findPages(q, limit) { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return w.length ? PAGES.filter(x => w.every(k => x[5].includes(k))).sort((a, b) => b[0].toLowerCase().includes(w[0]) - a[0].toLowerCase().includes(w[0])).slice(0, limit) : []; }
 function Bar({ at }) {
@@ -284,7 +286,7 @@ function Steps({ l, from = 0 }) {
 }
 const GUIDE = Object.fromEntries(GUIDES.map(g => [g.id, g]));
 // a guide named in a text becomes a link to it. one-word titles are left alone, they're normal words too
-const LINKS = Object.fromEntries([...GUIDES.filter(g => g.title.split(" ").length > 2).map(g => [g.title, "/guide/" + g.id]), ["Power page", "/power"], ["Chemistry page", "/chemistry"], ["Research page", "/research"]]);
+const LINKS = Object.fromEntries([...GUIDES.filter(g => g.title.split(" ").length > 2).map(g => [g.title, "/guide/" + g.id]), ["Power page", "/power"], ["Origins page", "/origins"], ["Chemistry page", "/chemistry"], ["Research page", "/research"]]);
 const NAMED = new RegExp("(" + Object.keys(LINKS).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")");
 const Text = ({ t }) => t.split(NAMED).map((x, k) => k % 2 ? <a key={k} href={"#" + LINKS[x]}>{x}</a> : x);
 const GuideCard = ({ g }) => <a className="card" href={"#/guide/" + g.id}><Icon i={g.icon} s={44} /><span><b>{g.title}</b><small>{g.lead}</small></span></a>;
@@ -331,6 +333,33 @@ function Power({ at }) {
     <section id="stores"><h2>Batteries</h2><p className="note">They fill when there's power left over and give it back when there isn't enough.</p><div className="rows duo">{STORES.map(([i, j, a, b, v]) => <Num key={i} i={i} v={j >= 1e6 ? j / 1e6 + " million J" : fmt(j) + " J"} small={v + " V"} note={`Fills with up to ${fmt(a)} J/t, gives up to ${fmt(b)} J/t`} />)}</div></section>
     <section id="wires"><h2>Cables</h2><p className="note">How many J/t fit through. More volts, more power through the same cable. Too much and the line switches off for 5 seconds. The weakest cable on the line decides.</p>
       <div className="table"><table><thead><tr><th scope="col">Cable</th>{VOLTS.map(v => <th scope="col" key={v}>{v} V</th>)}</tr></thead><tbody>{WIRES.map(([i, a]) => <tr key={i}><th scope="row"><a href={"#" + path(i)}>{items[i].n}</a><small>{fmt(a)} A</small></th>{VOLTS.map(v => <td key={v}>{fmt(carries(a, v))}</td>)}</tr>)}</tbody></table></div></section>
+  </main>;
+}
+
+const Face = ({ o, s = 48 }) => <i className="face" style={{ width: s, height: s, background: `linear-gradient(${o.light}, ${o.dark})` }}><i style={{ backgroundImage: `url(${faces})`, backgroundPosition: `${ORIGINS.indexOf(o) / (ORIGINS.length - 1) * 100}% 0` }} /></i>;
+function Origins({ at }) {
+  useTitle("Origins");
+  useJump(at);
+  const mirror = "techron_origins:origin_mirror";
+  return <main id="origins"><h1>Origins</h1><p className="lead">Your origin is who you are. Each one is good at something, a bit bad at something else, and has one special ability. None of them is the best, so take the one you like.</p>
+    <section><h2>How it works</h2><ul>
+      <li>The game asks you when you join. The first one is free.</li>
+      <li>Press <kbd>X</kbd> to use your ability. You can change the key in the controls.</li>
+      <li>Then it has to rest. The bottom right corner of your screen counts the seconds. When it shows the key again, it's ready.</li>
+      <li>You keep your origin when you die.</li>
+      <li>Abilities never hurt other players. They only work on monsters, on you, or to heal.</li>
+    </ul></section>
+    <section><h2>Which one is for me?</h2><div className="cards">{ORIGINS.map(o => <a key={o.id} className="card" href={"#/origins/" + o.id}><Face o={o} /><span><b>{o.title}</b><small>{o.pick}</small></span></a>)}</div></section>
+    <section><h2>All eight</h2>{ORIGINS.map(o => <article key={o.id} id={o.id} style={{ "--o": o.light }}>
+      <header><Face o={o} s={64} /><div><h3>{o.title}</h3><p className="note">{o.line}</p></div></header>
+      <dl>
+        <dt>Good</dt><dd>{o.good.map(x => <p key={x}>{x}</p>)}</dd>
+        <dt>Bad</dt><dd>{o.bad}</dd>
+        <dt>Ability</dt><dd><b>{o.power}</b> <small>every {o.rest} seconds</small><p>{o.does}</p></dd>
+        <dt>Tips</dt><dd>{o.tips.map(x => <p key={x}>{x}</p>)}</dd>
+      </dl></article>)}</section>
+    <section id="change"><h2>Change your origin</h2><p className="note">You need an Origin Mirror. Hold it, right-click and pick somebody else. The mirror is used up. Only looking is free.</p>
+      {makes.get(mirror).map(n => <Recipe key={n} r={recipes[n]} />)}</section>
   </main>;
 }
 
@@ -460,7 +489,7 @@ function Chemistry() {
 // ============================================================ the page
 function App() {
   const at = useRoute(), [p, query] = at.split("?"), s = p.split("/").filter(Boolean), id = s[0] === "item" ? fromPath(s[1], s[2]) : null, page = s[0] || "home";
-  const jumps = page === "power" || page === "reactor" || page === "guide" && !!s[1] && !GUIDE[s[1]], where = jumps || page === "research" ? page : p;
+  const jumps = page === "power" || page === "origins" || page === "reactor" || page === "guide" && !!s[1] && !GUIDE[s[1]], where = jumps || page === "research" ? page : p;
   useEffect(() => { if (!(jumps && s[1])) scrollTo(0, 0); }, [where]);
   useEffect(() => {
     const wide = innerWidth > 900, home = page === "home";
@@ -472,7 +501,7 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? (GUIDE[s[1]] ? <GuidePage key={s[1]} g={GUIDE[s[1]]} /> : <Guides at={s[1]} />) : page === "power" ? <Power at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "download" ? <Download /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? (GUIDE[s[1]] ? <GuidePage key={s[1]} g={GUIDE[s[1]]} /> : <Guides at={s[1]} />) : page === "power" ? <Power at={s[1]} /> : page === "origins" ? <Origins at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "download" ? <Download /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
       : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;

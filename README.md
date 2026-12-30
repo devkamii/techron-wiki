@@ -29,6 +29,7 @@ then run `publish.bat`. github pages serves the `docs` folder.
 | `src/guide.js` | every other guide, the groups on the guides page, and the key list |
 | `src/paths.js` | how to get really good at one thing |
 | `src/power.js` | how much power everything needs, makes and stores. **change these by hand** when a mod changes |
+| `src/origins.js` | every origin, with its numbers. **change these by hand** too. `faces.png` is copied from the origins mod |
 | `tools/check_guides.mjs` | checks that every item, research and guide the texts name exists. run it before you build |
 | `src/chains.js` | the upgrade paths |
 
