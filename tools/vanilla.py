@@ -97,11 +97,11 @@ P = {
     'bread': [([(1, 9), (4, 5), (11, 4), (14, 7), (13, 10), (4, 12)], 1), ([(4, 7), (7, 5), (7, 7)], 2), ([(8, 7), (11, 5), (11, 7)], 2)],
     'pane': [([(2, 2), (13, 2), (13, 13), (2, 13)], 2)],
 }
-SHAPE = [('_ingot$', 'ingot'), ('_nugget$', 'nugget'), ('^brick$', 'brick'), ('_dye$|dust|powder|sugar|bone_meal|redstone$|gunpowder', 'dust'), ('^diamond$|lapis_lazuli|quartz$', 'gem'), ('amethyst_shard', 'shard'),
-         ('clay_ball|flint|charcoal|raw_iron|cocoa|ink_sac', 'lump'), ('apple|pearl|eye|egg|snowball|wind_charge|firework_star|potato|beetroot$', 'round'), ('^stick$|^bone$|bamboo$|spyglass', 'stick'), ('paper|^map$|dried_kelp|leather', 'paper'), ('^book$', 'book'),
-         ('string|chain', 'string'), ('feather', 'feather'), ('bucket', 'bucket'), ('bottle|potion', 'bottle'), ('beef|porkchop|chicken', 'meat'), ('^cod$|^salmon$', 'fish'), ('seeds', 'seeds'), ('berries', 'berries'), ('sword', 'sword'), ('nether_star', 'star'),
+SHAPE = [('_ingot$', 'ingot'), ('_nugget$', 'nugget'), ('^brick$', 'brick'), ('_dye$|dust|powder|sugar|bone_meal|redstone$|gunpowder', 'dust'), ('^diamond$|^emerald$|^shield$|lapis_lazuli|quartz$', 'gem'), ('amethyst_shard', 'shard'),
+         ('clay_ball|flint|charcoal|raw_iron|cocoa|ink_sac', 'lump'), ('apple|pearl$|eye|egg|snowball|wind_charge|firework_star|potato|beetroot$', 'round'), ('^stick$|^bone$|bamboo$|spyglass|^arrow$|^lever$|^armor_stand$|^crossbow$', 'stick'), ('^painting$|^item_frame$|^name_tag$|phantom_membrane|paper|^map$|dried_kelp|leather', 'paper'), ('book$', 'book'),
+         ('string|chain|^lead$', 'string'), ('feather', 'feather'), ('bucket', 'bucket'), ('bottle|potion', 'bottle'), ('beef|porkchop|chicken', 'meat'), ('^cod$|^salmon$', 'fish'), ('seeds', 'seeds'), ('berries', 'berries'), ('sword', 'sword'), ('nether_star', 'star'),
          ('^bowl$|flower_pot', 'bowl'), ('^wheat$', 'wheat'), ('melon_slice', 'slice'), ('clock|compass', 'dial'), ('rocket', 'rocket'), ('lightning_rod|candle|iron_bars', 'rod'), ('carrot', 'carrot'), ('mushroom', 'mushroom'), ('^bread$', 'bread'), ('glass_pane', 'pane'),
-         ('allium|bluet|orchid|cornflower|dandelion|lily|tulip|daisy|poppy|sunflower|torchflower|rose', 'flower')]
+         ('lilac|peony|pink_petals|glow_lichen|allium|bluet|orchid|cornflower|dandelion|lily|tulip|daisy|poppy|sunflower|torchflower|rose', 'flower')]
 FILL = {'milk_bucket': (245, 245, 240), 'water_bucket': (58, 110, 214), 'honey_bottle': (240, 160, 30), 'potion': (58, 110, 214), 'glass_bottle': (205, 224, 232), 'bucket': (70, 72, 78)}
 
 

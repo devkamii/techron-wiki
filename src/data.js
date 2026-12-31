@@ -1,12 +1,17 @@
 import items from "./data/items.json";
 import recipes from "./data/recipes.json";
 import meta from "./data/meta.json";
+import made from "./data/pages.json";
 import pixel from "./art/pixel.webp";
 import pixel32 from "./art/pixel32.webp";
 import solid from "./art/solid.webp";
+import mobs from "./art/mobs.webp";
+import { build, linker } from "./pages.js";
 
 export { items, recipes, meta };
-export const SHEETS = { pixel, pixel32, solid };
+export const SHEETS = { pixel, pixel32, solid, mobs };
+/** every page that isn't an item, what the mods know about each item, and the thing that finds names in a text. */
+export const pages = build(items, meta, made.pages), extra = made.items, link = linker(items, pages);
 export const RARITY = ["common", "uncommon", "rare", "epic", "legendary", "mythic"];
 export const rank = i => RARITY.indexOf(items[i].r);
 export const MODS = {

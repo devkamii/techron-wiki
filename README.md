@@ -1,6 +1,6 @@
 # techron wiki
 
-every item in the techron mods: its lore, recipes, uses, upgrades and how to get it.
+a page for everything in the techron mods: items, mobs, pets, perks, stats, research, places, commands and so on. words that are a thing in the game link to their page.
 
 **https://devkamii.github.io/techron-wiki/**
 
@@ -10,6 +10,7 @@ by kami.
 
 ```
 python tools/build_data.py     # reads the mod jars, writes src/data and src/art (needs pillow and numpy)
+python tools/build_data.py --words   # the same, but keeps the last pictures. use it when only texts or numbers changed
 npm install                    # first time only
 npm run build                  # writes the site to docs/
 ```
@@ -21,6 +22,10 @@ then run `publish.bat`. github pages serves the `docs` folder.
 | where | what |
 |---|---|
 | `tools/build_data.py` | items, lore, recipes, research and reactions, straight from the jars |
+| `tools/build_pages.py` | the pages that aren't items: mobs, pets, perks, enchantments, planets... numbers come from the jars and the mods' java. also the history of every item, from git |
+| `tools/topics.py` | the words on those pages, and the ones about stats, skills, places, people, systems and commands. **change these by hand** when a mod changes |
+| `src/pages.js` | puts all pages together and finds the words to link. words that link too often go in `STOP` |
+| `src/wiki.jsx` | how a page looks: contents, info box, tables, history, navigation |
 | `tools/render.py` | draws the item pictures from the mods' own models |
 | `tools/vanilla.py` | small hand made pictures for vanilla ingredients |
 | `tools/code_lore.py` | tooltips of nations and seasons, which live in java. **change these by hand** when the mod changes |
@@ -30,7 +35,7 @@ then run `publish.bat`. github pages serves the `docs` folder.
 | `src/paths.js` | how to get really good at one thing |
 | `src/power.js` | how much power everything needs, makes and stores. **change these by hand** when a mod changes |
 | `src/origins.js` | every origin, with its numbers. **change these by hand** too. `faces.png` is copied from the origins mod |
-| `tools/check_guides.mjs` | checks that every item, research and guide the texts name exists. run it before you build |
+| `tools/check_guides.mjs` | checks that every item, research, guide, page and link exists. run it before you build |
 | `src/chains.js` | the upgrade paths |
 
 the address is also in the client mod (`TechronClient.WIKI`), techron core (`WikiScreen.URL`) and the launcher (`wikiURL` in main.go).

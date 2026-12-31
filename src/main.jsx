@@ -1,19 +1,21 @@
 import { StrictMode, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { all, find, fromPath, items, kids, makes, meta, MODS, needed, path, plain, rank, RARITY, recipes, shopping, stationOf, uses } from "./data.js";
-import { go, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, TipProvider, useJump, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
+import { all, extra, find, fromPath, items, kids, makes, meta, MODS, needed, pages, path, plain, rank, RARITY, recipes, shopping, stationOf, uses } from "./data.js";
+import { Face, go, Here, Icon, Logo, Lore, Mc, pretty, Recipe, Seg, say, Slot, stats, swap, Text as Words, TipProvider, useJump, useRoute, useTip, useTitle, Weigh } from "./ui.jsx";
+import { Contents, Everything, History, Info, ItemLead, ItemMore, ItemNavigation, itemRows, Mentions, Obtaining, random, Topic } from "./wiki.jsx";
+import { KIND } from "./pages.js";
 import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
 import { GROUPS, GUIDES, KEYS, NEWS } from "./guide.js";
 import { CAP, carries, MAKES, NEEDS, powerOf, slow, STORES, VOLTS, WIRES } from "./power.js";
 import { ORIGINS } from "./origins.js";
-import faces from "./faces.png";
 import { HEALERS, STATS } from "./statpage.js";
 import { Reactor } from "./reactor.js";
 import { FIX, RUN } from "./runreactor.js";
 import "./style.css";
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
+const researchPath = k => "#/wiki/" + (meta.research[k].tab === "materials" ? "element/" + meta.research[k].el : "research/" + k);
 const fmt = n => n.toLocaleString("en-US");
 // the big chemistry file loads only when a page needs it
 let chem;
@@ -25,11 +27,12 @@ function useChem(want = true) {
 }
 
 // ============================================================ the bar
-const TABS = [["/", "Home"], ["/guide", "Guides"], ["/items", "Items"], ["/power", "Power"], ["/research", "Research"], ["/chemistry", "Chemistry"], ["/origins", "Origins"], ["/paths", "Paths"], ["/upgrades", "Upgrades"], ["/stats", "Stats"]];
+const TABS = [["/", "Home"], ["/guide", "Guides"], ["/wiki", "All pages"], ["/items", "Items"], ["/power", "Power"], ["/research", "Research"], ["/chemistry", "Chemistry"], ["/origins", "Origins"], ["/paths", "Paths"], ["/upgrades", "Upgrades"], ["/stats", "Stats"]];
 // guides and paths by name, for the search. a guide is found by its title, its first line or its id
-const PAGES = [...GUIDES.map(g => [g.title, "/guide/" + g.id, g.icon, "Guide", g.lead + g.id]), ["How to run a reactor", "/reactor", "techron_nuclear:reactor_controller", "Guide", "start scram meltdown"], ["Power: what everything needs", "/power", "techron_nuclear:cable", "Page", "electricity energy joules volts"], ...ORIGINS.map(o => ["Origin: " + o.title, "/origins/" + o.id, "techron_origins:origin_mirror", "Origin", o.power + " species race"]), ...PATHS.map(p => ["Path: " + p.title, "/paths/" + p.id, pathIcon(p), "Path", ""])].map(x => [...x, (x[0] + " " + x[4]).toLowerCase()]);
+const PAGES = [...GUIDES.map(g => [g.title, "/guide/" + g.id, g.icon, "Guide", g.lead + g.id]), ["How to run a reactor", "/reactor", "techron_nuclear:reactor_controller", "Guide", "start scram meltdown"], ["Power: what everything needs", "/power", "techron_nuclear:cable", "Page", "electricity energy joules volts"], ...ORIGINS.map(o => ["Origin: " + o.title, "/origins/" + o.id, "techron_origins:origin_mirror", "Origin", o.power + " species race"]), ...PATHS.map(p => ["Path: " + p.title, "/paths/" + p.id, pathIcon(p), "Path", ""])].concat(Object.entries(pages).filter(([, p]) => p.k !== "origin").map(([id, p]) => [p.n, "/wiki/" + id, p.i, KIND[p.k][1], (p.a || []).join(" ") + " " + KIND[p.k].join(" ")])).map(x => [...x, (x[0] + " " + x[4]).toLowerCase()]);
 function pathIcon(p) { return p.goals.flatMap(g => g[2])[0] || "techron_nuclear:journal"; }
-function findPages(q, limit) { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return w.length ? PAGES.filter(x => w.every(k => x[5].includes(k))).sort((a, b) => b[0].toLowerCase().includes(w[0]) - a[0].toLowerCase().includes(w[0])).slice(0, limit) : []; }
+function findPages(q, limit) { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return w.length ? PAGES.filter(x => w.every(k => x[5].includes(k))).map(x => { const n = x[0].toLowerCase(), t = w.join(" "); return [x, n === t ? 4 : n.startsWith(t) ? 3 : n.includes(t) ? 2 : n.includes(w[0]) ? 1 : 0]; }).sort((a, b) => b[1] - a[1]).slice(0, limit).map(x => x[0]) : []; }
+const Dice = () => <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v14h14V5Z" /><circle cx="8.5" cy="8.5" r="1.6" /><circle cx="15.5" cy="8.5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="8.5" cy="15.5" r="1.6" /><circle cx="15.5" cy="15.5" r="1.6" /></svg>;
 function Bar({ at }) {
   const nav = useRef(null), pill = useRef(null);
   const on = TABS.findIndex(([p]) => p === "/" ? at === "/" : at.startsWith(p) || p === "/guide" && at.startsWith("/reactor") || p === "/items" && at.startsWith("/item/"));
@@ -45,6 +48,7 @@ function Bar({ at }) {
   return <header id="bar">
     <a href="#/" className="home" aria-label="Techron Wiki, home"><Logo cls="mark" /><span>Wiki</span></a>
     <nav id="tabs" ref={nav}><i id="pill" ref={pill} />{TABS.map(([p, t], i) => <a key={p} href={"#" + p} className={i === on ? "on" : ""} aria-current={i === on ? "page" : undefined}>{t}</a>)}</nav>
+    <button className="dice" onClick={random} title="Random page" aria-label="Go to a random page"><Dice /><span>Random</span></button>
     <Search />
   </header>;
 }
@@ -52,8 +56,8 @@ function Search({ big }) {
   const [q, setQ] = useState(""), [open, setOpen] = useState(false), [k, setK] = useState(0), input = useRef(null), box = useRef(null);
   // guides come first, unless you typed exactly what an item is called
   const hits = useMemo(() => {
-    const i = find(q, 7).map(i => [items[i].n, path(i), i, MODS[items[i].m]?.[0] || "Minecraft", "r-" + items[i].r]), g = findPages(q, 3);
-    return i[0]?.[0].toLowerCase() === q.trim().toLowerCase() ? [i[0], ...g, ...i.slice(1)] : [...g, ...i];
+    const i = find(q, 7).map(i => [items[i].n, path(i), i, MODS[items[i].m]?.[0] || "Minecraft", "r-" + items[i].r]), g = findPages(q, 4), same = x => x?.[0].toLowerCase() === q.trim().toLowerCase();
+    return same(i[0]) && !same(g[0]) ? [i[0], ...g, ...i.slice(1)] : [...g, ...i];
   }, [q]);
   useEffect(() => {
     if (big) return;
@@ -69,7 +73,7 @@ function Search({ big }) {
     if (e.key === "Escape") { setOpen(false); input.current.blur(); }
   };
   return <div className={"search" + (big ? " big" : "")} ref={box} role="search">
-    <input ref={input} type="search" value={q} placeholder={big ? "Search an item, a machine, a guide" : "Search"} aria-label="Search the wiki" spellCheck="false" onChange={e => { setQ(e.target.value); setK(0); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key} />
+    <input ref={input} type="search" value={q} placeholder={big ? "Search an item, a mob, a guide" : "Search"} aria-label="Search the wiki" spellCheck="false" onChange={e => { setQ(e.target.value); setK(0); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key} />
     {open && q.trim() && <div className="hits">
       {hits.map(([name, to, icon, kind, rar], n) => <button key={to} className={n === k ? "at" : ""} onPointerMove={() => setK(n)} onClick={() => leave(to)}><Icon i={icon} s={26} /><span className={rar?.startsWith("r-") ? rar : undefined}>{name}</span><small>{kind}</small></button>)}
       <button className={"all" + (k === hits.length ? " at" : "")} onPointerMove={() => setK(hits.length)} onClick={() => leave("/items?q=" + encodeURIComponent(q))}>{hits.length ? "See every item" : "Nothing by that name. Open the item list"}</button>
@@ -85,9 +89,9 @@ function Home() {
     <section className="hero">
       <Logo cls="logo" />
       <h1>Wiki</h1>
-      <p className="count">{fmt(all.length)} items, {fmt(recipes.length)} recipes, {Object.keys(meta.research).length} things to research</p>
+      <p className="count">{fmt(all.length + Object.keys(pages).length + GUIDES.length)} pages, {fmt(all.length)} items, {fmt(recipes.length)} recipes, {Object.keys(meta.research).length} things to research</p>
       <Search big />
-      <div className="dock"><a className="play" href="#/guide/gravel">Start here</a><a className="quiet tall" href="#/guide">All guides</a><a className="quiet tall" href="#/items">Every item</a><a className="quiet tall" href="#/download">Download</a></div>
+      <div className="dock"><a className="play" href="#/guide/gravel">Start here</a><a className="quiet tall" href="#/guide">All guides</a><a className="quiet tall" href="#/wiki">All pages</a><button className="quiet tall" onClick={random}>Random page</button><a className="quiet tall" href="#/download">Download</a></div>
     </section>
     <section>
       <h2>Good places to start <small><a href="#/guide">all {GUIDES.length} guides</a></small></h2>
@@ -103,7 +107,7 @@ function Home() {
     </section>
     <section>
       <h2>Keys and commands</h2>
-      <div className="keys">{KEYS.map(([k, t]) => <p key={k}><kbd>{k}</kbd>{t}</p>)}</div>
+      <div className="keys">{KEYS.map(([k, t]) => <p key={k}><kbd>{k}</kbd><span><Words t={t} /></span></p>)}</div>
     </section>
   </main>;
 }
@@ -158,7 +162,7 @@ function Items({ query }) {
         <button className="quiet" aria-pressed={open} onClick={() => set("variants", open ? "" : "all")}>{open ? "Hide other colours and sizes" : "Show every colour and size"}</button>
       </div>
     </div>
-    {findPages(text, 6).length > 0 && <p className="tags">Guides: {findPages(text, 6).map(([t, to]) => <a key={to} className="chip" href={"#" + to}>{t}</a>)}</p>}
+    {findPages(text, 6).length > 0 && <p className="tags">Pages: {findPages(text, 6).map(([t, to]) => <a key={to} className="chip" href={"#" + to}>{t}</a>)}</p>}
     {groups.map(([g, l]) => <section key={g} className="group">
       <h2>{title(g)} <small>{l.length}</small></h2>
       {list ? <div className="rows">{l.map(i => <Row key={i} i={i} />)}</div> : <div className="slots">{l.map(i => <Slot key={i} i={i} size={40} badge={!open && kids.get(i)?.length} />)}</div>}
@@ -183,34 +187,35 @@ function Item({ i }) {
   const usedFor = [...new Set(used.flatMap(n => recipes[n].out.map(o => o.i).filter(Boolean)))];
   const finds = needed.get(i) || [];
   const list = useMemo(() => shopping(i), [i]), power = powerOf(i), read = GUIDES.filter(g => [...g.need || [], ...(g.steps || []).flatMap(x => x[2])].includes(i));
+  const place = useMemo(() => ({ self: path(i), mod: e.m }), [i]);
   const src = made.filter(n => !(recipes[n].k === "sifting"));
   const sifted = made.filter(n => recipes[n].k === "sifting");
-  return <main id="item">
-    <p className="crumbs"><a href="#/items">Items</a>{e.m !== "minecraft" && <> / <a href={"#/items?mod=" + e.m}>{MODS[e.m][0]}</a></>}</p>
+  return <Here value={place}><main id="item">
+    <p className="crumbs"><a href="#/items">Items</a>{e.m !== "minecraft" && <> / <a href={"#/items?mod=" + e.m}>{MODS[e.m][0]}</a> / <a href={"#/items?mod=" + e.m + "&type=" + encodeURIComponent(e.t)}>{e.t}</a></>}</p>
     <div className="two">
-      <aside>
-        <div className={"stage r-" + e.r}><Icon i={i} s={e.i[0] === "solid" ? 124 : 128} /></div>
-        <div className="tip still"><Lore i={i} /></div>
-        {e.s && e.l.length > 0 && <dl>{e.s.map(([k, v]) => <div key={k}><dt>{cap(k)}</dt><dd>{v}</dd></div>)}</dl>}
-      </aside>
+      <Info name={e.n} icon={i} size={e.i[0] === "solid" ? 124 : 128} r={e.r} rows={itemRows(i)}><div className="tip still"><Lore i={i} links /></div></Info>
       <div className="body">
         <h1 className={"r-" + e.r}>{e.n}</h1>
-        <p className="tags"><a className={"chip r-" + e.r} href={"#/items?rarity=" + e.r}>{cap(e.r)}</a>{e.m !== "minecraft" && <><a className="chip" href={"#/items?type=" + encodeURIComponent(e.t)}>{e.t}</a><a className="chip" href={"#/items?mod=" + e.m}>{MODS[e.m][0]}</a></>}<code>{i}</code></p>
+        <ItemLead i={i} />
+        <Contents dep={i} />
         {family.length > 0 && <><h2>Comes in</h2><div className="slots">{[base, ...family].map(x => <Slot key={x} i={x} size={28} />)}</div></>}
 
         {e.g && <><h2>How to use it</h2>
-          <ol className="how">{e.g.filter(l => !l.startsWith("!")).map(l => <li key={l}>{l}</li>)}</ol>
-          {e.g.filter(l => l.startsWith("!")).map(l => <p key={l} className="note">{l.slice(1)}</p>)}</>}
+          <ol className="how">{e.g.filter(l => !l.startsWith("!")).map(l => <li key={l}><Words t={l} /></li>)}</ol>
+          {e.g.filter(l => l.startsWith("!")).map(l => <p key={l} className="note"><Words t={l.slice(1)} /></p>)}</>}
 
         {power.length > 0 && <><h2>Power</h2><div className="power"><Icon i="techron_nuclear:cable" s={36} /><div>{power.map(x => typeof x === "string" ? <p key={x}>{x}</p> : <b key={x[0]}>{x[0]} <em>{x[1]}</em></b>)}<p><a href="#/power">What everything needs</a> · <a href="#/guide/electricity">Get electricity fast</a></p></div></div></>}
 
+        <ItemMore i={i} />
+
         <h2>How to get it</h2>
         {e.c && <p>Creative mode only.</p>}
-        {re && <p className="need"><Icon i={re.icon} s={28} /><span>Unlock <a href={"#/research/" + e.re}>{re.n}</a> first{re.rp ? `, ${re.rp} RP` : ""}</span></p>}
-        {e.get && !e.c && <div className="need"><span>{say(e.get.w)}.</span>{e.get.needs?.map(n => <Slot key={n} i={n} size={28} />)}</div>}
+        {re && <p className="need"><Icon i={re.icon} s={28} /><span>Unlock <a href={researchPath(e.re)}>{cap(re.n)}</a> first{re.rp ? `, ${re.rp} RP` : ""}</span></p>}
+        {e.get && !e.c && <div className="need"><span><Words t={say(e.get.w) + "."} /></span>{e.get.needs?.map(n => <Slot key={n} i={n} size={28} />)}</div>}
+        <Obtaining i={i} />
         {src.map(n => <Recipe key={n} r={recipes[n]} names={chemy?.substances} />)}
         {sifted.map(n => <Recipe key={n} r={recipes[n]} />)}
-        {e.m === "minecraft" && !made.length && <p>An ordinary Minecraft item. Techron adds no new way to get it.</p>}
+        {e.m === "minecraft" && !made.length && !extra[i]?.drop && !extra[i]?.shop && <p>An ordinary Minecraft item. Techron adds no new way to get it.</p>}
         {list.base.length + list.weigh.length > 0 && list.steps.length > 0 && <details className="fold"><summary>Everything it takes, from nothing</summary>
           <h3>Gather</h3><div className="parts">{list.base.map(([x, n]) => <Slot key={x} i={x} n={n} />)}{list.weigh.map(([k, [g, x]]) => <Weigh key={k} x={{ ...x, gr: g, mol: 0, dry: false }} names={chemy?.substances} />)}</div>
           <h3>Make along the way</h3><div className="parts">{list.steps.map(([x, n]) => <Slot key={x} i={x} n={n} />)}</div>
@@ -226,10 +231,14 @@ function Item({ i }) {
         {finds.length > 0 && <><h2>Lets you get</h2><div className="slots">{finds.map(x => <Slot key={x} i={x} size={32} />)}</div></>}
         {here.length > 0 && <><h2>Made with this <small>{here.length}</small></h2><details className="fold" open={here.length < 13}><summary>{here.length} recipe{here.length > 1 && "s"}</summary>{here.slice(0, 80).map(n => <Recipe key={n} r={recipes[n]} />)}</details></>}
         {read.length > 0 && <><h2>Guides that use it</h2><p className="tags">{read.map(g => <a key={g.id} className="chip" href={"#/guide/" + g.id}>{g.title}</a>)}</p></>}
-        {e.why && <><h2>The real science</h2><p>{say(e.why)}</p></>}
+        {e.why && <><h2>The real science</h2><p><Words t={say(e.why)} /></p></>}
+        <History i={i} />
+        <Mentions to={path(i)} skip={read.map(g => "/guide/" + g.id)} />
+        {e.m !== "minecraft" && <><h2>Navigation</h2><ItemNavigation i={i} />
+        <p className="tags cats">Categories: <a className={"chip r-" + e.r} href={"#/items?rarity=" + e.r}>{cap(e.r)}</a><a className="chip" href={"#/items?type=" + encodeURIComponent(e.t)}>{e.t}</a><a className="chip" href={"#/items?mod=" + e.m}>{MODS[e.m][0]}</a></p></>}
       </div>
     </div>
-  </main>;
+  </main></Here>;
 }
 
 // ============================================================ upgrades
@@ -257,8 +266,8 @@ function Stats() {
   return <main><h1>Stats</h1><p className="lead">Every Frontier stat, including the ones the menu in game doesn't show.</p>
     {STATS.map(([name, hidden, text, more]) => {
       const list = from(name), rest = [...more, ...meta.gear[name.toLowerCase()] || []];
-      return <section key={name}><h2>{name} {hidden && <small>hidden</small>}</h2><p>{text}</p>
-        {rest.length > 0 && <ul>{rest.map(t => <li key={t}>{t}</li>)}</ul>}
+      return <section key={name}><h2><a href={"#/wiki/stat/" + name.toLowerCase().replace(/ /g, "_")}>{name}</a> {hidden && <small>hidden</small>}</h2><p><Words t={text} /></p>
+        {rest.length > 0 && <ul>{rest.map(t => <li key={t}><Words t={t} /></li>)}</ul>}
         {name === "Health Regen" && <><p>Healing it makes stronger:</p><ul>{HEALERS.map(([id, t]) => <li key={t}>{id && <a href={"#" + path("techron_frontier:" + id)}>{items["techron_frontier:" + id].n}: </a>}{t}</li>)}</ul></>}
         {list.length > 0 && <details className="fold"><summary>{list.length} item{list.length > 1 && "s"} with it</summary><div className="rows">{list.map(([i, v]) => <Row key={i} i={i} note={v} />)}</div></details>}
       </section>;
@@ -288,7 +297,7 @@ const GUIDE = Object.fromEntries(GUIDES.map(g => [g.id, g]));
 // a guide named in a text becomes a link to it. one-word titles are left alone, they're normal words too
 const LINKS = Object.fromEntries([...GUIDES.filter(g => g.title.split(" ").length > 2).map(g => [g.title, "/guide/" + g.id]), ["Power page", "/power"], ["Origins page", "/origins"], ["Chemistry page", "/chemistry"], ["Research page", "/research"]]);
 const NAMED = new RegExp("(" + Object.keys(LINKS).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")");
-const Text = ({ t }) => t.split(NAMED).map((x, k) => k % 2 ? <a key={k} href={"#" + LINKS[x]}>{x}</a> : x);
+const Text = ({ t }) => t.split(NAMED).map((x, k) => k % 2 ? <a key={k} href={"#" + LINKS[x]}>{x}</a> : x && <Words key={k} t={x} />);
 const GuideCard = ({ g }) => <a className="card" href={"#/guide/" + g.id}><Icon i={g.icon} s={44} /><span><b>{g.title}</b><small>{g.lead}</small></span></a>;
 const slug = t => "group-" + t.toLowerCase().replace(/ /g, "-");
 function Guides({ at }) {
@@ -304,10 +313,10 @@ function GuidePage({ g }) {
   const near = GUIDES.filter(x => x.group === g.group), n = near.indexOf(g), next = g.next ? g.next.map(k => GUIDE[k]) : [near[n + 1], near[n + 2], near[0]].filter(x => x && x !== g).slice(0, 2);
   const rp = [...new Set((g.steps || []).map(x => x[3]).filter(Boolean))].reduce((s, k) => s + meta.research[k].rp, 0);
   return <main id="guide"><p className="crumbs"><a href="#/guide">Guides</a> / <a href={"#/guide/" + slug(g.group)}>{g.group}</a></p>
-    <h1 className="big"><Icon i={g.icon} s={52} />{g.title}</h1><p className="lead">{g.lead}</p>
+    <h1 className="big"><Icon i={g.icon} s={52} />{g.title}</h1><p className="lead"><Text t={g.lead} /></p>
     {g.need && <section><h2>What you need</h2><div className="slots">{g.need.map(i => <Slot key={i} i={i} size={36} />)}</div></section>}
     {g.steps && <section><h2>Step by step {rp > 0 && <small>{rp} RP to unlock all of it</small>}</h2><Steps l={g.steps} /></section>}
-    {g.rows && <div className="rows words">{g.rows.map(([a, b]) => <div className="row" key={a}><div><b>{a}</b><small>{b}</small></div></div>)}</div>}
+    {g.rows && <div className="rows words">{g.rows.map(([a, b]) => <div className="row" key={a}><div><b>{a}</b><small><Text t={b} /></small></div></div>)}</div>}
     {g.wrong && <section><h2>Stuck?</h2><div className="rows words">{g.wrong.map(([a, b]) => <div className="row" key={a}><div><b>{a}</b><small><Text t={b} /></small></div></div>)}</div></section>}
     <section><h2>Read next</h2><div className="cards">{next.map(x => <GuideCard key={x.id} g={x} />)}</div></section>
   </main>;
@@ -336,7 +345,6 @@ function Power({ at }) {
   </main>;
 }
 
-const Face = ({ o, s = 48 }) => <i className="face" style={{ width: s, height: s, background: `linear-gradient(${o.light}, ${o.dark})` }}><i style={{ backgroundImage: `url(${faces})`, backgroundPosition: `${ORIGINS.indexOf(o) / (ORIGINS.length - 1) * 100}% 0` }} /></i>;
 function Origins({ at }) {
   useTitle("Origins");
   useJump(at);
@@ -351,12 +359,12 @@ function Origins({ at }) {
     </ul></section>
     <section><h2>Which one is for me?</h2><div className="cards">{ORIGINS.map(o => <a key={o.id} className="card" href={"#/origins/" + o.id}><Face o={o} /><span><b>{o.title}</b><small>{o.pick}</small></span></a>)}</div></section>
     <section><h2>All eight</h2>{ORIGINS.map(o => <article key={o.id} id={o.id} style={{ "--o": o.light }}>
-      <header><Face o={o} s={64} /><div><h3>{o.title}</h3><p className="note">{o.line}</p></div></header>
+      <header><Face o={o} s={64} /><div><h3><a href={"#/wiki/origin/" + o.id}>{o.title}</a></h3><p className="note">{o.line}</p></div></header>
       <dl>
-        <dt>Good</dt><dd>{o.good.map(x => <p key={x}>{x}</p>)}</dd>
-        <dt>Bad</dt><dd>{o.bad}</dd>
-        <dt>Ability</dt><dd><b>{o.power}</b> <small>every {o.rest} seconds</small><p>{o.does}</p></dd>
-        <dt>Tips</dt><dd>{o.tips.map(x => <p key={x}>{x}</p>)}</dd>
+        <dt>Good</dt><dd>{o.good.map(x => <p key={x}><Words t={x} /></p>)}</dd>
+        <dt>Bad</dt><dd><Words t={o.bad} /></dd>
+        <dt>Ability</dt><dd><b>{o.power}</b> <small>every {o.rest} seconds</small><p><Words t={o.does} /></p></dd>
+        <dt>Tips</dt><dd>{o.tips.map(x => <p key={x}><Words t={x} /></p>)}</dd>
       </dl></article>)}</section>
     <section id="change"><h2>Change your origin</h2><p className="note">You need an Origin Mirror. Hold it, right-click and pick somebody else. The mirror is used up. Only looking is free.</p>
       {makes.get(mirror).map(n => <Recipe key={n} r={recipes[n]} />)}</section>
@@ -398,21 +406,21 @@ function Research({ id }) {
   const total = Object.values(R).reduce((s, r) => s + r.rp, 0);
   return <main id="research"><h1>Research</h1><p className="lead">Unlocked in the Scientist's Journal with research points. The whole tree costs {fmt(total)} RP. You earn them from xp and milestones.</p>
     <Seg label="Part of the tree" value={tab} set={t => { setTab(t); if (at && at.tab !== t) go("/research"); }} options={[["field_work", "Field work"], ["industry", "Industry"], ["nuclear", "Nuclear"], ["materials", "Materials"], ["milestones", "Milestones"]]} />
-    {tab === "milestones" ? <div className="rows ms">{Object.entries(meta.milestones).sort((a, b) => a[1].o - b[1].o).map(([k, m]) => <div className="row" key={k}><Slot i={m.icon} size={32} /><div><b>{cap(m.n)}</b><small>{say(m.d)}</small></div><span className="rp">+{m.rp} RP</span></div>)}</div>
-      : tab === "materials" ? <div className="cards">{ids.map(k => { const [n, mass, col, melt] = meta.elements[R[k].el]; return <div className="card el" key={k}><i style={{ "--c": col }}>{cap(R[k].el)}</i><span><b>{cap(R[k].n)}</b><small>{say(R[k].d)}</small><small className="q">{say(R[k].q)}</small></span><em>{mass} g/mol<br />{melt > 3500 ? "won't melt here" : `melts at ${Math.round(melt)} °C`}</em></div>; })}</div>
+    {tab === "milestones" ? <div className="rows ms">{Object.entries(meta.milestones).sort((a, b) => a[1].o - b[1].o).map(([k, m]) => <div className="row" key={k}><Slot i={m.icon} size={32} /><div><b><a href={"#/wiki/milestone/" + k}>{cap(m.n)}</a></b><small><Words t={say(m.d)} /></small></div><span className="rp">+{m.rp} RP</span></div>)}</div>
+      : tab === "materials" ? <div className="cards">{ids.map(k => { const [n, mass, col, melt] = meta.elements[R[k].el]; return <div className="card el" key={k}><i style={{ "--c": col }}>{cap(R[k].el)}</i><span><b><a href={researchPath(k)}>{cap(R[k].n)}</a></b><small><Words t={say(R[k].d)} /></small><small className="q">{say(R[k].q)}</small></span><em>{mass} g/mol<br />{melt > 3500 ? "won't melt here" : `melts at ${Math.round(melt)} °C`}</em></div>; })}</div>
         : <div className="treebox"><div className="tree" ref={view} tabIndex="0" aria-label="Research tree"><div style={{ width: w, height: h }}>
           <svg width={w} height={h} aria-hidden="true">{ids.flatMap(k => R[k].p.filter(p => pos[p]).map(p => { const [a, b] = pos[p], [c, d] = pos[k], x0 = a * 196 + 176, y0 = b * 78 + 30, x1 = c * 196, y1 = d * 78 + 30, m = (x0 + x1) / 2; return <path key={p + k} className={id === k || id === p ? "lit" : ""} d={`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`} />; }))}</svg>
           {ids.map(k => <a key={k} href={"#/research/" + k} className={"node" + (k === id ? " on" : "")} style={{ left: pos[k][0] * 196, top: pos[k][1] * 78 }}><Icon i={R[k].icon} s={34} /><span><b>{cap(R[k].n)}</b><small>{R[k].rp ? R[k].rp + " RP" : "Free"}</small></span></a>)}
         </div></div>
-          <div className="panel" ref={panel}>{at && at.tab === tab ? <Entry r={at} /> : <p className="note">Pick a box to see what it unlocks.</p>}</div></div>}
+          <div className="panel" ref={panel}>{at && at.tab === tab ? <Entry r={at} id={id} /> : <p className="note">Pick a box to see what it unlocks.</p>}</div></div>}
   </main>;
 }
-function Entry({ r }) {
+function Entry({ r, id }) {
   const R = meta.research, ms = meta.milestones[r.ms];
   return <><h2><Icon i={r.icon} s={36} />{cap(r.n)}</h2>{r.q && <p className="quote">{say(r.q)}</p>}
     <p className="facts">{r.rp ? r.rp + " RP" : "Free"}{r.p.length > 0 && <> · needs {r.p.map((p, k) => <span key={p}>{k > 0 && ", "}<a href={"#/research/" + p}>{R[p].n}</a></span>)}</>}{ms && <> · milestone: {ms.n} ({ms.d.replace(/\.$/, "")})</>}</p>
     {r.u.length > 0 && <><h3>Unlocks</h3><div className="slots">{r.u.filter(i => items[i]).map(i => <Slot key={i} i={i} size={32} />)}</div></>}
-    <div className="prose">{r.d.split("\n").filter(Boolean).map((p, k) => <p key={k}>{say(p)}</p>)}</div></>;
+    <div className="prose">{r.d.split("\n").filter(Boolean).map((p, k) => <p key={k}><Words t={say(p)} /></p>)}</div><p><a href={researchPath(id)}>Open its own page</a></p></>;
 }
 
 // ============================================================ chemistry
@@ -427,7 +435,7 @@ function Substance({ f, s: [n, mass, use, fact, hz], to }) {
 const HOW = { start: ["From the start", "#8d96a5"], pull: ["Atom Synthesizer", "#64a8ff"], make: ["Reaction", "#7fd98f"] };
 const howTo = (u, k) => u.start.includes(k) ? "start" : k in u.best ? "make" : "pull";
 const named = (c, k) => cap(c.unlock.shelf[k]?.[0] || c.substances[k]?.[0] || (k === "H2O" ? "water" : pretty(k)));
-const Chem = ({ c, k }) => c.unlock.shelf[k] ? <a href={"#/chemistry/" + encodeURIComponent(k)}>{named(c, k)}</a> : <>{named(c, k)}</>;
+const Chem = ({ c, k }) => c.unlock.shelf[k] || c.substances[k] ? <a href={"#/chemistry/" + encodeURIComponent(k)}>{named(c, k)}</a> : <>{named(c, k)}</>;
 function Shelf({ c, q }) {
   const u = c.unlock, l = Object.entries(u.shelf).filter(([k, [n]]) => !q || k.toLowerCase().includes(q) || n.includes(q));
   const part = (t, l) => l.length > 0 && <section><h2>{t}<small> {l.length}</small></h2><div className="subs">{l.map(([k, [n]]) => <a key={k} className="sub" href={"#/chemistry/" + encodeURIComponent(k)} style={{ "--how": HOW[howTo(u, k)][1] }}><b>{pretty(k)}</b><small>{cap(n)}</small></a>)}</div></section>;
@@ -436,11 +444,11 @@ function Shelf({ c, q }) {
 function Rx({ c, n, step }) {
   const r = c.reactions[n], io = c.unlock.io[n];
   return <div className="row rx"><span className="no">{step || r[4] || ""}</span><div><b>{r[0]}</b><small>{say([r[2] === "mix" ? "just mix" : r[2], r[3]].filter(Boolean).join(". "))}</small>
-    <small>Put in {io[0].map((k, x) => <span key={k}>{x > 0 && (x === io[0].length - 1 ? " and " : ", ")}<Chem c={c} k={k} /></span>)}</small></div></div>;
+    <small>Put in {io[0].map((k, x) => <span key={k}>{x > 0 && (x === io[0].length - 1 ? " and " : ", ")}<Chem c={c} k={k} /></span>)}</small></div><a className="ver" href={"#/reaction/" + encodeURIComponent(r[5])}>Open</a></div>;
 }
 function Unlock({ k }) {
-  const c = useChem(), u = c?.unlock, it = u?.shelf[k], [more, setMore] = useState(false);
-  useTitle(it ? "How to unlock " + it[0] : "Chemistry");
+  const c = useChem(), u = c?.unlock, sold = u?.shelf[k], it = sold || (c?.substances[k] && [c.substances[k][0], 0]), [more, setMore] = useState(false);
+  useTitle(it ? cap(it[0]) : "Chemistry");
   if (!c) return <main><p className="note">Loading.</p></main>;
   if (!it) return <main id="chemistry"><h1>That isn't on the shelf</h1><p className="lead">Look through <a href="#/chemistry">every element and compound</a>.</p></main>;
   const from = u.extract.filter(e => e[1].includes(k)), all = Object.keys(u.io).filter(n => u.io[n][1].includes(k) && !u.io[n][0].includes(k)).sort((a, b) => (+b === u.best[k]) - (+a === u.best[k]) || u.io[a][0].length - u.io[b][0].length);
@@ -449,17 +457,35 @@ function Unlock({ k }) {
   const steps = [], base = [], seen = new Set();
   const walk = x => { if (seen.has(x) || x === "H2O") return; seen.add(x); const n = u.best[x]; if (n === undefined) return void base.push(x); u.io[n][0].forEach(walk); if (!steps.includes(n)) steps.push(n); };
   walk(k);
-  const info = c.substances[k], how = howTo(u, k), nuclear = /^(Fe|Cu|Sn|Zn|Pb|Ag|Au|Mg|Al|Si|C)$/.test(k);
+  const info = c.substances[k], how = sold ? howTo(u, k) : k in u.best ? "lab" : "never", nuclear = /^(Fe|Cu|Sn|Zn|Pb|Ag|Au|Mg|Al|Si|C)$/.test(k);
   return <main id="chemistry"><p className="crumbs"><a href="#/chemistry">Chemistry</a> / {it[1] ? "Element " + it[1] : "Compound"}</p>
     <h1>{cap(it[0])} <span className="formula">{pretty(k)}</span></h1>
-    <p className="lead">{how === "start" ? "Nothing to unlock: the supplier sells it from the start." : how === "pull" ? "Put one of the items below in an Atom Synthesizer. After that, the stocking panel sells it." : "It's in no item, so make it once in the lab. After that, the stocking panel sells it."}{info?.[2] && " Used for " + info[2].replace(/\.$/, "") + "."}</p>
+    <p className="lead">{how === "lab" ? "You make it in the lab. The stocking panel doesn't sell it." : how === "never" ? "The lab can't make it. It only turns up in the reactions of the handbook." : how === "start" ? "Nothing to unlock: the supplier sells it from the start." : how === "pull" ? "Put one of the items below in an Atom Synthesizer. After that, the stocking panel sells it." : "It's in no item, so make it once in the lab. After that, the stocking panel sells it."}{info?.[2] && " Used for " + info[2].replace(/\.$/, "") + "."}</p>
+    {info && <dl className="chemfacts"><div><dt>Formula</dt><dd>{pretty(k)}</dd></div><div><dt>Molar mass</dt><dd>{info[1].toFixed(2)} g/mol</dd></div><div><dt>Hazards</dt><dd>{info[4].length ? info[4].map((h, n) => <span key={h}>{n > 0 && ", "}<a href={"#/wiki/hazard/" + h.replace(" ", "_")}>{HAZ[h] || h}</a></span>) : "None to speak of"}</dd></div></dl>}
+    {info?.[3] && <p className="quote">{cap(info[3])}</p>}
     {from.length > 0 && <section><h2>In an Atom Synthesizer</h2><div className="rows">{from.map(e => <div className="row" key={e[2]}><div className="slots">{e[0].slice(0, 6).map(i => <Slot key={i} i={i} size={32} />)}</div><div><b>{e[0].slice(0, 6).map(i => items[i].n).join(", ")}{e[0].length > 6 && ` and ${e[0].length - 6} more`}</b><small>{say(e[2])}</small><small>Gives {e[1].map((x, n) => <span key={x}>{n > 0 && ", "}<Chem c={c} k={x} /></span>)}</small></div></div>)}</div></section>}
     {nuclear && <section><h2>From ore</h2><p className="note">Techron: Nuclear's ore washer makes {it[0]} dust. Fill an empty jar with it.</p></section>}
-    {how === "make" && <section><h2>The quickest way, from nothing</h2><div className="rows">
+    {(how === "make" || how === "lab") && <section><h2>The quickest way, from nothing</h2><div className="rows">
       {base.length > 0 && <div className="row rx"><span className="no">1</span><div><b>Get these first</b><small>{base.map((x, n) => <span key={x}>{n > 0 && ", "}<Chem c={c} k={x} /> ({u.start.includes(x) ? "sold from the start" : "Atom Synthesizer"})</span>)}</small></div></div>}
       {steps.map((n, x) => <Rx key={n} c={c} n={n} step={x + (base.length ? 2 : 1)} />)}</div></section>}
-    {all.length > 0 && <section><h2>{how === "make" ? "Every reaction that makes it" : "Or by reaction"}<small> {all.length}</small></h2><div className="rows">{(more ? all : all.slice(0, 8)).map(n => <Rx key={n} c={c} n={n} />)}</div>{all.length > 8 && !more && <button className="quiet" onClick={() => setMore(true)}>Show all {all.length}</button>}</section>}
+    {all.length > 0 && <section><h2>{how === "make" || !sold ? "Every reaction that makes it" : "Or by reaction"}<small> {all.length}</small></h2><div className="rows">{(more ? all : all.slice(0, 8)).map(n => <Rx key={n} c={c} n={n} />)}</div>{all.length > 8 && !more && <button className="quiet" onClick={() => setMore(true)}>Show all {all.length}</button>}</section>}
+    {uses.length > 0 && <section><h2>Reactions that use it<small> {uses.length}</small></h2><div className="rows">{uses.slice(0, 8).map(n => <Rx key={n} c={c} n={n} />)}</div>{uses.length > 8 && <details className="fold"><summary>Show {uses.length - 8} more</summary><div className="rows">{uses.slice(8).map(n => <Rx key={n} c={c} n={n} />)}</div></details>}</section>}
     {gives.length > 0 && <section><h2>It helps to make</h2><div className="subs">{gives.slice(0, 24).map(x => c.substances[x] ? <Substance key={x} f={x} s={c.substances[x]} to={"/chemistry/" + encodeURIComponent(x)} /> : <a key={x} className="sub" href={"#/chemistry/" + encodeURIComponent(x)}><b>{pretty(x)}</b><small>{named(c, x)}</small></a>)}</div></section>}
+  </main>;
+}
+function Reaction({ id }) {
+  const c = useChem(), n = c ? c.reactions.findIndex(r => r[5] === id) : -1, r = c?.reactions[n];
+  useTitle(r ? r[0] : "Reaction");
+  if (!c) return <main><p className="note">Loading.</p></main>;
+  if (!r) return <main id="chemistry"><h1>That reaction isn't here</h1><p className="lead">Look through <a href="#/chemistry">all of them</a>.</p></main>;
+  const io = c.unlock.io[n], same = c.reactions.map((_, x) => x).filter(x => x !== n && c.unlock.io[x]?.[0].some(k => k !== "H2O" && io[0].includes(k)) && c.reactions[x][1] === r[1]).slice(0, 12);
+  const list = (t, l) => <section><h2>{t}</h2><div className="subs">{l.map(k => c.substances[k] ? <Substance key={k} f={k} s={c.substances[k]} to={"/chemistry/" + encodeURIComponent(k)} /> : <span key={k} className="sub"><b>{pretty(k)}</b><small>{named(c, k)}</small></span>)}</div></section>;
+  return <main id="chemistry"><p className="crumbs"><a href="#/chemistry">Chemistry</a> / Reactions</p><h1>{r[0]}</h1>
+    <p className="lead">A reaction{r[4] ? `, number ${r[4]} of the 300 experiments in the recipe book` : ""}. Its kind: {r[1]}.</p>
+    <dl className="chemfacts"><div><dt>Kind</dt><dd>{cap(r[1])}</dd></div><div><dt>How to start it</dt><dd>{!r[2] || r[2] === "mix" ? "Just mix" : say(r[2])}</dd></div>{r[4] > 0 && <div><dt>Experiment</dt><dd>{r[4]}</dd></div>}</dl>
+    {r[3] && <section><h2>What you see</h2><p>{say(r[3])}</p></section>}
+    {io && list("Put in", io[0])}{io && list("What comes out", io[1])}
+    {same.length > 0 && <section><h2>More like it</h2><div className="rows">{same.map(x => <Rx key={x} c={c} n={x} />)}</div></section>}
   </main>;
 }
 function Chemistry() {
@@ -478,8 +504,8 @@ function Chemistry() {
         {tab === "rx" && <select aria-label="Kind of reaction" value={cat} onChange={e => setCat(e.target.value)}><option value="">Every kind</option>{cats.map(([k, v]) => <option key={k} value={k}>{cap(k)} ({v})</option>)}</select>}
         {tab !== "un" && <span className="note">{fmt(tab === "rx" ? rx.length : su.length)}</span>}</div>
       {tab === "rx" && <p className="note">A number means it's one of the 300 experiments in the recipe book.</p>}
-      {tab === "un" ? <Shelf c={c} q={t} /> : tab === "rx" ? <div className="rows">{rx.slice(0, n).map((r, k) => <div className="row rx" key={r[0] + k}><span className="no">{r[4] || ""}</span><div><b>{r[0]}</b><small>{say([r[2] === "mix" ? "just mix" : r[2], r[3]].filter(Boolean).join(". "))}</small></div><span className="ver">{r[1]}</span></div>)}</div>
-        : <div className="subs">{su.slice(0, n * 5).map(([f, s]) => <Substance key={f} f={f} s={s} to={c.unlock.shelf[f] && "/chemistry/" + encodeURIComponent(f)} />)}</div>}
+      {tab === "un" ? <Shelf c={c} q={t} /> : tab === "rx" ? <div className="rows">{rx.slice(0, n).map((r, k) => <div className="row rx" key={r[0] + k}><span className="no">{r[4] || ""}</span><div><b><a href={"#/reaction/" + encodeURIComponent(r[5])}>{r[0]}</a></b><small>{say([r[2] === "mix" ? "just mix" : r[2], r[3]].filter(Boolean).join(". "))}</small></div><span className="ver">{r[1]}</span></div>)}</div>
+        : <div className="subs">{su.slice(0, n * 5).map(([f, s]) => <Substance key={f} f={f} s={s} to={"/chemistry/" + encodeURIComponent(f)} />)}</div>}
       {tab === "rx" && rx.length > n && <button className="quiet" onClick={() => setN(n + 200)}>Show more</button>}
       {tab !== "un" && (tab === "rx" ? rx : su).length === 0 && <p className="empty">Nothing matches. Try a formula or a colour.</p>}
     </>}
@@ -501,8 +527,8 @@ function App() {
     return () => clearTimeout(t);
   }, [page]);
   return <TipProvider><Bar at={p} />
-    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "guide" ? (GUIDE[s[1]] ? <GuidePage key={s[1]} g={GUIDE[s[1]]} /> : <Guides at={s[1]} />) : page === "power" ? <Power at={s[1]} /> : page === "origins" ? <Origins at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "download" ? <Download /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
-      : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/items">every item</a>.</p></main>}
+    {page === "home" ? <Home /> : page === "items" ? <Items query={query || ""} /> : id && items[id] ? <Item key={id} i={id} /> : page === "wiki" && (!s[1] || KIND[s[1]]) && (!s[2] || pages[s[1] + "/" + s[2]]) ? (s[2] ? <Topic key={p} id={s[1] + "/" + s[2]} /> : <Everything kind={s[1]} />) : page === "reaction" ? <Reaction key={s[1]} id={s[1]} /> : page === "guide" ? (GUIDE[s[1]] ? <GuidePage key={s[1]} g={GUIDE[s[1]]} /> : <Guides at={s[1]} />) : page === "power" ? <Power at={s[1]} /> : page === "origins" ? <Origins at={s[1]} /> : page === "reactor" ? <RunReactor at={s[1]} /> : page === "research" ? <Research id={s[1]} /> : page === "upgrades" ? <Upgrades /> : page === "download" ? <Download /> : page === "stats" ? <Stats /> : page === "paths" ? <Paths at={s[1]} /> : page === "chemistry" ? (s[1] ? <Unlock key={s[1]} k={s[1]} /> : <Chemistry />)
+      : <main><h1>That page isn't here</h1><p className="lead">It may have been renamed. Search for it, or go through <a href="#/wiki">all pages</a>.</p></main>}
     <footer><p>Made from the mods themselves: {Object.entries(meta.versions).map(([m, v]) => `${m} ${v}`).join(", ")}.</p><p>By kami. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.</p></footer>
   </TipProvider>;
 }

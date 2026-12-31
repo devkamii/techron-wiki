@@ -2,12 +2,13 @@
 reads every techron mod and writes the wiki's data and pictures.
     python tools/build_data.py                    uses the jars in ../techron client/launcher/pack
     python tools/build_data.py --mods DIR --game JAR [JAR ...]
+    python tools/build_data.py --words            keeps the pictures from last time: seconds instead of ten minutes, for when no item is new
 needs pillow and numpy. run it again after changing a mod, then push.
 """
 import argparse, base64, collections, glob, io, json, math, os, re, shutil, sys, tempfile, zipfile
 import numpy as np
 from PIL import Image
-import code_lore, vanilla
+import build_pages, code_lore, vanilla
 from render import Models, SIZE
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -15,6 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--mods', default=os.path.join(ROOT, '..', 'techron client', 'launcher', 'pack'))
 ap.add_argument('--game', nargs='*', default=glob.glob(os.path.join(ROOT, '..', 'techron core', 'mod', 'build', 'moddev', 'artifacts', '*merged.jar'))
                 + glob.glob(os.path.join(ROOT, '..', 'techron core', 'mod', 'build', 'moddev', 'artifacts', '*resources.jar')))
+ap.add_argument('--words', action='store_true')
 A = ap.parse_args()
 TMP = tempfile.mkdtemp()
 MODS = ['nuclear', 'chemistry', 'culinary', 'nations', 'seasons', 'celestial', 'frontier', 'voice', 'backpacks', 'graves', 'shopkeepers', 'press', 'phone', 'registry', 'botany', 'building', 'origins', 'core', 'client']
@@ -338,7 +340,7 @@ for f, l in load(D('chemistry', 'lore.json')).items():
         low[f] = [sub[f]['name'], sub[f]['molar_mass'], l.get('uses') or '', l.get('fact') or '', l.get('hazards', [])]
 exp = {e['reaction']: e['n'] for e in load(D('chemistry', 'experiments.json'))}
 raw = load(D('chemistry', 'reactions.json')); ext = load(D('chemistry', 'extraction.json'))
-rx = [[r['equation'], r['category'], r['condition'], r['see'], exp.get(r['id'], 0)] for r in raw]
+rx = [[r['equation'], r['category'], r['condition'], r['see'], exp.get(r['id'], 0), r['id']] for r in raw]
 # every shelf key and how it's unlocked: [name, kind, symbol, how]. how: 0 from the start, 'x' extracted, 'm' made, 'd' from nuclear's dust
 DIA = {'H': 'H2', 'N': 'N2', 'O': 'O2', 'F': 'F2', 'Cl': 'Cl2', 'Br': 'Br2', 'I': 'I2'}
 els = {DIA.get(e['symbol'], e['symbol']): e for e in load(D('chemistry', 'elements.json'))}
@@ -370,6 +372,7 @@ for r in RX:
         used |= set(x.get('o', []))
     used |= {x['i'] for x in r['out'] if 'i' in x} | {r.get('at')}
 used |= {n for v in ITEMS.values() for n in v.get('get', {}).get('needs', [])} | {i for e in ext['extract'] for i in e['items']}
+used |= {i for _, i in build_pages.make(R, ITEMS, LANG, cat)[2] if i.startswith('minecraft:')}
 gone = sorted(u for u in used if u and u not in ITEMS and not u.startswith('minecraft:'))
 print('unknown ids:', gone)
 for u in sorted(x for x in used if x and x.startswith('minecraft:')):
@@ -404,8 +407,15 @@ M = Models([R[m] for m in MODS] + [GAME], os.path.join(HERE, 'lab_meshes.json.gz
 hexed = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 GRIT = dict(ferrous=0x8E5B4A, cuprous=0xC9733E, stannic=0xA8B0B8, zincy=0x7E93A8, plumbous=0x4F5668, argentic=0xD6DEE6, auric=0xE0B33A, magnesian=0xD8D2C8, bauxitic=0xC98A6A, siliceous=0x6A7488, uranic=0x5E7A3A, zirconic=0xB99A7A)
 flat, solid, bad = [], [], []
+last = {}
+if A.words:
+    last = {i: e['i'] for i, e in load(os.path.join(ROOT, 'src', 'data', 'items.json')).items()}
+    new = [i for i in ITEMS if i not in last]
+    assert not new, f'no pictures yet, run it without --words: {new}'
 for i, e in ITEMS.items():
     ns, n = i.split(':')
+    if last:
+        e['i'] = last[i]; continue
     if ns == 'minecraft':
         im, px = vanilla.icon(n, M, R['chemistry'])
     else:
@@ -431,13 +441,13 @@ for i, e in ITEMS.items():
 print('no picture:', bad)
 
 
-def sheet(list_, cell, name, **k):
+def sheet(list_, cell, name, of=ITEMS, **k):
     w = max(1, math.ceil(math.sqrt(len(list_)))); h = math.ceil(len(list_) / w)
     s = Image.new('RGBA', (w * cell, h * cell))
     for n, (i, im) in enumerate(list_):
         if im.size != (cell, cell):
             im = im.resize((cell, cell), Image.NEAREST)
-        s.paste(im, (n % w * cell, n // w * cell)); ITEMS[i]['i'] = [name, n % w, n // w]
+        s.paste(im, (n % w * cell, n // w * cell)); of[i]['i'] = [name, n % w, n // w]
     b = io.BytesIO(); s.save(b, 'WEBP', **k)
     out = os.path.join(ROOT, 'src', 'art'); os.makedirs(out, exist_ok=True)
     open(f'{out}/{name}.webp', 'wb').write(b.getvalue())
@@ -445,12 +455,22 @@ def sheet(list_, cell, name, **k):
     return [w, h]
 
 
-SH = {}
-small = [x for x in flat if max(x[1].size) <= 16]; big = [x for x in flat if max(x[1].size) > 16]
-SH['pixel'] = sheet(small, 16, 'pixel', lossless=True, quality=100, method=6)
-if big:
-    SH['pixel32'] = sheet(big, 32, 'pixel32', lossless=True, quality=100, method=6)
-SH['solid'] = sheet(solid, SIZE, 'solid', quality=82, method=6, alpha_quality=80)
+SH = load(os.path.join(ROOT, 'src', 'data', 'meta.json'))['sheets'] if last else {}
+if not last:
+    small = [x for x in flat if max(x[1].size) <= 16]; big = [x for x in flat if max(x[1].size) > 16]
+    SH['pixel'] = sheet(small, 16, 'pixel', lossless=True, quality=100, method=6)
+    if big:
+        SH['pixel32'] = sheet(big, 32, 'pixel32', lossless=True, quality=100, method=6)
+    SH['solid'] = sheet(solid, SIZE, 'solid', quality=82, method=6, alpha_quality=80)
+
+# ---------------------------------------------------------------- a page for everything that isn't an item
+P, X, broken, MOBS = build_pages.make(R, ITEMS, LANG, cat)
+assert not broken, broken
+for i, h in build_pages.history(ITEMS).items():
+    X.setdefault(i, {})['hist'] = h
+faces = build_pages.pictures(R, MOBS)
+SH['mobs'] = sheet(list(faces.items()), 144, 'mobs', P, quality=86, method=6, alpha_quality=90)
+print('page without a picture:', [k for k, v in P.items() if v['i'] == '#mobs'])
 
 dest = os.path.join(ROOT, 'src', 'data'); os.makedirs(dest, exist_ok=True)
 
@@ -460,7 +480,7 @@ def write(name, d):
     open(f'{dest}/{name}.json', 'w', encoding='utf8', newline='\n').write(s); print(name, len(s.encode()) // 1024, 'kB')
 
 
-write('items', ITEMS); write('recipes', RX); write('chemistry', {'substances': low, 'reactions': rx, 'unlock': unlock})
+write('items', ITEMS); write('pages', {'pages': P, 'items': X}); write('recipes', RX); write('chemistry', {'substances': low, 'reactions': rx, 'unlock': unlock})
 write('meta', {'gear': GEAR, 'versions': VERSIONS, 'sheets': SH, 'research': RS, 'milestones': MS, 'elements': {k: [v['name'], v['mass'], v['colour'], v['melt_c']] for k, v in el.items()}})
 print(len(ITEMS), 'items,', len(RX), 'recipes')
 print(collections.Counter(e['r'] for e in ITEMS.values() if e['m'] != 'minecraft'))

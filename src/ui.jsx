@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { items, meta, SHEETS, STATION, path, plain } from "./data.js";
+import { items, link, meta, pages, SHEETS, STATION, path, plain } from "./data.js";
+import { ORIGINS } from "./origins.js";
+import faces from "./faces.png";
 
 // ---- where we are. the address after # is the page, so github pages never has to know about it
 // (vite build --mode preview keeps it in memory, for places that don't allow that)
@@ -24,29 +26,46 @@ export const Logo = ({ cls }) => <svg className={cls} viewBox="-1 -1 42 8" role=
   {LETTERS.flatMap((d, i) => d.split("M").filter(Boolean).map((p, k) => <path key={i + "." + k} d={"M" + p} transform={`translate(${i * 6})`} pathLength="1" style={{ "--d": i * .07 + .1 + "s" }} />))}
 </svg>;
 
-// ---- item pictures come from three sheets
+// ---- pictures come from a few sheets. i is an item, or what pages.js calls an icon: a place on a sheet, a letter on a tile or a face
+export const Face = ({ o, s = 48 }) => <i className="face" style={{ width: s, height: s, background: `linear-gradient(${o.light}, ${o.dark})` }}><i style={{ backgroundImage: `url(${faces})`, backgroundPosition: `${ORIGINS.indexOf(o) / (ORIGINS.length - 1) * 100}% 0` }} /></i>;
 export function Icon({ i, s = 32 }) {
-  const [sheet, x, y] = items[i].i, [w, h] = meta.sheets[sheet];
+  const [sheet, x, y] = typeof i === "string" ? items[i].i : i;
+  if (sheet === "face") return <Face o={ORIGINS.find(o => o.id === x)} s={s} />;
+  if (sheet === "glyph") return <i className="glyph" aria-hidden="true" style={{ width: s, height: s, fontSize: s * (x.length > 1 ? .4 : .52), "--c": y }}>{x}</i>;
+  const [w, h] = meta.sheets[sheet];
   return <i className={"icon " + sheet} aria-hidden="true" style={{ width: s, height: s, backgroundImage: `url(${SHEETS[sheet]})`, backgroundSize: `${w * s}px ${h * s}px`, backgroundPosition: `${-x * s}px ${-y * s}px` }} />;
 }
 
+// ---- words that are a thing in the game become a link to its page. Here says which page we're on
+export const Here = createContext({});
+export function Ref({ to, children }) {
+  const p = pages[to.slice(6)], i = to.startsWith("/item/") && to.slice(6).replace("/", ":"), id = i && (items[i] ? i : "techron_" + i);
+  const tip = useTip(() => id ? <Lore i={id} /> : <Card p={p} />, to, id ? items[id].n : p.n);
+  return <a className="ref" href={"#" + to} {...tip}>{children}</a>;
+}
+export const Card = ({ p }) => <div className="lore pagecard"><Icon i={p.i} s={40} /><div><p className="name">{p.n}</p><p className="c7">{p.l || p.s[0]?.[1]}</p></div></div>;
+export function Text({ t }) {
+  const here = useContext(Here);
+  return useMemo(() => link(String(t), here), [t, here]).map((x, k) => Array.isArray(x) ? <Ref key={k} to={x[1]}>{x[0]}</Ref> : x);
+}
+
 // ---- lore, with the game's § codes
-export function Mc({ text }) {
+export function Mc({ text, links }) {
   const out = [];
   let c = "", b = false, o = false;
   text.split(/(§.)/).forEach((p, k) => {
     if (p[0] === "§" && p.length === 2) {
       const x = p[1].toLowerCase();
       if (x === "l") b = true; else if (x === "o") o = true; else { c = x === "r" ? "" : "c" + x; b = o = false; }
-    } else if (p) out.push(<span key={k} className={[c, b && "bold", o && "ital"].filter(Boolean).join(" ")}>{p}</span>);
+    } else if (p) out.push(<span key={k} className={[c, b && "bold", o && "ital"].filter(Boolean).join(" ")}>{links ? <Text t={p} /> : p}</span>);
   });
   return out;
 }
-export function Lore({ i, extra }) {
+export function Lore({ i, extra, links }) {
   const e = items[i];
   return <div className="lore">
     <p className={"name r-" + e.r}>{e.n}</p>
-    {e.l.map((l, k) => l ? <p key={k}><Mc text={l} /></p> : <p key={k} className="gap" />)}
+    {e.l.map((l, k) => l ? <p key={k}><Mc text={l} links={links} /></p> : <p key={k} className="gap" />)}
     {e.m === "minecraft" && <p className="c7">From Minecraft</p>}
     {!e.l.length && e.s?.map(s => <p key={s[0]}><span className="c7">{s[0][0].toUpperCase() + s[0].slice(1)}: </span><span className="cf">{s[1]}</span></p>)}
     {extra}
