@@ -1,8 +1,8 @@
 {
- "build": 202612291352,
- "sha512": "9b246fb5d0d0cf699ccd8227ac4a1d1075f6d8be6b438ce16ed30772f65780cebdba0ca05c5f9069970c23eadccf319d14722e69571aa7a588110401f0de376e",
- "sign": "BSeELtx6UNkKVrjqM14WuLvz1p48Fs8z15AZQ/dwrv6514m2dqRnSCTeImmUfvH5b6n9bKNFJpGYRcpy7B4KBw==",
- "size": 29799424,
- "url": "https://github.com/devkamii/techron-wiki/releases/download/client-202612291352/Techron.Client.exe",
- "version": "0.4.0"
+ "build": 202701020105,
+ "sha512": "4b530b4ecba81b9216b738581a42516d075f191ee1abc022637efffe369654383b724df65d4b541b2546f8860abe67e5f0330a843d6b2c424c4354c4ca8e737d",
+ "sign": "0pT4xXjNKj2QfWyJwJZ856IFRpHLRMM4w4tQbdqMRFP01C+HCn4CS/k4a8jZhFpkMsf86xgSIPoCmSqg0DcsAw==",
+ "size": 33909248,
+ "url": "https://github.com/devkamii/techron-wiki/releases/download/client-202701020105/Techron.Client.exe",
+ "version": "0.5.0"
 }
