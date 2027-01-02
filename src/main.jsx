@@ -351,22 +351,22 @@ function Origins({ at }) {
   const mirror = "techron_origins:origin_mirror";
   return <main id="origins"><h1>Origins</h1><p className="lead">Your origin is who you are. Each one is good at something, a bit bad at something else, and has one special ability. None of them is the best, so take the one you like.</p>
     <section><h2>How it works</h2><ul>
-      <li>The game asks you when you join. The first one is free.</li>
+      <li>The game asks you when you join. The first one is free. You can also say no and have none.</li>
       <li>Press <kbd>X</kbd> to use your ability. You can change the key in the controls.</li>
       <li>Then it has to rest. The bottom right corner of your screen counts the seconds. When it shows the key again, it's ready.</li>
       <li>You keep your origin when you die.</li>
-      <li>Abilities never hurt other players. They only work on monsters, on you, or to heal.</li>
+      <li>Abilities that hurt work on monsters, and on players where you can fight them. Where fighting is off, nothing happens to anybody.</li>
     </ul></section>
     <section><h2>Which one is for me?</h2><div className="cards">{ORIGINS.map(o => <a key={o.id} className="card" href={"#/origins/" + o.id}><Face o={o} /><span><b>{o.title}</b><small>{o.pick}</small></span></a>)}</div></section>
-    <section><h2>All eight</h2>{ORIGINS.map(o => <article key={o.id} id={o.id} style={{ "--o": o.light }}>
+    <section><h2>All of them</h2>{ORIGINS.map(o => <article key={o.id} id={o.id} style={{ "--o": o.light }}>
       <header><Face o={o} s={64} /><div><h3><a href={"#/wiki/origin/" + o.id}>{o.title}</a></h3><p className="note">{o.line}</p></div></header>
       <dl>
         <dt>Good</dt><dd>{o.good.map(x => <p key={x}><Words t={x} /></p>)}</dd>
         <dt>Bad</dt><dd><Words t={o.bad} /></dd>
-        <dt>Ability</dt><dd><b>{o.power}</b> <small>every {o.rest} seconds</small><p><Words t={o.does} /></p></dd>
+        {o.power && <><dt>Ability</dt><dd><b>{o.power}</b> <small>every {o.rest} seconds</small><p><Words t={o.does} /></p></dd></>}
         <dt>Tips</dt><dd>{o.tips.map(x => <p key={x}><Words t={x} /></p>)}</dd>
       </dl></article>)}</section>
-    <section id="change"><h2>Change your origin</h2><p className="note">You need an Origin Mirror. Hold it, right-click and pick somebody else. The mirror is used up. Only looking is free.</p>
+    <section id="change"><h2>Change your origin</h2><p className="note">You need an Origin Mirror. Hold it, right-click and pick somebody else. The mirror is used up. Only looking is free, and so is your first pick after No Origin.</p>
       {makes.get(mirror).map(n => <Recipe key={n} r={recipes[n]} />)}</section>
   </main>;
 }
@@ -460,7 +460,7 @@ function Unlock({ k }) {
   const info = c.substances[k], how = sold ? howTo(u, k) : k in u.best ? "lab" : "never", nuclear = /^(Fe|Cu|Sn|Zn|Pb|Ag|Au|Mg|Al|Si|C)$/.test(k);
   return <main id="chemistry"><p className="crumbs"><a href="#/chemistry">Chemistry</a> / {it[1] ? "Element " + it[1] : "Compound"}</p>
     <h1>{cap(it[0])} <span className="formula">{pretty(k)}</span></h1>
-    <p className="lead">{how === "lab" ? "You make it in the lab. The stocking panel doesn't sell it." : how === "never" ? "The lab can't make it. It only turns up in the reactions of the handbook." : how === "start" ? "Nothing to unlock: the supplier sells it from the start." : nuclear && how === "pull" ? "Get it from ore, as below. The Atom Synthesizer gives no sample of it and the stocking panel never sells it." : how === "pull" ? "Put one of the items below in an Atom Synthesizer. After that, the stocking panel sells it." : "It's in no item, so make it once in the lab. After that, the stocking panel sells it."}{info?.[2] && " Used for " + info[2].replace(/\.$/, "") + "."}</p>
+    <p className="lead">{how === "lab" ? "You make it in the lab. The stocking panel doesn't sell it." : how === "never" ? "The lab can't make it. It only turns up in the reactions of the handbook." : how === "start" ? "Nothing to unlock: the supplier sells it from the start." : k === "C" ? "Put a diamond, coal or wood in an Atom Synthesizer. A diamond gives 4 bunches every time, coal and wood 1. The stocking panel never sells it." : nuclear && how === "pull" ? "Get it from ore, as below. The Atom Synthesizer gives no sample of it and the stocking panel never sells it." : how === "pull" ? "Put one of the items below in an Atom Synthesizer. After that, the stocking panel sells it." : "It's in no item, so make it once in the lab. After that, the stocking panel sells it."}{info?.[2] && " Used for " + info[2].replace(/\.$/, "") + "."}</p>
     {info && <dl className="chemfacts"><div><dt>Formula</dt><dd>{pretty(k)}</dd></div><div><dt>Molar mass</dt><dd>{info[1].toFixed(2)} g/mol</dd></div><div><dt>Hazards</dt><dd>{info[4].length ? info[4].map((h, n) => <span key={h}>{n > 0 && ", "}<a href={"#/wiki/hazard/" + h.replace(" ", "_")}>{HAZ[h] || h}</a></span>) : "None to speak of"}</dd></div></dl>}
     {info?.[3] && <p className="quote">{cap(info[3])}</p>}
     {from.length > 0 && <section><h2>In an Atom Synthesizer</h2><div className="rows">{from.map(e => <div className="row" key={e[2]}><div className="slots">{e[0].slice(0, 6).map(i => <Slot key={i} i={i} size={32} />)}</div><div><b>{e[0].slice(0, 6).map(i => items[i].n).join(", ")}{e[0].length > 6 && ` and ${e[0].length - 6} more`}</b><small>{say(e[2])}</small><small>Gives {e[1].map((x, n) => <span key={x}>{n > 0 && ", "}<Chem c={c} k={x} /></span>)}</small></div></div>)}</div></section>}

@@ -56,11 +56,11 @@ export function build(items, meta, made) {
   for (const k in E) {
     const [n, mass, col, melt] = E[k], r = Object.values(R).find(r => r.tab === "materials" && r.el === k), sym = cap(k);
     add("element/" + k, cap(n), "nuclear", ["glyph", sym, col], r ? say(r.q) : `one of the elements Techron works with. A mole of it weighs ${mass} g.`, [["Type", "Element"], ["Symbol", sym], ["Molar mass", mass + " g/mol"], ["Melts at", melt > 3500 ? "Too hot to melt here" : Math.round(melt) + " °C"]],
-      [r && ["About it", ...r.d.split("\n").filter(Boolean).map(say)], ["How it comes", "As a powder in seven sizes. Nine of one size make one of the next, and all of them have a purity.", { i: ["pebble", "pinch", "scoop", "bunch", "pack", "brick", "crate"].map(x => "techron_nuclear:" + x).filter(x => items[x]) }]], { full: !!r, q: 1 });
+      [r && ["About it", ...r.d.split("\n").filter(Boolean).map(say)], ["How it comes", "As a powder in seven sizes. Nine of one size make one of the next. They are always pure, so the same metal always fits on one stack.", { i: ["pebble", "pinch", "scoop", "bunch", "pack", "brick", "crate"].map(x => "techron_nuclear:" + x).filter(x => items[x]) }]], { full: !!r, q: 1 });
   }
-  for (const o of ORIGINS) add("origin/" + o.id, o.title, "origins", ["face", o.id], `an origin. ${o.line}`, [["Type", "Origin"], ["Ability", o.power], ["Rests for", o.rest + " seconds"], ["Pick it if", o.pick]], [
-    ["What it's good at", { l: o.good }], ["What it's bad at", o.bad], ["Ability: " + o.power, o.does, `Press X to use it. Then it rests for ${o.rest} seconds.`], ["Tips", { l: o.tips }],
-    ["How to become one", "Pick it when you join for the first time. Later you need an Origin Mirror.", { i: ["techron_origins:origin_mirror"] }]]);
+  for (const o of ORIGINS) add("origin/" + o.id, o.title, "origins", ["face", o.id], `an origin. ${o.line}`, [["Type", "Origin"], ...o.power ? [["Ability", o.power], ["Rests for", o.rest + " seconds"]] : [], ["Pick it if", o.pick]], [
+    ["What it's good at", { l: o.good }], ["What it's bad at", o.bad], ...o.power ? [["Ability: " + o.power, o.does, `Press X to use it. Then it rests for ${o.rest} seconds.`]] : [], ["Tips", { l: o.tips }],
+    o.power ? ["How to become one", "Pick it when you join for the first time. Later you need an Origin Mirror.", { i: ["techron_origins:origin_mirror"] }] : ["How to have none", "Pick No Origin when you join for the first time."]]);
   for (const [n, t] of GUIDES.find(g => g.id === "words").rows) add("word/" + slug(n), n, "nuclear", ["glyph", n[0], "#64a8ff"], "", [["Type", "Word"]], [["What it means", t]], { q: 1, a: n.includes("(") ? [n.replace(/ \(.*/, "")] : [], bare: 1 });
   return P;
 }

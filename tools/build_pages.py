@@ -271,7 +271,7 @@ def make(R, ITEMS, LANG, cat):
     wt = topics.WEATHER; seas = java('seasons', 'Season')
     for n, (k, a) in enumerate(seas):
         s = k.lower(); grows = [i for i, v in {**topics.CROPS, **{'techron_culinary:' + c: v for c, v in kitchen.items()}}.items() if s in v and i in ITEMS]
-        page('season/' + s, a[0], f'techron_seasons:{s}_crystal', 'seasons', f'one of the four seasons. {topics.SEASON[s]}', [['Type', 'Season'], ['Length', '7 days'], ['Normal temperature', f'{a[2]} °C'], ['Comes after', words(seas[n - 1][0])], ['Next', words(seas[(n + 1) % 4][0])]], [
+        page('season/' + s, a[0], f'techron_seasons:{s}_crystal', 'seasons', f'one of the four seasons. {topics.SEASON[s]}', [['Type', 'Season'], ['Length', '7 days' if s == 'winter' else '14 days'], ['Normal temperature', f'{a[2]} °C'], ['Comes after', words(seas[n - 1][0])], ['Next', words(seas[(n + 1) % 4][0])]], [
             ['What grows', 'These grow at full speed. Everything else grows at a fifth of its speed' + (', and in winter it stops' if s == 'winter' else '') + ', unless it is under a glass roof.', {'i': grows}],
             ['Weather', {'t': ['Weather', 'Chance'], 'r': [[words(w) if w != 'storm' else 'Thunderstorm', f'{v}%'] for w, v in sorted(zip(wt, topics.CHANCE[s]), key=lambda z: -z[1]) if v]}],
             ['Only now', topics.ONLY[s], {'i': [f'techron_seasons:{topics.ESSENCE[s]}', f'techron_seasons:{s}_crystal']}]])

@@ -145,7 +145,7 @@ for m in MODS:
         if how:
             e['g'] = how.split('\n')   # the steps the game shows on shift
         if n in GRAMS and m == 'nuclear':
-            e['s'] = [['weighs', f'{GRAMS[n]:,} g'], ['holds', 'one element, with a purity']]
+            e['s'] = [['weighs', f'{GRAMS[n]:,} g'], ['holds', 'one element']]
         if n in CREATIVE:
             e['c'] = 1
         if i in foods and foods[i]['n']:
@@ -194,7 +194,7 @@ def res(j, **k):
         r['n'] = j['count']
     mass = (j.get('components') or {}).get('techron_nuclear:mass')
     if mass:
-        r['w'] = f"{LANG['material.techron_nuclear.' + mass['material']].lower()}, {mass['purity']} % pure"
+        r['w'] = f"{LANG['material.techron_nuclear.' + mass['material']].lower()}"
     return {**r, **{a: b for a, b in k.items() if b is not None}}
 
 
@@ -247,9 +247,9 @@ for m in MODS:
             k, at = VAN[t]
             add(k, [ing(j['ingredient'])], [res(j['result'])], at, None, [secs(j['cookingtime']) if 'cookingtime' in j else None])
         elif t == 'washing':
-            tot = sum(p['weight'] for p in j['purity']); g = j['grams']
+            g = j['grams']
             add('washing', [ing(j['ingredient'])], [{'e': j['material'], 'gr': f"{g['min']} to {g['max']}"}] + [res(b['result'], p=b.get('chance')) for b in j.get('byproducts', [])], NU + 'ore_washer', None,
-                [secs(j['time']), f"{j['water']} mB water", 'purity ' + ', '.join(f"{p['value']} % ({round(100 * p['weight'] / tot)} %)" for p in j['purity'])])
+                [secs(j['time']), f"{j['water']} mB water"])
         elif t == 'sifting':
             tot = sum(w.get('weight', 1) for w in j['weighted'])
             add('sifting', [ing(j['ingredient'])], [res(w['result'], p=round(w.get('weight', 1) / tot, 4) if len(j['weighted']) > 1 else None) for w in j['weighted']]
@@ -385,7 +385,7 @@ def source(f, g):
     if washed:
         return f'Get {name}: put {item_name(washed)} in an Ore Washer. {fill}'
     if f == 'C':
-        return f'Get {name}: put Flint in an Ore Sifter. About one in three also gives a pebble of carbon. {fill}'
+        return f'Get {name}: put a Diamond in an Atom Synthesizer for 4 bunches, or coal for 1. {fill}'
     if f in ext['included']:
         return f'Get {name}: order it at a Stocking Panel. It is sold from the start.'
     if f in pulled:

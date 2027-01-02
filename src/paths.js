@@ -86,7 +86,7 @@ export const PATHS = [
   {
     title: "Research", id: "research", lead: "Research points are the one thing that unlocks everything. Here's what everything really costs.",
     goals: [
-      ["The free ones", "Gold pan, hand crank, drafting bench and notepad are all 0 RP. Take them first.", of(N, "gold_pan hand_crank drafting_bench"), null],
+      ["The free ones", "Gold pan, hand crank, drafting table and notepad are all 0 RP. Take them first.", of(N, "gold_pan hand_crank drafting_bench"), null],
       ["The cheap metal and power", "Ore sifter, washer, compressor, smelter, cargo and bronze cost 60 RP together. After that go for shafts, the Stirling Engine and electricity, 40 more.", of(N, "ore_sifter ore_washer compressor smelter"), null],
       ["Heavy industry", "Steel. The box itself is 25 RP, with everything before it 132. It needs the electric motor, the compressor, the smelter and power outlets.", of(N, "arc_furnace steel_ingot ore_crusher"), "heavy_industry"],
       ["Circuits and solar", "Circuits are 267 RP with everything before them, solar panels 307.", of(N, "circuit_board advanced_circuit solar_panel"), "circuits"],
@@ -103,7 +103,7 @@ export const PATHS = [
     ],
     tricks: [
       ["Look before you pay", "Click a box on the Research page here. It shows everything it needs first."],
-      ["Use the drafting bench", "Almost every item from the tree is made on it. Unlock the bench early, it's free."],
+      ["Learn your blueprints", "Almost every item from the tree needs one. Draw it once, sneak and right-click with it, and you know it for good."],
       ["Keep the journal close", "The Scientist's Journal holds your research. Spend points there when you hit a milestone."],
     ],
   },
@@ -271,18 +271,18 @@ export const PATHS = [
       ["Place your first", "Cobblestone, iron or wheat. Cobblestone is just 8 cobblestone and a wooden pickaxe.", of(F, "cobblestone_minion iron_minion wheat_minion"), null],
       ["Make the ground right", "A minion needs its own 5 by 5 floor of the right block, or it gets sad and stops.", of(F, "cobblestone_minion"), null],
       ["Fuel it", "Give it coal in its own screen. Oil barrels, volta and magma cores work too, and raise its tier with what it makes.", ["minecraft:coal"].concat(of(F, "oil_barrel volta magma_core")), null],
-      ["Get more room", "You start with 5. Every 8 levels of farming, mining and combat together make room for one more.", [], null],
+      ["Get more room", "You start with 5. Every different minion you make counts, and so does every tier. 5 give the first new slot, 15 the second.", [], null],
       ["Rare minions", "The rare ones are slow. A diamond minion takes 2 hours for one item, so set it and come back.", of(F, "diamond_minion emerald_minion ruby_minion glacite_minion titanium_minion"), null],
       ["Empty it", "It never fills up. Take 1, 64 or everything. Only you can, and the people you /trust.", [], null],
     ],
     metas: [
       ["Pick by what you need", "Crop minions for farming, mining minions for ore, and the rare ones for gems and glacite."],
       ["Keep the floor right", "A wrong floor stops the minion. Check the 5 by 5 floor before you walk away."],
-      ["Room is the limit", "Every 8 levels of farming, mining and combat together gives one more slot. Level up to get more minions."],
+      ["Room is the limit", "Slots come from making different minions, not from levels. Cheap ones count as much as dear ones, so make one of every kind first. /minions sells up to 6 more."],
     ],
     tricks: [
       ["Fuel before you leave", "Fuel makes a minion faster, so give it some before you log off."],
-      ["Trust a friend", "/trust lets someone empty your minions for you."],
+      ["Trust a friend", "/trust lets someone empty your minions for you, and /trust nation everybody in your nation."],
     ],
   },
   {
@@ -308,18 +308,18 @@ export const PATHS = [
     ],
   },
   {
-    title: "Metal", id: "metal", lead: "From a sifted pile of ore to purer alloys. Every metal goes through the same line.",
+    title: "Metal", id: "metal", lead: "From a sifted pile of ore to your first alloy. Every metal goes through the same line.",
     goals: [
       ["Sift", "The ore sifter shakes sifted ore into grit, one kind for each metal.", of(N, "ore_sifter ferrous_grit cuprous_grit stannic_grit"), "ore_sifter"],
-      ["Wash", "The ore washer turns grit into real elements you can weigh, 85 to 95 % pure. It needs water.", of(N, "ore_washer pebble"), "ore_washer"],
+      ["Wash", "The ore washer turns grit into real elements you can weigh. It needs water.", of(N, "ore_washer pebble"), "ore_washer"],
       ["Press", "The compressor turns 9 of a size into the next size up, and back.", of(N, "compressor bunch pack"), "compressor"],
-      ["Smelt", "Refine metal to make it purer, or cast it into ingots. Iron needs the bellows, so put a crank on the smelter.", of(N, "smelter"), "smelter"],
-      ["Bronze", "88 % copper and 12 % tin, by mass. Work it out in the notepad first.", of(N, "bronze_ingot"), "bronze"],
+      ["Smelt", "Cast metal into ingots, or mix two into an alloy. Iron needs the bellows, so put a crank on the smelter.", of(N, "smelter"), "smelter"],
+      ["Bronze", "8 copper and 1 tin make 9 bronze. The smelter only takes what it needs.", of(N, "bronze_ingot"), "bronze"],
       ["Cargo", "Cargo tubes and nodes move items from one machine to the next.", of(N, "cargo_tube cargo_input_node cargo_output_node"), "cargo"],
-      ["Cargo manager", "Join it to the tubes and it lists every node, so you can change any filter from one place. A node can also keep to a range of purities.", of(N, "cargo_manager"), "cargo"],
+      ["Cargo manager", "Join it to the tubes and it lists every node, so you can change any filter from one place. Another node clicked onto one gives it a second and a third page.", of(N, "cargo_manager"), "cargo"],
     ],
     metas: [
-      ["Pure is worth the time", "The washer gives 85 to 95 % pure metal. Clean it in the smelter: with 99 % you need less of it, and ingots want 95 %."],
+      ["One line, many chests", "Give an item in a cargo filter its own channel with the mouse wheel. Then one tube sorts everything."],
       ["Press your stock", "Nine of one size make one of the next, so keep the small pieces pressed to save room."],
     ],
     tricks: [
@@ -387,7 +387,7 @@ export const PATHS = [
   {
     title: "Techron Level", id: "level", lead: "Every skill, minion and commission adds points. Level up for the rewards.",
     goals: [
-      ["Everything counts", "Skills, Miner's Glory, commissions, the garden, minions, the Bestiary, advancements, playing, fighting and travelling. 100 points are a level.", [], null],
+      ["Everything counts", "Skills, Collections, Miner's Glory, commissions, the garden, minions, the Bestiary, advancements, playing, fighting and travelling. 100 points are a level.", [], null],
       ["See what's next", "/level shows your progress, where the points come from and what every level pays. Every tenth pays five times as much.", [], null],
       ["Sack of sacks", "Level 3 opens it.", [], null],
       ["Wardrobe and vault", "Level 5 opens the wardrobe. Level 8 opens the portable vault.", [], null],

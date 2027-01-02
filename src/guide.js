@@ -63,16 +63,26 @@ const TOPICS = [
     ["Share the loot", "What you kill, dig up or blow up goes straight into your inventory. When several players hurt the same mob, its drops are split by who did how much damage.", []],
     ["Fill the Bestiary", "/bestiary lists every mob there is and what the ones down here drop. Each has 12 tiers. Every tier is a Techron point, every 5 are +1 Health and every 20 +1 Magic Find.", []],
   ]),
+  topic("Mining and fighting", "taming", "Tame a beast and ride it", F + "beast_collar",
+    "Five big beasts live in the wild. Wear one down and it's yours.", [
+    ["Make a beast collar", "6 leather, a gold ingot and a diamond. It holds every beast but the cinder drake and the leviathan.", of(F, "beast_collar")],
+    ["Find a lair", "Rimehorns live in the snow, dune stalkers in deserts, mire lurkers in swamps and grove stags in forests. Each has a lair with a chest. Lairs only turn up in land nobody has been to yet, so go far.", of(F, "rime_horn stalker_stinger mire_hide grove_antler")],
+    ["Wear it down", "Hit it until it has less than a third of its health, then stop. The weaker it is, the better your chance.", []],
+    ["Put the collar on it", "Right-click it with the collar. It can shake it off, so try again after 3 seconds. Your chance is 10 to 70 %, and 2 % more for every Taming level.", of(F, "beast_collar")],
+    ["Call it and ride it", "Right-click with the collar to call it or send it home. Right-click the beast with an empty hand to ride it. One beast at a time.", []],
+    ["Go for the big ones", "A drakescale collar holds cinder drakes and leviathans too. A drake flies where you look. A leviathan only comes when you're in the water.", of(F, "drakescale_collar drake_scale leviathan_scale")],
+    ["Or call some help", "Three goblins, two dune stalkers or a ghost fight for you for 60 seconds.", of(F, "goblin_horn stalker_idol spirit_lantern")],
+  ]),
   topic("Mining and fighting", "minions", "Minions", F + "diamond_minion",
     "Little helpers that work while you sleep.", [
-    ["Place one", "It works while you're away, even when the server is off. There are 36 kinds with 11 tiers. It needs a floor of 5 by 5 of the right block around it, or it gets sad and stops. Cobblestone comes every 40 seconds. A diamond takes 2 hours.", of(F, "cobblestone_minion iron_minion wheat_minion diamond_minion")],
+    ["Place one", "It works while you're away, even when the server is off. There are 106 kinds with 11 tiers. It needs a floor of 5 by 5 of the right block around it, or it gets sad and stops. Cobblestone comes every 40 seconds. A diamond takes 2 hours.", of(F, "cobblestone_minion iron_minion wheat_minion diamond_minion")],
     ["Hurry it up", "Open it and click a fuel. Coal is fine to begin with. Give it more of what it makes and it goes up a tier.", ["minecraft:coal"].concat(of(F, "oil_barrel volta magma_core"))],
-    ["Empty it", "It never fills up. Take 1, 64 or everything. Only you can, and the people you /trust.", []],
-    ["Get more room", "You start with 5. Every 8 levels of farming, mining and combat together make room for one more.", []],
+    ["Empty it", "It never fills up. Take 1, 64 or everything. Only you can, and the people you /trust. /trust nation lets in everybody in yours.", []],
+    ["Get more room", "You start with 5. Make different minions to get more: every kind counts, and so does every tier. 5 different ones give the first slot, 15 the second. /minions shows how many you still need, and there you can buy up to 6 more.", []],
   ]),
   topic("Mining and fighting", "techron-level", "Your Techron Level", F + "leviathan_scale",
     "One number for everything you've done.", [
-    ["Everything counts", "Skills, Miner's Glory, commissions, the garden, minions, the Bestiary, advancements from every mod, playing, fighting and travelling. 100 points are a level. It stands in front of your name in chat and the player list.", []],
+    ["Everything counts", "Skills, Collections, Miner's Glory, commissions, the garden, minions, the Bestiary, advancements from every mod, playing, fighting and travelling. 100 points are a level. It stands in front of your name in chat and the player list.", []],
     ["See what's next", "/level shows your progress, where the points come from and what every level pays: money, research points and 1 Health. Every tenth pays five times as much.", []],
     ["What it opens", "3: Sack of Sacks. 5: Wardrobe. 8: Portable Vault. 10: a second job. 20: a third job.", []],
     ["Find any menu", "/menu opens all of them. /stats shows your numbers, /lb the leaderboards, /shop buys almost anything from you for next to nothing, /ah is the auction house.", []],
@@ -104,7 +114,7 @@ const TOPICS = [
   topic("Around the world", "travel", "Get around fast", F + "launch_pad",
     "Home in 3 seconds, and roads that throw you.", [
     ["Remember a place", "/waypoints puts a small icon on any spot or coordinates. You see it through blocks and it stays forever. Pick an icon or draw your own.", []],
-    ["Go home", "/sethome makes a home where you stand and /homes shows all of them. /home takes you there, /spawn to the server's spawn. Stand still for 3 seconds.", []],
+    ["Go home", "/sethome makes a home where you stand and /homes shows all of them. In a nation it has to be on your nation's land. Without one, stay 3 chunks away from everybody else's. /home takes you there, /spawn to the server's spawn. Stand still for 3 seconds.", []],
     ["Move faster", "A hook pulls you, a staff skips 8 blocks, a line of launch pads makes a road.", of(F, "grappling_hook blink_staff launch_pad")],
     ["Build big", "The wand carries a wall on by one layer. The canal wand runs water from one end to the other. Both do 50 blocks at once, and only on land your nation has claimed.", of(F, "builders_wand water_wand")],
   ]),
@@ -198,14 +208,15 @@ const TOPICS = [
     ["Hide your cables", "Hold a cable, sneak and right-click a normal solid block. The cable is in the wall now and carries power like any other. Do it again to take it out. While you hold a cable or a multimeter, blocks with one inside glow.", ["techron_nuclear:cable"]],
   ]),
   topic("Around the world", "origin", "Which origin should I pick?", "techron_origins:origin_mirror",
-    "Your origin is who you are: a cat, a lion, an archangel. There are eight. None of them is the best, so take the one you like.", [
+    "Your origin is who you are: a cat, a lion, an archangel. There are thirteen, and you can also have none. None of them is the best, so take the one you like.", [
     ["Choose who you are", "The game asks when you join. Close it by accident? Type /origin. The first one is free.", []],
     ["You're new", "Take the Cat. Creepers leave you alone and falls hurt half as much.", []],
-    ["You mine and build", "The Meerkat digs gravel and dirt faster. The Chameleon reaches one block further.", []],
-    ["You fight", "The Lion hits harder and makes monsters weak. The Echidna is strong with bare fists.", []],
-    ["You explore", "The Shark Fox is best in water. The Twin-Tailed Fox walks faster and lifts itself up. The Archangel glides down from anywhere and heals friends.", []],
+    ["You mine and build", "The Meerkat digs gravel and dirt faster. The Chameleon reaches one block further. Arachne climbs walls.", []],
+    ["You fight", "The Lion hits harder and makes everybody around it weak. The Echidna is strong with bare fists. The Stoneborn takes the hits, the Dragonkin breathes fire, and the Vampire heals by hitting.", []],
+    ["You die a lot", "The Phoenix gets up again, once every 20 minutes.", []],
+    ["You explore", "The Shark Fox is best in water. The Twin-Tailed Fox walks faster and lifts itself up. The Archangel never gets hurt by a fall and heals friends.", []],
     ["Use your ability", "Press X. The corner of your screen shows your face and how many seconds it still needs. The Origins page has every number and tips for each one.", []],
-    ["Change your mind", "Make an Origin Mirror, hold it and right-click. It breaks when you pick somebody else.", ["techron_origins:origin_mirror"]],
+    ["Change your mind", "Make an Origin Mirror, hold it and right-click. It breaks when you pick somebody else. Coming from No Origin you don't need one.", ["techron_origins:origin_mirror"]],
   ]),
   topic("Mining and fighting", "pvp", "Fighting other players", "minecraft:iron_sword",
     "What you can't do in a fight, and what running away costs.", [
@@ -301,7 +312,8 @@ const MORE = {
   reactor: { next: ["morepower", "space", "end"], wrong: [["It's built. How do I start it?", "Read How to run a reactor. In game, press Guide on its screen."], ["I feel sick", "That's radiation. Walk away from it, take iodine and wear the whole suit next time."], ["Can it blow up?", "It can melt. Keep water in it and stay under 1,200 °C and it won't."]] },
   space: { next: ["morepower", "end"], wrong: [["The Orrery doesn't see my pad", "It has to be within 40 blocks, and the pad needs open sky."], ["The drone can't go there", "Send up a relay satellite first."]] },
   "big-machines": { next: ["industry", "cargo"], wrong: [["It says something is in the way", "It needs free space on all sides, up to 3 blocks. Break what's there."]] },
-  minions: { next: ["money", "carrying"], wrong: [["It's sad", "The 5 by 5 floor isn't right. Every block around it has to be one it can work on."], ["I can't place another one", "You have 5 places at first. Every 8 levels of farming, mining and combat together give one more, up to 24."]] },
+  taming: { next: ["fighting", "firstmine"], wrong: [["It says it's still too strong", "Get it below a third of its health first."], ["This collar is too weak", "Drakes and leviathans want the drakescale collar."], ["I can't find a lair", "They're only in land that is new since the update. Walk until nobody has been there before."]] },
+  minions: { next: ["money", "carrying"], wrong: [["It's sad", "The 5 by 5 floor isn't right. Every block around it has to be one it can work on."], ["I can't place another one", "You have 5 places at first. Making different minions, or better ones, gives more, up to 33. Look at /minions."]] },
   "the-mines": { next: ["fighting", "miners-glory", "carrying"] },
   farming: { next: ["farmyear", "money", "minions"] },
   greenhouse: { next: ["farmyear", "electricity"] },
@@ -314,11 +326,17 @@ const MORE = {
 export const GUIDES = GROUPS.flatMap(([g]) => [...STARTERS, ...TOPICS].filter(x => x.group === g).map(x => ({ ...x, ...MORE[x.id] })));
 export const KEYS = [
   ["/wiki", "Opens this wiki"], ["/wiki gold pan", "Opens it on a search"], ["X", "Your origin's special ability"], ["/origin", "Shows every origin, and yours"], ["C", "Zoom. Hold it and scroll to go further"], ["Z", "Peek at the whole chat"], ["O", "Client settings, and a menu to pick any song"], ["F10", "Streamer mode"],
-  ["Shift on an item", "How to use it, step by step"], ["Right shift", "HUD settings. The Handy tab hides things you don't need. The Look tab turns rarity colors and 3D tools and weapons on, both off at first"], ["M", "HUD editor. Panels move by their title, the list rolls up"], ["/nick", "Another name for you, everywhere. /nick off takes it away"], ["/picture", "Upload a picture and hang it on a wall, floor or ceiling"], ["/commands", "Every handy command you can use"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["/pay", "Sends money to a player"], ["/nation info", "Your nation, or any other by name"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["Caps Lock", "Push to talk"], ["R", "Talk on the radio"], ["V", "Voice menu"], ["Y", "Whisper, talk or shout"], ["B", "Your backpack"], ["/grave", "Where your graves are"], ["Right click a shopkeeper", "Buy and sell. Prices move with what everybody trades, and drift back by themselves"], ["/menu", "All Frontier menus"], ["/level", "Your Techron Level and its rewards"], ["/bestiary", "Every mob you've killed"], ["/autosell", "Sells what you pick by itself"], ["/heal, /feed", "Operators only"], ["/ah", "Auction house"], ["/home", "To your nation's capital"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
+  ["Shift on an item", "How to use it, step by step"], ["Hold R on an item", "A moving guide: how to build it and how to use it"], ["Hold R on nothing", "In your inventory: every guide that takes more than one machine"], ["Hold W on an item", "Its page on this wiki, without leaving the game"], [":sob: or ctrl + E", "Emoji, anywhere you can type"], ["Right shift", "HUD settings. The Handy tab hides things you don't need. The Look tab turns rarity colors and 3D tools and weapons on, both off at first"], ["M", "HUD editor. Panels move by their title, the list rolls up"], ["/nick", "Another name for you, everywhere. /nick off takes it away"], ["/picture", "Upload a picture and hang it on a wall, floor or ceiling"], ["/commands", "Every handy command you can use"], ["Right ctrl", "Custom UI on or off"], ["H", "Top right stats on or off"], ["/pay", "Sends money to a player"], ["/nation info", "Your nation, or any other by name"], ["N", "Your nation"], ["J", "Stats, Miner's Glory and commissions"], ["K", "Farming macro, with a hoe in your hand"], ["Caps Lock", "Push to talk"], ["R", "Talk on the radio"], ["V", "Voice menu"], ["Y", "Whisper, talk or shout"], ["B", "Your backpack"], ["/grave", "Where your graves are"], ["Right click a shopkeeper", "Buy and sell. Prices move with what everybody trades, and drift back by themselves"], ["/menu", "All Frontier menus"], ["/level", "Your Techron Level and its rewards"], ["/bestiary", "Every mob you've killed"], ["/autosell", "Sells what you pick by itself"], ["/heal, /feed", "Operators only"], ["/ah", "Auction house"], ["/home", "To your main home"], ["/homes", "All your homes"], ["/waypoints", "Icons in the world that show the way"], ["/skills", "Your seven skills"], ["/collections", "Everything you ever gathered"], ["/shop", "Sells anything you click"], ["/spawn", "To the server's spawn"], ["/lb", "Leaderboards"], ["/trust", "Let somebody empty your minions"], ["/season", "Today's season"],
 ];
 
 // what's new in the client, the newest first. shown on the download page
 export const NEWS = [
+  ["Wild mobs, lairs and taming", "Five big beasts live in the wild now. Wear one down, put a collar on it and ride it"],
+  ["Waypoints and named homes", "Small icons that show the way, /homes with a menu, and /sethome with a name"],
+  ["Moving guides", "Hold R on an item to see how to build it, hold W for its wiki page"],
+  ["Five new origins, and none at all", "Arachne, Stoneborn, Dragonkin, Vampire and Phoenix. The old eight got stronger too"],
+  ["Kitchens without power", "Nothing that cooks needs a cable any more"],
+  ["Player models, emoji and Discord chat", "Be your own character, type :sob:, and talk with friends who aren't in the game"],
   ["A space telescope", "Turns above its base like Hubble, by day too, and takes photos of black holes and other galaxies"],
   ["An angel on a shoulder", "The All-Seeing talks from Discord: a small angel with speech bubbles, emotes and 16 faces"],
   ["Origins", "Pick a species with a small perk, a small price and one special ability"],

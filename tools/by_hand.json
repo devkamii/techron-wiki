@@ -60,9 +60,9 @@
   ]
  },
  "techron_nuclear:blueprint": {
-  "why": "use blueprint ink on paper at the drafting bench",
+  "why": "use blueprint ink on paper at the drafting table",
   "needs": [
-   "techron_nuclear:drafting_bench"
+   "techron_nuclear:drafting_table"
   ]
  },
  "techron_nuclear:spent_fuel_rod": {

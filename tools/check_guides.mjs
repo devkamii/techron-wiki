@@ -20,7 +20,7 @@ for (const g of GUIDES) {
 }
 for (const p of PATHS) steps([...p.goals, ...p.metas, ...p.tricks], "paths/" + p.id);
 for (const [i] of [...NEEDS.flatMap(g => g[2]), ...MAKES, ...STORES, ...WIRES]) { item(i, "power"); if (!powerOf(i).length || /NaN|undefined/.test(powerOf(i).join())) bad.push("power: nothing to say about " + i); }
-for (const o of ORIGINS) if (![o.pick, o.bad, o.power, o.rest, o.does, ...o.good, ...o.tips].every(Boolean) || !o.good.length || !o.tips.length) bad.push("origins: something is missing for " + o.id);
+for (const o of ORIGINS) if (![o.pick, o.bad, ...o.id === "none" ? [] : [o.power, o.rest, o.does], ...o.good, ...o.tips].every(Boolean) || !o.good.length || !o.tips.length) bad.push("origins: something is missing for " + o.id);
 const P = build(items, meta, read("pages.json").pages), link = linker(items, P);
 const real = new Set([...Object.keys(items).map(itemPath), ...Object.keys(P).map(id => "/wiki/" + id)]);
 for (const id in P) {
