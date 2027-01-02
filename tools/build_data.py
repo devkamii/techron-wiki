@@ -283,13 +283,19 @@ for a, b, n in cat['cuts']:
 for a, b in cat['dried']:
     add('drying', [{'o': [a]}], [res(b)], C + 'drying_rack')
 sub = {s['formula']: s for s in load(D('chemistry', 'substances.json'))}
+CH, CRAFTS = 'techron_chemistry:', []
+LIQUID = {f for f, p in load(D('chemistry', 'properties.json'))['substances'].items() if p.get('state') == 'liquid'}
 for x in prod['products']:
     ins = [{'f': n['formula'].split('|'), 'gr': n['grams'], 'dry': n['form'] == 'solid'} for n in x['needs']]
     if x.get('hand'):
         ins.append({'o': [x['hand']], **({'n': x['hand_count']} if x.get('hand_count', 1) > 1 else {}), **({'keep': 1} if x.get('hand_count') == 0 else {})})
     if x.get('also'):
         ins.append({'o': [x['also']]})
-    add('chemistry', ins, [res({'id': x['gives'], 'count': x['count']})], None, None, [f"at least {x['min_c']} °C" if 'min_c' in x else None, x['does']])
+    hot = x.get('min_c', 0); wet = any(n['formula'] == 'H2O' or n['formula'] in LIQUID for n in x['needs'])
+    ins.append({'o': [CH + ('evaporating_dish' if hot or not wet else 'beaker_100ml')], 'keep': 1})
+    add('chemistry', ins, [res({'id': x['gives'], 'count': x['count']})], CH + ('bunsen_burner' if hot > 350 else 'hot_plate' if hot else 'mixing_mat'), None,
+        [f"at least {hot} °C" if hot else None, f"at least {x['min_purity'] * 100:.0f} % pure" if x.get('min_purity') else None, x['does']])
+    CRAFTS.append((RX[-1], x))
     if x.get('why') and x['gives'] in ITEMS:
         ITEMS[x['gives']]['why'] = x['why']
 # the one alloy: 88 % copper, 12 % tin by mass (journal, "bronze")
@@ -364,6 +370,64 @@ while True:
 print('no way to:', [k for k in shelf if k not in have])
 unlock = {'shelf': dict(sorted(shelf.items(), key=lambda x: (x[1][1] or 999, x[1][0]))), 'extract': [[e['items'], e['gives'], e['why']] for e in ext['extract']], 'start': ext['included'],
           'best': best, 'io': {n: [a, b] for n, a, b in react}}
+
+# ---------------------------------------------------------------- a lab craft step by step: where each chemical comes from, what to weigh, how to heat it
+def item_name(i):
+    ns, p = i.split(':')
+    return ITEMS[i]['n'] if i in ITEMS else VL.get('item.minecraft.' + p) or VL['block.minecraft.' + p]
+
+
+def source(f, g):
+    f = f.split('·')[0]; name = sub[f]['name']
+    # nuclear's metals: the synthesizer gives no sample of them and the panel never sells them (Catalog.fromNuclear)
+    washed = next((r['in'][0]['o'][0] for r in RX if r['k'] == 'washing' and r['out'][0]['e'] == f.lower()), None)
+    fill = f'Then right-click with the {name} in one hand and an empty Reagent Jar in the other.'
+    if washed:
+        return f'Get {name}: put {item_name(washed)} in an Ore Washer. {fill}'
+    if f == 'C':
+        return f'Get {name}: put Flint in an Ore Sifter. About one in three also gives a pebble of carbon. {fill}'
+    if f in ext['included']:
+        return f'Get {name}: order it at a Stocking Panel. It is sold from the start.'
+    if f in pulled:
+        # the shortest list first: those are the items this chemical is really about
+        e = min((e for e in ext['extract'] if f in e['gives']), key=lambda e: len(e['items']))
+        start = f"Get {name}: put {' or '.join(item_name(i) for i in e['items'][:2])} in an Atom Synthesizer. "
+        if f in LIQUID:
+            return start + 'Liquids leave no sample, so order it at a Stocking Panel after that.'
+        return start + (f"Take the {name} out with an empty Reagent Jar. You get 5 g" + (f', and you need {g:g} g, so do it {math.ceil(g / 5)} times' if g > 5 else '') + '. Or order more at a Stocking Panel after that.')
+    r = raw[best[f]]
+    return f"Get {name}: make it once with the reaction {r['equation']} ({r['condition'] or 'mix'}). After that a Stocking Panel sells it."
+
+
+for r, x in CRAFTS:
+    need = [(n['formula'].split('|'), n['grams']) for n in x['needs']]
+    hot, wet = x.get('min_c', 0), r['in'][-1]['o'][0].endswith('beaker_100ml')
+    dish = 'beaker' if wet else 'dish'
+    s = [source(f[0], g) + (f" {sub[f[1]]['name'][0].upper() + sub[f[1]]['name'][1:]} works too." if len(f) > 1 and '·' not in f[1] else '') for f, g in need if f[0] != 'H2O']
+    s.append(f"Put {'a Beaker (100 ml)' if wet else 'an Evaporating Dish'} on an Analytical Balance and right-click the display, so it shows 0.")
+    for f, g in need:
+        n = sub[f[0]]['name']
+        s.append(f'Squirt in {g:g} g of water with a Wash Bottle. 1 ml is 1 g.' if f[0] == 'H2O' else f'Pour in {g:g} g of {n} from its bottle.' if f[0] in LIQUID
+                 else f'Take {n} out of its jar with a Spatula and tip {g:g} g into the {dish}.')
+    if x.get('min_purity'):
+        s.append(f"Keep anything else out of the {dish}: the mix has to be at least {x['min_purity'] * 100:.0f} % pure.")
+    # Heat.java: the glass settles where watts = 3 W per °C above the room's 20 °C, and a full burner is 1500 W (2250 W with a wind shield)
+    if hot > 770:
+        s.append(f'Put the {dish} on a lit Bunsen Burner and heat it to {hot} °C. Careful: a full burner stops at 520 °C, and at 770 °C with a Wind Shield. So right now a burner alone does not get this hot enough.')
+    elif hot > 350:
+        assert hot == 500, x['id']   # the numbers below are for 500 °C
+        s.append(f'Put the {dish} on a Bunsen Burner. Right-click the burner to light it, then scroll until the air hole is at 100 %. Below 94 % it never reaches {hot} °C.')
+        s.append(f'Look at the burner to see how hot the glass is. {hot} °C takes about 50 seconds, or 16 with a Wind Shield on the burner.')
+    elif hot:
+        s.append(f'Put the {dish} on a Hot Plate Stirrer, right-click its front to turn it on and scroll to {hot + 10} °C. Wait until the glass is over {hot} °C.')
+    else:
+        s.append(f'Put the {dish} on a Mixing Mat. You can also leave it on the balance.')
+    if x.get('also'):
+        s.append(f"Have a {item_name(x['also'])} in your inventory. It gets used up.")
+    hand, many = item_name(x['hand']), x['hand_count']
+    s.append(f"Hold {f'{many} × ' if many > 1 else ''}{hand} and right-click the {dish}{' while it is still hot on the ' + ('burner' if hot > 350 else 'hot plate') if hot else ''}. You get {x['count']} × {item_name(x['gives'])}"
+             + (f', and you keep the {hand}.' if not many else '.') + ' If something is missing, the text above your hotbar says what.')
+    r['s'] = s
 
 # ---------------------------------------------------------------- vanilla items that show up
 used = set()

@@ -260,3 +260,4 @@ article dl { padding: 0; background: none; box-shadow: none; display: grid; grid
 #download .dock + .note { margin-top: 14px; }
 
 .table + .recipe { margin-top: 10px; } .facts-table table { width: auto; min-width: min(420px, 100%); } .facts-table th, .facts-table td { text-align: left; padding: 8px 16px; } .facts-table td { white-space: normal; border-top: 1px solid var(--line); } .facts-table th { color: var(--dim); font-weight: 500; }
+.steps ol { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 7px; } .steps li::marker { color: var(--dim); }

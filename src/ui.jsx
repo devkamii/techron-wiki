@@ -137,7 +137,7 @@ export function Weigh({ x, names }) {
   const gr = typeof x.gr === "number" ? +x.gr.toFixed(3) + " g" : x.gr + (/%/.test(x.gr) ? "" : " g");
   return <span className="weigh"><i style={{ background: el ? el[2] : "#64a8ff" }}>{el ? x.e[0].toUpperCase() + x.e.slice(1) : ""}</i><span><b>{gr}</b><small>{name}{x.mol ? `, ${x.mol} mol` : ""}{x.f?.length > 1 ? " or " + x.f.slice(1).map(pretty).join(", ") : ""}{x.dry ? ", dry" : ""}</small></span></span>;
 }
-export function Recipe({ r, names }) {
+export function Recipe({ r, names, open }) {
   const parts = r.in.filter(x => !x.keep), kept = r.in.filter(x => x.keep && x.o), at = r.at && items[r.at];
   const loose = r.g ? parts.filter(x => !x.o) : parts;
   return <div className="recipe">
@@ -149,6 +149,7 @@ export function Recipe({ r, names }) {
       <div className="parts">{r.out.map((o, k) => o.i ? <Slot key={k} i={o.i} n={o.n} p={o.p} extra={o.w && <p className="c7">{o.w}</p>} /> : <Weigh key={k} x={o} />)}</div>
     </div>
     {kept.length > 0 && <div className="tools"><small>Needs, but keeps</small>{kept.map((x, k) => <Options key={k} x={x} size={22} />)}</div>}
+    {r.s && <details className="fold steps" open={open}><summary>Step by step</summary><ol>{r.s.map(t => <li key={t}><Text t={t} /></li>)}</ol></details>}
   </div>;
 }
 

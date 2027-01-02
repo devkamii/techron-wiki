@@ -1,11 +1,7 @@
 // how much power everything needs, makes and stores. the numbers come from the mods' java files:
 // change them here by hand when a mod changes.
-const N = "techron_nuclear:", C = "techron_chemistry:", K = "techron_culinary:", S = "techron_celestial:", W = "techron_seasons:", B = "techron_botany:";
+const N = "techron_nuclear:", C = "techron_chemistry:", S = "techron_celestial:", W = "techron_seasons:", B = "techron_botany:";
 const on = (p, l) => l.map(([i, ...r]) => [p + i, ...r]);
-
-// a techron cable gives machines from the other mods at most this much each (ElectricNetworks.MACHINE_DRAW)
-export const CAP = 10;
-export const capped = i => !i.startsWith(N) && !i.startsWith(B);
 
 // [item, J/t while it works, a note]. a string instead of a number is energy for one go
 export const NEEDS = [
@@ -50,12 +46,6 @@ export const NEEDS = [
     ["gas_centrifuge", 40, "Each. Put up to 9 in a row: every one makes all of them 25 % faster"],
     ["fuel_press", 24, "Last step, makes the rods"],
     ["reprocessor", 48, "Gets plutonium out of used rods"],
-  ])],
-  ["Kitchen", "Plug them into a wire, an outlet or anything else that gives power. Pots, hearths, ovens and grills need no power at all.", on(K, [
-    ["toaster", 20, ""], ["waffle_iron", 20, ""], ["rice_cooker", 20, ""], ["mixer", 20, ""], ["coffee_machine", 20, ""], ["blender", 20, ""], ["dishwasher", 20, ""], ["freezer", 20, ""],
-    ["electric_stove", 20, "At a boil. 10 to simmer, 30 to sear"],
-    ["grain_mill", 20, ""], ["oil_press", 30, ""], ["evaporator", 40, ""], ["freeze_dryer", 80, ""], ["flavour_extractor", 240, "The hungriest thing in the kitchen"],
-    ["robot_chef_1", 60, ""], ["robot_chef_2", 180, ""], ["robot_chef_3", 540, ""],
   ])],
   ["Seasons", "", on(W, [
     ["season_still", 200, "One bottle every two minutes"],
@@ -113,9 +103,6 @@ export function runs(jt) {
   if (jt <= 100) return `That's ${Math.ceil(jt / 20)} Combustion Generators.`;
   return `That's ${Math.ceil(jt / 80)} Bio Reactors, or ${Math.ceil(jt / 20)} Combustion Generators.`;
 }
-/** a machine of another mod that wants more than a cable gives it. */
-export const slow = (i, jt) => capped(i) && jt > CAP;
-const minutes = t => t < 90 ? t + " minutes" : Math.round(t / 60) + " hours";
 /** the power box on an item's page: a few plain sentences, or nothing. */
 export function powerOf(i) {
   const out = [], need = NEEDS.flatMap(g => g[2]).find(x => x[0] === i), make = MAKES.find(x => x[0] === i), store = STORES.find(x => x[0] === i), wire = WIRES.find(x => x[0] === i);
@@ -123,11 +110,7 @@ export function powerOf(i) {
     const [, jt, note] = need, once = typeof jt === "string";
     out.push(["Needs", once ? jt + " a go" : num(jt) + " J/t"]);
     if (note) out.push(note + ".");
-    if (once) { if (capped(i)) out.push(`A Techron cable gives it at most ${CAP} J/t, so filling it takes about ${minutes(Math.round(parseInt(jt.replace(/,/g, "")) / CAP / 1200))}. A Beam Receiver touching it is 16 times as fast.`); }
-    else {
-      if (slow(i, jt)) out.push(`A Techron cable gives it at most ${CAP} J/t. ${jt > 160 ? `That runs it about ${Math.max(1, Math.round(CAP / jt * 100))} % of the time. A Beam Receiver touching it gives up to 160.` : `Once its own store is empty it works about ${Math.round(CAP / jt * 100)} % of the time. A Beam Receiver touching it runs it all the time.`}`);
-      else if (i !== N + "android_dock") out.push(runs(jt));
-    }
+    if (!once && i !== N + "android_dock") out.push(runs(jt));
   }
   if (make) {
     const [, jt, v, note] = make;

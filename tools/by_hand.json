@@ -118,15 +118,17 @@
   "needs": []
  },
  "techron_chemistry:prepared_slide": {
-  "why": "stain a sample at the lab bench",
+  "why": "right-click water, leaves, soil, sand, snow, wool or a flower with a glass slide. or hold the slide and have a potato, carrot, beetroot, bread, milk bucket or a vessel with a chemical in your other hand. iodine stain is optional: it goes on later, in the microscope",
   "needs": [
-   "techron_chemistry:iodine_stain"
+   "techron_chemistry:glass_slide"
   ]
  },
  "techron_chemistry:micrograph": {
-  "why": "take a picture with a microscope and print it",
+  "why": "look through a microscope and press P. it prints on a printer joined to the microscope with a USB cable and loaded with paper and a toner cartridge. without a printer it prints small, on a sheet of paper you carry",
   "needs": [
-   "techron_chemistry:printer"
+   "techron_chemistry:printer",
+   "techron_chemistry:usb_cable",
+   "techron_chemistry:toner"
   ]
  },
  "techron_culinary:burnt_food": {
@@ -160,38 +162,41 @@
   ]
  },
  "techron_culinary:beef_jerky": {
-  "why": "hang it on the rack",
+  "why": "hang raw beef (3 minutes), or tenderized beef or beef strips (2 minutes) on a drying rack. it needs no power, and rain pauses it",
   "needs": [
    "techron_culinary:drying_rack"
   ]
  },
  "techron_culinary:dried_fish": {
-  "why": "hang it on the rack",
+  "why": "hang raw cod or salmon (2 minutes), or a fillet of one (1 minute) on a drying rack. it needs no power, and rain pauses it",
   "needs": [
    "techron_culinary:drying_rack"
   ]
  },
  "techron_culinary:dried_apple_slices": {
-  "why": "hang it on the rack",
+  "why": "hang an apple (2 minutes), or apple slices or dice (1 minute) on a drying rack. it needs no power, and rain pauses it",
   "needs": [
    "techron_culinary:drying_rack"
   ]
  },
  "techron_culinary:tenderized_beef": {
-  "why": "pound it on the board",
+  "why": "put raw beef on a cutting board, grab the meat mallet and hit it, up and down, until it is flat",
   "needs": [
+   "techron_culinary:cutting_board",
    "techron_culinary:meat_mallet"
   ]
  },
  "techron_culinary:tenderized_pork": {
-  "why": "pound it on the board",
+  "why": "put raw porkchop on a cutting board, grab the meat mallet and hit it, up and down, until it is flat",
   "needs": [
+   "techron_culinary:cutting_board",
    "techron_culinary:meat_mallet"
   ]
  },
  "techron_culinary:chicken_cutlet": {
-  "why": "pound it on the board",
+  "why": "put raw chicken on a cutting board, grab the meat mallet and hit it, up and down, until it is flat",
   "needs": [
+   "techron_culinary:cutting_board",
    "techron_culinary:meat_mallet"
   ]
  },
@@ -755,5 +760,45 @@
   "needs": [
    "techron_botany:frostbloom_seeds"
   ]
+ },
+ "techron_frontier:rime_horn": {
+  "why": "defeat rimehorns in snow and ice. 3 in 10 drop one",
+  "needs": []
+ },
+ "techron_frontier:stalker_stinger": {
+  "why": "defeat dune stalkers in the desert. 3 in 10 drop one",
+  "needs": []
+ },
+ "techron_frontier:mire_hide": {
+  "why": "defeat mire lurkers in the swamps. about 1 in 3 drop one",
+  "needs": []
+ },
+ "techron_frontier:grove_antler": {
+  "why": "defeat grove stags in the forests. 3 in 10 drop one",
+  "needs": []
+ },
+ "techron_frontier:drake_scale": {
+  "why": "defeat cinder drakes on their roosts. every one drops 1 to 3",
+  "needs": []
+ },
+ "techron_frontier:rimehorn_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:dune_stalker_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:mire_lurker_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:grove_stag_spawn_egg": {
+  "why": "creative only",
+  "needs": []
+ },
+ "techron_frontier:cinder_drake_spawn_egg": {
+  "why": "creative only",
+  "needs": []
  }
 }

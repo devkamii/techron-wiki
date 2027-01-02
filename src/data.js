@@ -34,7 +34,7 @@ export const MODS = {
 };
 export const STATION = {
   crafting: "Crafting table", bench: "Drafting bench", smelting: "Furnace", blasting: "Blast furnace", smoking: "Smoker", campfire: "Campfire", stonecutting: "Stonecutter",
-  washing: "Ore washer", sifting: "Ore sifter", processing: "Machine", kitchen: "Kitchen", cutting: "Cutting board", drying: "Drying rack", chemistry: "In glassware", smelter: "Smelter", forge: "Miner's forge", market: "Farmers' market",
+  washing: "Ore washer", sifting: "Ore sifter", processing: "Machine", kitchen: "Kitchen", cutting: "Cutting board", drying: "Drying rack", smelter: "Smelter", forge: "Miner's forge", market: "Farmers' market",
 };
 export const path = i => "/item/" + i.replace("techron_", "").replace(":", "/");
 export const fromPath = (m, n) => (m === "minecraft" ? m : "techron_" + m) + ":" + n;

@@ -7,7 +7,7 @@ import { KIND } from "./pages.js";
 import { CHAINS } from "./chains.js";
 import { PATHS } from "./paths.js";
 import { GROUPS, GUIDES, KEYS, NEWS } from "./guide.js";
-import { CAP, carries, MAKES, NEEDS, powerOf, slow, STORES, VOLTS, WIRES } from "./power.js";
+import { carries, MAKES, NEEDS, powerOf, STORES, VOLTS, WIRES } from "./power.js";
 import { ORIGINS } from "./origins.js";
 import { HEALERS, STATS } from "./statpage.js";
 import { Reactor } from "./reactor.js";
@@ -213,7 +213,7 @@ function Item({ i }) {
         {re && <p className="need"><Icon i={re.icon} s={28} /><span>Unlock <a href={researchPath(e.re)}>{cap(re.n)}</a> first{re.rp ? `, ${re.rp} RP` : ""}</span></p>}
         {e.get && !e.c && <div className="need"><span><Words t={say(e.get.w) + "."} /></span>{e.get.needs?.map(n => <Slot key={n} i={n} size={28} />)}</div>}
         <Obtaining i={i} />
-        {src.map(n => <Recipe key={n} r={recipes[n]} names={chemy?.substances} />)}
+        {src.map(n => <Recipe key={n} r={recipes[n]} names={chemy?.substances} open />)}
         {sifted.map(n => <Recipe key={n} r={recipes[n]} />)}
         {e.m === "minecraft" && !made.length && !extra[i]?.drop && !extra[i]?.shop && <p>An ordinary Minecraft item. Techron adds no new way to get it.</p>}
         {list.base.length + list.weigh.length > 0 && list.steps.length > 0 && <details className="fold"><summary>Everything it takes, from nothing</summary>
@@ -336,8 +336,8 @@ function Power({ at }) {
       <li>Not enough power? Nothing breaks. Machines just wait and go slower.</li>
       <li>Machines only use power while they work.</li>
     </ul></section>
-    <section id="needs"><h2>What needs power</h2>{NEEDS.map(([t, about, l]) => <div key={t}><h3>{t}</h3>{about && <p className="note">{about}</p>}<div className="rows duo">{l.map(([i, n, note]) => <Num key={i} i={i} v={jt(n)} small={typeof n === "string" ? "each time" : slow(i, n) ? `${CAP} on a cable` : null} note={note} />)}</div></div>)}
-      <p className="need warn">A Techron cable gives machines from the other mods, like the kitchen and the seasons, at most {CAP} J/t each. They fill their own store first, so short jobs run at full speed. After that they wait for more. A <a href="#/item/celestial/receiver">Beam Receiver</a> that touches the machine gives it up to 160 J/t. Greenhouse machines get what they need.</p></section>
+    <section id="needs"><h2>What needs power</h2>{NEEDS.map(([t, about, l]) => <div key={t}><h3>{t}</h3>{about && <p className="note">{about}</p>}<div className="rows duo">{l.map(([i, n, note]) => <Num key={i} i={i} v={jt(n)} small={typeof n === "string" ? "each time" : null} note={note} />)}</div></div>)}
+      <p className="note">The kitchen needs no power at all. Season machines take whatever your cable has left over, so they work better on a strong line.</p></section>
     <section id="makes"><h2>What makes power</h2><p className="note">You can put all of them on one cable. They add up.</p><div className="rows duo">{MAKES.map(([i, n, v, note]) => <Num key={i} i={i} v={n ? (n === 3800 ? "about " : "") + jt(n) : "40 J a turn"} small={v ? v + " V" : null} note={note} />)}</div></section>
     <section id="stores"><h2>Batteries</h2><p className="note">They fill when there's power left over and give it back when there isn't enough.</p><div className="rows duo">{STORES.map(([i, j, a, b, v]) => <Num key={i} i={i} v={j >= 1e6 ? j / 1e6 + " million J" : fmt(j) + " J"} small={v + " V"} note={`Fills with up to ${fmt(a)} J/t, gives up to ${fmt(b)} J/t`} />)}</div></section>
     <section id="wires"><h2>Cables</h2><p className="note">How many J/t fit through. More volts, more power through the same cable. Too much and the line switches off for 5 seconds. The weakest cable on the line decides.</p>
@@ -460,7 +460,7 @@ function Unlock({ k }) {
   const info = c.substances[k], how = sold ? howTo(u, k) : k in u.best ? "lab" : "never", nuclear = /^(Fe|Cu|Sn|Zn|Pb|Ag|Au|Mg|Al|Si|C)$/.test(k);
   return <main id="chemistry"><p className="crumbs"><a href="#/chemistry">Chemistry</a> / {it[1] ? "Element " + it[1] : "Compound"}</p>
     <h1>{cap(it[0])} <span className="formula">{pretty(k)}</span></h1>
-    <p className="lead">{how === "lab" ? "You make it in the lab. The stocking panel doesn't sell it." : how === "never" ? "The lab can't make it. It only turns up in the reactions of the handbook." : how === "start" ? "Nothing to unlock: the supplier sells it from the start." : how === "pull" ? "Put one of the items below in an Atom Synthesizer. After that, the stocking panel sells it." : "It's in no item, so make it once in the lab. After that, the stocking panel sells it."}{info?.[2] && " Used for " + info[2].replace(/\.$/, "") + "."}</p>
+    <p className="lead">{how === "lab" ? "You make it in the lab. The stocking panel doesn't sell it." : how === "never" ? "The lab can't make it. It only turns up in the reactions of the handbook." : how === "start" ? "Nothing to unlock: the supplier sells it from the start." : nuclear && how === "pull" ? "Get it from ore, as below. The Atom Synthesizer gives no sample of it and the stocking panel never sells it." : how === "pull" ? "Put one of the items below in an Atom Synthesizer. After that, the stocking panel sells it." : "It's in no item, so make it once in the lab. After that, the stocking panel sells it."}{info?.[2] && " Used for " + info[2].replace(/\.$/, "") + "."}</p>
     {info && <dl className="chemfacts"><div><dt>Formula</dt><dd>{pretty(k)}</dd></div><div><dt>Molar mass</dt><dd>{info[1].toFixed(2)} g/mol</dd></div><div><dt>Hazards</dt><dd>{info[4].length ? info[4].map((h, n) => <span key={h}>{n > 0 && ", "}<a href={"#/wiki/hazard/" + h.replace(" ", "_")}>{HAZ[h] || h}</a></span>) : "None to speak of"}</dd></div></dl>}
     {info?.[3] && <p className="quote">{cap(info[3])}</p>}
     {from.length > 0 && <section><h2>In an Atom Synthesizer</h2><div className="rows">{from.map(e => <div className="row" key={e[2]}><div className="slots">{e[0].slice(0, 6).map(i => <Slot key={i} i={i} size={32} />)}</div><div><b>{e[0].slice(0, 6).map(i => items[i].n).join(", ")}{e[0].length > 6 && ` and ${e[0].length - 6} more`}</b><small>{say(e[2])}</small><small>Gives {e[1].map((x, n) => <span key={x}>{n > 0 && ", "}<Chem c={c} k={x} /></span>)}</small></div></div>)}</div></section>}
@@ -499,7 +499,7 @@ function Chemistry() {
   const chemCraft = recipes.filter(r => r.k === "chemistry");
   return <main id="chemistry"><h1>Chemistry</h1><p className="lead">Every reaction works with real amounts. Pick anything to see how to unlock it.</p>
     <Seg label="What to look at" value={tab} set={setTab} options={[["un", "How to unlock"], ["rx", "Reactions"], ["su", "Substances"], ["cr", "Crafts"]]} />
-    {!c ? <p className="note">Loading.</p> : tab === "cr" ? <><p className="note">Get the chemicals into a vessel, then use the item on it.</p>{chemCraft.map((r, k) => <Recipe key={k} r={r} names={c.substances} />)}</> : <>
+    {!c ? <p className="note">Loading.</p> : tab === "cr" ? <><p className="note">You make these by hand in the lab: weigh the chemicals into a dish or beaker, heat it if it says so, then right-click it with the item.</p>{chemCraft.map((r, k) => <Recipe key={k} r={r} names={c.substances} />)}</> : <>
       <div className="line"><input type="search" value={q} placeholder={tab === "rx" ? "NaCl, blue, fizzes" : "Name or formula"} aria-label="Filter" spellCheck="false" onChange={e => setQ(e.target.value)} />
         {tab === "rx" && <select aria-label="Kind of reaction" value={cat} onChange={e => setCat(e.target.value)}><option value="">Every kind</option>{cats.map(([k, v]) => <option key={k} value={k}>{cap(k)} ({v})</option>)}</select>}
         {tab !== "un" && <span className="note">{fmt(tab === "rx" ? rx.length : su.length)}</span>}</div>

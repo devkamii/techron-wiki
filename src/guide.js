@@ -13,10 +13,10 @@ const TOPICS = [
   ]),
   topic("Food and farming", "big-kitchen", "Cooking for a whole server", K + "robot_chef_1",
     "Machines, a robot chef and dishes that make you strong for 20 minutes.", [
-    ["Mill, press, boil", "Machines that work by themselves: grain mill (20 J/t), oil press (30), evaporator (40) and freeze dryer (80). Feed them with hoppers, pipes or cargo. A cable gives each of them 10 J/t at most, so they need breaks. See An electric kitchen.", of(K, "stainless_sheet grain_mill oil_press evaporator freeze_dryer")],
+    ["Mill, press, boil", "Machines that work by themselves: grain mill, oil press, evaporator and freeze dryer. Nothing in the kitchen needs power. Feed them with hoppers, pipes or cargo. See Kitchen machines.", of(K, "stainless_sheet grain_mill oil_press evaporator freeze_dryer")],
     ["Wait for it", "The crock, the cellar and the smokehouse need no power, only time. Soy sauce takes 5 minutes, yogurt 2, aged cheese 5. Vintage cheese takes 16 cheeses and over half an hour.", of(K, "fermenting_crock aging_cellar smokehouse soy_sauce vintage_cheese truffle")],
-    ["Hire a robot chef", "Put one finished dish in its sample slot and it makes more of it. Mk1 (60 J/t) needs everything cut and ready. Mk3 (540 J/t) starts from raw food and gets 3 stars every time.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3")],
-    ["Distil the five tastes", "The flavour extractor turns stacks of food into essences: sweet, sour, salty, bitter and umami. All five together make a flavour core. It's hungry: 240 J/t.", of(K, "flavour_extractor sweet_essence sour_essence salty_essence bitter_essence umami_essence flavour_core")],
+    ["Hire a robot chef", "Put one finished dish in its sample slot and it makes more of it. Mk1 needs everything cut and ready. Mk3 starts from raw food and gets 3 stars every time.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3")],
+    ["Distil the five tastes", "The flavour extractor turns stacks of food into essences: sweet, sour, salty, bitter and umami. All five together make a flavour core.", of(K, "flavour_extractor sweet_essence sour_essence salty_essence bitter_essence umami_essence flavour_core")],
     ["Cook something grand", "The best dishes give Strength II or Resistance II for up to 20 minutes, and longer with more stars. Cook them before a big fight.", of(K, "truffle_pasta saffron_risotto glazed_ham five_taste_ramen golden_banquet")],
   ]),
   topic("Money and nations", "your-nation", "Make your nation strong", T + "nation_table",
@@ -103,7 +103,8 @@ const TOPICS = [
   ]),
   topic("Around the world", "travel", "Get around fast", F + "launch_pad",
     "Home in 3 seconds, and roads that throw you.", [
-    ["Go home", "/home takes you to your nation's capital, /spawn to the server's spawn. Stand still for 3 seconds.", []],
+    ["Remember a place", "/waypoints puts a small icon on any spot or coordinates. You see it through blocks and it stays forever. Pick an icon or draw your own.", []],
+    ["Go home", "/sethome makes a home where you stand and /homes shows all of them. /home takes you there, /spawn to the server's spawn. Stand still for 3 seconds.", []],
     ["Move faster", "A hook pulls you, a staff skips 8 blocks, a line of launch pads makes a road.", of(F, "grappling_hook blink_staff launch_pad")],
     ["Build big", "The wand carries a wall on by one layer. The canal wand runs water from one end to the other. Both do 50 blocks at once, and only on land your nation has claimed.", of(F, "builders_wand water_wand")],
   ]),
@@ -236,11 +237,11 @@ const TOPICS = [
   ]),
   topic("Food and farming", "bottling", "Bottle the seasons", W + "season_still",
     "Catch a season in a bottle, then use it to change the weather.", [
-    ["Catch essences", "A season still fills one glass bottle every two minutes, under open sky. It wants 200 J/t. On a cable it gets 10, so be patient. Each season has its own essence, and so do storms, snow, sun and fog.", of(W, "season_still spring_dew summer_ember autumn_amber winter_rime storm_charge")],
+    ["Catch essences", "A season still fills one glass bottle every two minutes, under open sky. It wants 200 J/t, and a cable brings as much of that as it can carry. Each season has its own essence, and so do storms, snow, sun and fog.", of(W, "season_still spring_dew summer_ember autumn_amber winter_rime storm_charge")],
     ["Press crystals", "The essence condenser turns 16 essences into one crystal. It wants 400 J/t. You need a crystal of all four seasons, so start in spring and fill a chest.", of(W, "essence_condenser spring_crystal summer_crystal autumn_crystal winter_crystal")],
     ["Farm all year", "Sprinklers make crops faster: the first needs no power, the others 60 and 240 J/t. A grow lamp (80 J/t) or a climate controller (200, 800 or 3,200) lets them ignore the season.", of(W, "sprinkler_1 sprinkler_2 sprinkler_3 grow_lamp climate_controller_1")],
     ["Dress for anything", "A thermal suit keeps out heat and cold. The four seasons suit also gives you a boost that changes with the year.", of(W, "thermal_fabric thermal_chestplate four_seasons_chestplate harvest_scythe season_scythe")],
-    ["Change the sky", "The weather machine takes one essence and 1,000,000 J. The season engine takes a crystal and 20,000,000 J. A cable fills them very slowly, over an hour and over a day. A Beam Receiver touching them is 16 times as fast. A server can switch both off.", of(W, "weather_core weather_machine heart_of_the_year season_engine")],
+    ["Change the sky", "The weather machine takes one essence and 1,000,000 J. The season engine takes a crystal and 20,000,000 J. They fill as fast as your cable can carry, so use a strong line or put a Beam Receiver right next to them. A server can switch both off.", of(W, "weather_core weather_machine heart_of_the_year season_engine")],
   ]),
   topic("Chemistry", "labtricks", "Clever things in the lab", C + "lab_inspector",
     "When the first reactions work, do these.", [

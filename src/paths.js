@@ -80,7 +80,7 @@ export const PATHS = [
       ["Program the androids in words", "Click a word to add it, scroll to change the count, drag to move it. There are ready-made programs too."],
       ["Fire a missile", "Place the launch pad under open sky, right-click it with the booster, then with the bomb. Type the target with an empty hand, and launch with an arming key on you. In a nation of two or more, a second member with a key has to launch too, within 30 seconds."],
       ["Arm a bomb by hand or remote", "Set the timer and press Arm, or switch it to remote and fire it with a detonator. Breaking a bomb makes it safe."],
-      ["Get home fast", "/home takes you to your nation's capital. Stand still for 3 seconds."],
+      ["Get home fast", "/sethome makes a home where you stand, /home takes you back. Stand still for 3 seconds."],
     ],
   },
   {
@@ -191,10 +191,10 @@ export const PATHS = [
   {
     title: "Kitchen", id: "kitchen", lead: "Pots, heat, knives and cheese, then a robot chef and a restaurant that makes stars.",
     goals: [
-      ["Pots and heat", "A saucepan first, then a cooking pot. Cook on a brick hearth, then an iron stove, then an electric one (20 J/t for a boil).", of(K, "saucepan cooking_pot brick_hearth iron_stove electric_stove"), null],
+      ["Pots and heat", "A saucepan first, then a cooking pot. Cook on a brick hearth, then an iron stove, then an electric one.", of(K, "saucepan cooking_pot brick_hearth iron_stove electric_stove"), null],
       ["Knives", "Kitchen knife, steel, damascus, then carbonado. Each one makes the cutting marks wider.", of(K, "kitchen_knife steel_knife damascus_knife carbonado_knife"), null],
       ["Cheese", "Four of one make one of the next: cheese, aged, then vintage. Vintage takes 16 cheeses and over half an hour.", of(K, "cheese aged_cheese vintage_cheese"), null],
-      ["Robot chefs", "Mk1 (60 J/t) needs everything cut. Mk2 (180) is built out of two of them. Mk3 (540) starts from raw food and always gets 3 stars.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3"), null],
+      ["Robot chefs", "Mk1 needs everything cut. Mk2 is built out of two of them. Mk3 starts from raw food and always gets 3 stars.", of(K, "robot_chef_1 robot_chef_2 robot_chef_3"), null],
       ["Flavour core", "The flavour extractor makes one essence each for sweet, sour, salty, bitter and umami. All five make a flavour core.", of(K, "flavour_extractor flavour_core"), null],
       ["Restaurant", "Set dishes and prices on a menu board. Guests take the free chairs at tables within 16 blocks.", of(K, "menu_board table chair order_bell till"), null],
     ],
@@ -223,7 +223,7 @@ export const PATHS = [
     ],
     tricks: [
       ["Check the breakdown", "/nation military shows where your points come from, so you know what to add next."],
-      ["Use /home", "/home takes you to your nation's capital."],
+      ["Use /home", "/home takes you to your main home."],
     ],
   },
   {
@@ -304,7 +304,7 @@ export const PATHS = [
     tricks: [
       ["Check the Bestiary", "/bestiary shows what each mob drops, so you know what to hunt."],
       ["Use the wardrobe", "/wardrobe swaps whole armor sets, so you can switch between mining and fighting gear."],
-      ["Go home to heal", "/home takes you to your nation's capital, and food heals a share of your Health."],
+      ["Go home to heal", "/home takes you to your main home, and food heals a share of your Health."],
     ],
   },
   {
@@ -422,7 +422,7 @@ export const PATHS = [
       ["Staff", "A blink staff skips 8 blocks.", of(F, "blink_staff"), null],
       ["Launch pads", "A line of launch pads makes a road.", of(F, "launch_pad"), null],
       ["Wands", "The builder's wand carries a wall on by one layer. The canal wand runs water from one end to the other. Both do 50 blocks at once, and only on land your nation has claimed.", of(F, "builders_wand water_wand"), null],
-      ["Home and spawn", "/home takes you to your nation's capital, /spawn to the server's spawn. Stand still for 3 seconds.", [], null],
+      ["Home and spawn", "/homes shows all your homes, /home takes you to your main one, /spawn to the server's spawn. Stand still for 3 seconds.", [], null],
     ],
     metas: [
       ["Claim the land first", "The wands work only on land your nation has claimed, so claim before you build."],
